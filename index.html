@@ -35,24 +35,25 @@
 
     <link rel="stylesheet" href="./styles.css?v=20261225-live" />
   <style>
-.ny-banner{position:relative;z-index:60;text-align:center;padding:8px 16px 10px;background:linear-gradient(90deg,#0b1e3a,#123,#0b2e25,#0b1e3a);background-size:300% 100%;animation:nyshine 9s linear infinite;border-bottom:1px solid rgba(255,209,102,.35);overflow:hidden}
-@keyframes nyshine{to{background-position:300% 0}}
-.ny-lights{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto 6px;padding:0 6px}
-.ny-lights i{width:6px;height:6px;border-radius:50%;display:block;animation:nyblink 1.6s ease-in-out infinite}
-.ny-lights i:nth-child(4n+1){background:#ffd166;box-shadow:0 0 14px #ffd166}
-.ny-lights i:nth-child(4n+2){background:#12f2a6;box-shadow:0 0 14px #12f2a6;animation-delay:.4s}
-.ny-lights i:nth-child(4n+3){background:#1ee4ff;box-shadow:0 0 14px #1ee4ff;animation-delay:.8s}
-.ny-lights i:nth-child(4n){background:#ff4d6d;box-shadow:0 0 14px #ff4d6d;animation-delay:1.2s}
-@keyframes nyblink{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:.35;transform:scale(.8)}}
-.ny-text{font-family:Sora,sans-serif;color:#eef4ff;font-weight:700;font-size:13.5px}
-.ny-text .ny-gold{color:#ffd166}
-.ny-count{color:#a9bcd6;font-size:12px;margin-top:3px}
-.ny-count strong{color:#12f2a6;font-variant-numeric:tabular-nums}
-.ny-banner a{color:#1ee4ff;text-decoration:none;font-weight:700}
-.ny-spark{position:absolute;font-size:14px;animation:nyfloat 5s ease-in-out infinite;pointer-events:none}
-@keyframes nyfloat{0%,100%{transform:translateY(0) rotate(0);opacity:.9}50%{transform:translateY(-8px) rotate(25deg);opacity:.4}}
+.ny-banner{position:relative;z-index:60;text-align:center;padding:0 16px 12px;background:linear-gradient(180deg,#081426,#05070b);border-bottom:1px solid rgba(255,209,102,.3);overflow:hidden;cursor:pointer}
+.ny-garland{display:block;width:100%;max-width:1150px;height:44px;margin:0 auto}
+.ny-garland .wire{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.4}
+.ny-garland .bulb{animation:nyblink 1.7s ease-in-out infinite}
+@keyframes nyblink{0%,100%{opacity:1}50%{opacity:.3}}
+.ny-balloon{font-family:Sora,sans-serif;font-weight:800;font-size:clamp(19px,4.6vw,30px);letter-spacing:.04em;line-height:1.15;background:linear-gradient(180deg,#fff3c4 0%,#ffd166 38%,#f5a623 62%,#ffe9a8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(146,90,0,.55)) drop-shadow(0 8px 18px rgba(255,190,60,.25));animation:nybob 4.5s ease-in-out infinite;display:inline-block}
+@keyframes nybob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
+.ny-year{display:inline-flex;align-items:baseline}
+.ny-digit{display:inline-block;position:relative}
+.ny-digit.fall{animation:nyfall 1s ease-in forwards}
+@keyframes nyfall{0%{transform:translateY(0) rotate(0);opacity:1}35%{transform:translateY(6px) rotate(-14deg)}100%{transform:translateY(70px) rotate(-70deg);opacity:0}}
+.ny-digit.jump{animation:nyjump 1.1s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes nyjump{0%{transform:translateY(60px) scale(.6);opacity:0}55%{transform:translateY(-14px) scale(1.18);opacity:1}75%{transform:translateY(3px) scale(.96)}100%{transform:translateY(0) scale(1);opacity:1}}
+.ny-sub{color:#a9bcd6;font-size:12.5px;margin-top:5px}
+.ny-sub strong{color:#12f2a6;font-variant-numeric:tabular-nums}
+.ny-sub a{color:#1ee4ff;text-decoration:none;font-weight:700}
+.ny-hint{color:#5b6f8f;font-size:11px;margin-top:2px;letter-spacing:.06em}
 #nyConfetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
-@media (prefers-reduced-motion:reduce){.ny-banner,.ny-lights i,.ny-spark{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ny-banner *{animation:none!important}}
 </style>
 </head>
 
@@ -61,10 +62,14 @@
     <div class="bg-orb orb-b" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <div class="ny-banner" id="nyBanner">
-      <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="ny-text">🎆 <span class="ny-gold">Happy New Year 2027</span> from TaxBro — first finish your 31 December deadlines!</div>
-      <div class="ny-count" id="nyCount">New Year countdown loading…</div>
+    <div class="ny-banner" id="nyBanner" title="Click for confetti">
+      <svg class="ny-garland" viewBox="0 0 1150 44" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wire" d="M0,4 Q287,58 575,4 Q862,58 1150,4"/>
+        <line x1="20" y1="8" x2="20" y2="15" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="20" cy="19" r="4" fill="#ffd166" style="animation-delay:0.00s"/><line x1="60" y1="14" x2="60" y2="21" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="60" cy="25" r="4" fill="#12f2a6" style="animation-delay:0.32s"/><line x1="99" y1="19" x2="99" y2="26" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="99" cy="30" r="4" fill="#1ee4ff" style="animation-delay:0.64s"/><line x1="139" y1="24" x2="139" y2="31" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="139" cy="35" r="4" fill="#ff4d6d" style="animation-delay:0.96s"/><line x1="179" y1="27" x2="179" y2="34" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="179" cy="38" r="4" fill="#ffd166" style="animation-delay:1.28s"/><line x1="218" y1="29" x2="218" y2="36" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="218" cy="40" r="4" fill="#12f2a6" style="animation-delay:0.00s"/><line x1="258" y1="31" x2="258" y2="38" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="258" cy="42" r="4" fill="#1ee4ff" style="animation-delay:0.32s"/><line x1="298" y1="31" x2="298" y2="38" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="298" cy="42" r="4" fill="#ff4d6d" style="animation-delay:0.64s"/><line x1="337" y1="30" x2="337" y2="37" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="337" cy="41" r="4" fill="#ffd166" style="animation-delay:0.96s"/><line x1="377" y1="28" x2="377" y2="35" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="377" cy="39" r="4" fill="#12f2a6" style="animation-delay:1.28s"/><line x1="416" y1="26" x2="416" y2="33" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="416" cy="37" r="4" fill="#1ee4ff" style="animation-delay:0.00s"/><line x1="456" y1="22" x2="456" y2="29" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="456" cy="33" r="4" fill="#ff4d6d" style="animation-delay:0.32s"/><line x1="496" y1="17" x2="496" y2="24" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="496" cy="28" r="4" fill="#ffd166" style="animation-delay:0.64s"/><line x1="535" y1="11" x2="535" y2="18" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="535" cy="22" r="4" fill="#12f2a6" style="animation-delay:0.96s"/><line x1="575" y1="4" x2="575" y2="11" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="575" cy="15" r="4" fill="#1ee4ff" style="animation-delay:1.28s"/><line x1="615" y1="11" x2="615" y2="18" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="615" cy="22" r="4" fill="#ff4d6d" style="animation-delay:0.00s"/><line x1="654" y1="17" x2="654" y2="24" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="654" cy="28" r="4" fill="#ffd166" style="animation-delay:0.32s"/><line x1="694" y1="22" x2="694" y2="29" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="694" cy="33" r="4" fill="#12f2a6" style="animation-delay:0.64s"/><line x1="734" y1="26" x2="734" y2="33" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="734" cy="37" r="4" fill="#1ee4ff" style="animation-delay:0.96s"/><line x1="773" y1="28" x2="773" y2="35" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="773" cy="39" r="4" fill="#ff4d6d" style="animation-delay:1.28s"/><line x1="813" y1="30" x2="813" y2="37" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="813" cy="41" r="4" fill="#ffd166" style="animation-delay:0.00s"/><line x1="853" y1="31" x2="853" y2="38" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="853" cy="42" r="4" fill="#12f2a6" style="animation-delay:0.32s"/><line x1="892" y1="31" x2="892" y2="38" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="892" cy="42" r="4" fill="#1ee4ff" style="animation-delay:0.64s"/><line x1="932" y1="29" x2="932" y2="36" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="932" cy="40" r="4" fill="#ff4d6d" style="animation-delay:0.96s"/><line x1="971" y1="27" x2="971" y2="34" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="971" cy="38" r="4" fill="#ffd166" style="animation-delay:1.28s"/><line x1="1011" y1="24" x2="1011" y2="31" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="1011" cy="35" r="4" fill="#12f2a6" style="animation-delay:0.00s"/><line x1="1051" y1="19" x2="1051" y2="26" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="1051" cy="30" r="4" fill="#1ee4ff" style="animation-delay:0.32s"/><line x1="1090" y1="14" x2="1090" y2="21" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="1090" cy="25" r="4" fill="#ff4d6d" style="animation-delay:0.64s"/><line x1="1130" y1="8" x2="1130" y2="15" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle class="bulb" cx="1130" cy="19" r="4" fill="#ffd166" style="animation-delay:0.96s"/>
+      </svg>
+      <div class="ny-balloon">🎈 Happy New Year <span class="ny-year">202<span class="ny-digit" id="nyLastDigit">6</span></span> 🎈</div>
+      <div class="ny-sub" id="nyCount">Countdown loading…</div>
+      <div class="ny-hint">TAP THE BANNER 🎉</div>
     </div>
 <header class="site-header">
       <div class="wrap nav-shell">
@@ -695,33 +700,55 @@
   <script>
 (function(){
   var el=document.getElementById("nyCount");
+  var digit=document.getElementById("nyLastDigit");
   var target=new Date("2027-01-01T00:00:00+05:30").getTime();
-  var confettiDone=false;
+  var flipped=false, confettiDone=false;
   function pad(n){return (n<10?"0":"")+n;}
+  function flipYear(){
+    if(flipped)return; flipped=true;
+    digit.classList.add("fall");
+    setTimeout(function(){
+      digit.textContent="7";
+      digit.classList.remove("fall");
+      digit.classList.add("jump");
+    },950);
+  }
   function tick(){
-    var now=Date.now(); var diff=target-now;
+    var diff=target-Date.now();
     if(diff<=0){
-      el.innerHTML="<strong>2027 is here!</strong> Wishing you a year of growth, clean books and zero notices. <a href='./december-31-2026-tax-deadlines.html'>January compliance checklist</a>";
-      if(!confettiDone){confettiDone=true;launchConfetti();}
+      el.innerHTML="<strong>2027 is here!</strong> Wishing you growth, clean books and zero notices.";
+      flipYear();
+      if(!confettiDone){confettiDone=true;launchConfetti(true);}
       return;
     }
     var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
-    el.innerHTML="2027 begins in <strong>"+d+" days "+pad(h)+":"+pad(m)+":"+pad(s)+"</strong> &nbsp;•&nbsp; <a href='./december-31-2026-tax-deadlines.html'>31 December deadlines checklist</a>";
+    el.innerHTML="2027 begins in <strong>"+d+" days "+pad(h)+":"+pad(m)+":"+pad(s)+"</strong> &nbsp;•&nbsp; <a href='./december-31-2026-tax-deadlines.html' onclick='event.stopPropagation()'>31 December deadlines checklist</a>";
   }
-  function launchConfetti(){
+  function launchConfetti(big){
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     var c=document.createElement("canvas");c.id="nyConfetti";document.body.appendChild(c);
     var x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
     var colors=["#ffd166","#12f2a6","#1ee4ff","#ff4d6d","#eef4ff"];
-    var parts=[];for(var i=0;i<160;i++){parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*7,h:8+Math.random()*8,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2,col:colors[i%colors.length]});}
+    var parts=[],n=big?220:170;
+    for(var i=0;i<n;i++){
+      var fromLeft=i%2===0;
+      parts.push({x:fromLeft?-10:c.width+10,y:c.height*0.75+Math.random()*c.height*0.2,
+        w:6+Math.random()*7,h:8+Math.random()*9,
+        vx:(fromLeft?1:-1)*(4+Math.random()*8),vy:-(7+Math.random()*9),
+        r:Math.random()*Math.PI,vr:-.15+Math.random()*.3,col:colors[i%colors.length]});
+    }
     var start=Date.now();
     (function frame(){
       x.clearRect(0,0,c.width,c.height);
-      parts.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
-      if(Date.now()-start<6000){requestAnimationFrame(frame);}else{c.remove();}
+      parts.forEach(function(p){p.vy+=0.28;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+        x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+      if(Date.now()-start<5500){requestAnimationFrame(frame);}else{c.remove();}
     })();
   }
-  document.getElementById("nyBanner").addEventListener("click",launchConfetti);
+  document.getElementById("nyBanner").addEventListener("click",function(){
+    launchConfetti(false);
+    flipYear();
+  });
   tick();setInterval(tick,1000);
 })();
 </script>
