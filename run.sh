@@ -62,9 +62,18 @@ fi
 mv "${TMP_FILE}" "${OUTPUT_FILE}"
 echo "Saved ${OUTPUT_FILE} ($(wc -c < "${OUTPUT_FILE}") bytes)"
 
+# Extract TT buying/selling rates from the official PDF into JSON for the
+# live rate cards, converter, chart and homepage ticker. If parsing fails,
+# keep the previous JSON (last available rates) instead of breaking the fetch.
+if command -v pdftotext >/dev/null 2>&1; then
+  python3 scripts/parse_sbi_rates.py "${OUTPUT_FILE}" || echo "Rate parsing failed; keeping previous sbi-rates-data.json"
+else
+  python3 -m pip install --quiet pypdf && python3 scripts/parse_sbi_rates.py "${OUTPUT_FILE}" || echo "Rate parsing failed; keeping previous sbi-rates-data.json"
+fi
+
 git config user.email "auto@taxbro.in"
 git config user.name "TaxBro Auto Update"
-git add "${OUTPUT_FILE}"
+git add "${OUTPUT_FILE}" sbi-rates-data.json
 
 if git diff --cached --quiet; then
   echo "No new SBI rates PDF to commit."
