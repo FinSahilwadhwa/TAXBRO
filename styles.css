@@ -3733,3 +3733,34 @@ body[data-country-page="US"] .tax-signal-shell .pill-d {
   color: var(--muted-2);
   line-height: 1.55;
 }
+
+/* Live SBI rate cards, converter, chart, ticker */
+.live-rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}
+.live-rate-card{background:linear-gradient(160deg,rgba(18,242,166,.08),rgba(12,18,26,.92) 55%);border:1px solid rgba(18,242,166,.28);border-radius:20px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.live-rate-code{color:#12f2a6;font-weight:800;letter-spacing:.08em;font-size:13px}
+.live-rate-code span{color:rgba(223,233,247,.55);font-weight:600;letter-spacing:0}
+.live-rate-buy{font-size:30px;font-weight:800;color:#eef4ff;margin-top:10px}
+.live-rate-label{color:rgba(223,233,247,.6);font-size:12px;margin-top:2px}
+.live-rate-sell{color:rgba(223,233,247,.75);font-size:13px;margin-top:12px}
+.live-rate-sell strong{color:#1ee4ff}
+.live-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:8px 0 20px}
+.live-tool-card{background:rgba(12,18,26,.88);border:1px solid rgba(168,188,214,.18);border-radius:22px;padding:22px}
+.live-tool-card h3{margin:0 0 8px;color:#eef4ff}
+.live-tool-card p{color:rgba(223,233,247,.7);line-height:1.6}
+.live-tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.live-tool-fields select,.live-tool-fields input{width:100%}
+.conv-result{background:rgba(18,242,166,.07);border:1px solid rgba(18,242,166,.25);border-radius:14px;padding:14px;color:#eef4ff;line-height:1.6}
+.conv-result span{color:rgba(223,233,247,.7)}
+.conv-result a{color:#1ee4ff;font-weight:700}
+#ttbrChart{width:100%;height:auto;display:block}
+.live-all-rates{background:rgba(12,18,26,.88);border:1px solid rgba(168,188,214,.18);border-radius:22px;padding:18px 22px}
+.live-all-rates summary{cursor:pointer;font-weight:800;color:#eef4ff}
+.live-table-wrap{overflow-x:auto;margin-top:14px}
+.live-rate-table{width:100%;border-collapse:collapse;color:rgba(223,233,247,.85)}
+.live-rate-table th,.live-rate-table td{padding:10px 12px;border-bottom:1px solid rgba(168,188,214,.14);text-align:left}
+.live-rate-table th{color:#12f2a6;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.live-source-note{color:rgba(223,233,247,.55);font-size:13px;line-height:1.6}
+.rate-ticker{background:rgba(5,7,11,.92);border-bottom:1px solid rgba(18,242,166,.25);overflow:hidden}
+.rate-ticker-inner{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 16px;font-size:13px;color:rgba(223,233,247,.8)}
+.rate-ticker strong{color:#12f2a6}
+.rate-ticker a{color:#1ee4ff;font-weight:700;text-decoration:none}

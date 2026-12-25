@@ -1,0 +1,3013 @@
+{
+ "generatedFrom": "SBI official FOREX Card Rates PDF archived on taxbro.in",
+ "latest": {
+  "rateDate": "2026-12-23",
+  "rateTime": "9:13 AM",
+  "fileDate": "2026-12-24",
+  "sourcePdf": "sbi-rates/2026/12/2026-12-24.pdf",
+  "rates": {
+   "USD": {
+    "ttBuy": 92.48,
+    "ttSell": 93.33
+   },
+   "AED": {
+    "ttBuy": 24.68,
+    "ttSell": 25.94
+   },
+   "AUD": {
+    "ttBuy": 59.22,
+    "ttSell": 61.45
+   },
+   "BHD": {
+    "ttBuy": 232.76,
+    "ttSell": 261.03
+   },
+   "CAD": {
+    "ttBuy": 63.99,
+    "ttSell": 65.49
+   },
+   "CHF": {
+    "ttBuy": 105.69,
+    "ttSell": 109.16
+   },
+   "DKK": {
+    "ttBuy": 13.18,
+    "ttSell": 13.4
+   },
+   "EUR": {
+    "ttBuy": 98.03,
+    "ttSell": 100.62
+   },
+   "GBP": {
+    "ttBuy": 117.34,
+    "ttSell": 120.11
+   },
+   "HKD": {
+    "ttBuy": 11.76,
+    "ttSell": 11.95
+   },
+   "JPY": {
+    "ttBuy": 56.87,
+    "ttSell": 58.11,
+    "per100": true
+   },
+   "KWD": {
+    "ttBuy": 292.97,
+    "ttSell": 308.73
+   },
+   "NOK": {
+    "ttBuy": 9.27,
+    "ttSell": 9.41
+   },
+   "NZD": {
+    "ttBuy": 48.88,
+    "ttSell": 51.02
+   },
+   "OMR": {
+    "ttBuy": 235.0,
+    "ttSell": 248.65
+   },
+   "QAR": {
+    "ttBuy": 23.88,
+    "ttSell": 27.08
+   },
+   "SAR": {
+    "ttBuy": 23.46,
+    "ttSell": 26.18
+   },
+   "SEK": {
+    "ttBuy": 8.76,
+    "ttSell": 8.89
+   },
+   "SGD": {
+    "ttBuy": 70.52,
+    "ttSell": 72.28
+   },
+   "THB": {
+    "ttBuy": 260.0,
+    "ttSell": 279.0,
+    "per100": true
+   },
+   "ZAR": {
+    "ttBuy": 5.08,
+    "ttSell": 5.34
+   }
+  }
+ },
+ "history": [
+  {
+   "rateDate": "2026-11-11",
+   "rateTime": "9:09 AM",
+   "fileDate": "2026-11-11",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-11.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 93.3,
+     "ttSell": 94.15
+    },
+    "AED": {
+     "ttBuy": 24.9,
+     "ttSell": 26.17
+    },
+    "AUD": {
+     "ttBuy": 63.33,
+     "ttSell": 65.6
+    },
+    "BHD": {
+     "ttBuy": 234.1,
+     "ttSell": 261.71
+    },
+    "CAD": {
+     "ttBuy": 65.24,
+     "ttSell": 66.79
+    },
+    "CHF": {
+     "ttBuy": 111.59,
+     "ttSell": 115.38
+    },
+    "DKK": {
+     "ttBuy": 13.88,
+     "ttSell": 14.12
+    },
+    "EUR": {
+     "ttBuy": 103.33,
+     "ttSell": 105.97
+    },
+    "GBP": {
+     "ttBuy": 123.7,
+     "ttSell": 126.53
+    },
+    "HKD": {
+     "ttBuy": 11.85,
+     "ttSell": 12.04
+    },
+    "JPY": {
+     "ttBuy": 58.36,
+     "ttSell": 59.64,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 293.6,
+     "ttSell": 309.36
+    },
+    "NOK": {
+     "ttBuy": 9.79,
+     "ttSell": 9.94
+    },
+    "NZD": {
+     "ttBuy": 51.49,
+     "ttSell": 53.67
+    },
+    "OMR": {
+     "ttBuy": 237.06,
+     "ttSell": 250.73
+    },
+    "QAR": {
+     "ttBuy": 24.1,
+     "ttSell": 27.24
+    },
+    "SAR": {
+     "ttBuy": 23.73,
+     "ttSell": 26.38
+    },
+    "SEK": {
+     "ttBuy": 9.43,
+     "ttSell": 9.56
+    },
+    "SGD": {
+     "ttBuy": 72.24,
+     "ttSell": 74.05
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 286.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.54,
+     "ttSell": 5.82
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-12",
+   "rateTime": "3:33 PM",
+   "fileDate": "2026-11-12",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-12.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 93.5,
+     "ttSell": 94.35
+    },
+    "AED": {
+     "ttBuy": 24.95,
+     "ttSell": 26.22
+    },
+    "AUD": {
+     "ttBuy": 63.05,
+     "ttSell": 65.33
+    },
+    "BHD": {
+     "ttBuy": 233.08,
+     "ttSell": 260.57
+    },
+    "CAD": {
+     "ttBuy": 65.12,
+     "ttSell": 66.65
+    },
+    "CHF": {
+     "ttBuy": 110.95,
+     "ttSell": 114.69
+    },
+    "DKK": {
+     "ttBuy": 13.81,
+     "ttSell": 14.04
+    },
+    "EUR": {
+     "ttBuy": 102.74,
+     "ttSell": 105.38
+    },
+    "GBP": {
+     "ttBuy": 123.13,
+     "ttSell": 125.96
+    },
+    "HKD": {
+     "ttBuy": 11.89,
+     "ttSell": 12.07
+    },
+    "JPY": {
+     "ttBuy": 58.15,
+     "ttSell": 59.42,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 294.01,
+     "ttSell": 309.79
+    },
+    "NOK": {
+     "ttBuy": 9.74,
+     "ttSell": 9.89
+    },
+    "NZD": {
+     "ttBuy": 51.09,
+     "ttSell": 53.26
+    },
+    "OMR": {
+     "ttBuy": 237.58,
+     "ttSell": 251.28
+    },
+    "QAR": {
+     "ttBuy": 23.99,
+     "ttSell": 27.12
+    },
+    "SAR": {
+     "ttBuy": 23.8,
+     "ttSell": 26.21
+    },
+    "SEK": {
+     "ttBuy": 9.34,
+     "ttSell": 9.48
+    },
+    "SGD": {
+     "ttBuy": 72.18,
+     "ttSell": 73.98
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 285.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.51,
+     "ttSell": 5.79
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-13",
+   "rateTime": "2:28 PM",
+   "fileDate": "2026-11-15",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-15.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 93.8,
+     "ttSell": 94.65
+    },
+    "AED": {
+     "ttBuy": 25.03,
+     "ttSell": 26.31
+    },
+    "AUD": {
+     "ttBuy": 62.84,
+     "ttSell": 65.11
+    },
+    "BHD": {
+     "ttBuy": 235.63,
+     "ttSell": 263.59
+    },
+    "CAD": {
+     "ttBuy": 65.3,
+     "ttSell": 66.82
+    },
+    "CHF": {
+     "ttBuy": 110.87,
+     "ttSell": 114.59
+    },
+    "DKK": {
+     "ttBuy": 13.82,
+     "ttSell": 14.05
+    },
+    "EUR": {
+     "ttBuy": 102.87,
+     "ttSell": 105.5
+    },
+    "GBP": {
+     "ttBuy": 123.19,
+     "ttSell": 126.01
+    },
+    "HKD": {
+     "ttBuy": 11.92,
+     "ttSell": 12.1
+    },
+    "JPY": {
+     "ttBuy": 58.24,
+     "ttSell": 59.51,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 294.86,
+     "ttSell": 310.67
+    },
+    "NOK": {
+     "ttBuy": 9.78,
+     "ttSell": 9.92
+    },
+    "NZD": {
+     "ttBuy": 51.09,
+     "ttSell": 53.27
+    },
+    "OMR": {
+     "ttBuy": 238.33,
+     "ttSell": 252.07
+    },
+    "QAR": {
+     "ttBuy": 24.26,
+     "ttSell": 27.44
+    },
+    "SAR": {
+     "ttBuy": 23.94,
+     "ttSell": 26.18
+    },
+    "SEK": {
+     "ttBuy": 9.32,
+     "ttSell": 9.46
+    },
+    "SGD": {
+     "ttBuy": 72.3,
+     "ttSell": 74.11
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 285.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.48,
+     "ttSell": 5.76
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-16",
+   "rateTime": "1:32 PM",
+   "fileDate": "2026-11-16",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-16.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 93.6,
+     "ttSell": 94.45
+    },
+    "AED": {
+     "ttBuy": 24.98,
+     "ttSell": 26.25
+    },
+    "AUD": {
+     "ttBuy": 62.39,
+     "ttSell": 64.66
+    },
+    "BHD": {
+     "ttBuy": 235.14,
+     "ttSell": 263.11
+    },
+    "CAD": {
+     "ttBuy": 65.09,
+     "ttSell": 66.61
+    },
+    "CHF": {
+     "ttBuy": 110.25,
+     "ttSell": 113.94
+    },
+    "DKK": {
+     "ttBuy": 13.74,
+     "ttSell": 13.97
+    },
+    "EUR": {
+     "ttBuy": 102.29,
+     "ttSell": 104.92
+    },
+    "GBP": {
+     "ttBuy": 122.75,
+     "ttSell": 125.57
+    },
+    "HKD": {
+     "ttBuy": 11.89,
+     "ttSell": 12.08
+    },
+    "JPY": {
+     "ttBuy": 58.34,
+     "ttSell": 59.62,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 294.18,
+     "ttSell": 309.97
+    },
+    "NOK": {
+     "ttBuy": 9.75,
+     "ttSell": 9.89
+    },
+    "NZD": {
+     "ttBuy": 50.81,
+     "ttSell": 52.98
+    },
+    "OMR": {
+     "ttBuy": 237.81,
+     "ttSell": 251.54
+    },
+    "QAR": {
+     "ttBuy": 24.2,
+     "ttSell": 27.39
+    },
+    "SAR": {
+     "ttBuy": 23.75,
+     "ttSell": 26.45
+    },
+    "SEK": {
+     "ttBuy": 9.27,
+     "ttSell": 9.4
+    },
+    "SGD": {
+     "ttBuy": 72.08,
+     "ttSell": 73.88
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 284.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.41,
+     "ttSell": 5.68
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-17",
+   "rateTime": "11:08 AM",
+   "fileDate": "2026-11-17",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-17.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 93.2,
+     "ttSell": 94.05
+    },
+    "AED": {
+     "ttBuy": 24.87,
+     "ttSell": 26.14
+    },
+    "AUD": {
+     "ttBuy": 62.03,
+     "ttSell": 64.3
+    },
+    "BHD": {
+     "ttBuy": 234.19,
+     "ttSell": 262.11
+    },
+    "CAD": {
+     "ttBuy": 64.71,
+     "ttSell": 66.24
+    },
+    "CHF": {
+     "ttBuy": 109.71,
+     "ttSell": 113.38
+    },
+    "DKK": {
+     "ttBuy": 13.67,
+     "ttSell": 13.9
+    },
+    "EUR": {
+     "ttBuy": 101.74,
+     "ttSell": 104.37
+    },
+    "GBP": {
+     "ttBuy": 122.15,
+     "ttSell": 124.96
+    },
+    "HKD": {
+     "ttBuy": 11.84,
+     "ttSell": 12.03
+    },
+    "JPY": {
+     "ttBuy": 58.18,
+     "ttSell": 59.46,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 292.9,
+     "ttSell": 308.62
+    },
+    "NOK": {
+     "ttBuy": 9.63,
+     "ttSell": 9.78
+    },
+    "NZD": {
+     "ttBuy": 50.38,
+     "ttSell": 52.54
+    },
+    "OMR": {
+     "ttBuy": 236.8,
+     "ttSell": 250.48
+    },
+    "QAR": {
+     "ttBuy": 24.06,
+     "ttSell": 27.23
+    },
+    "SAR": {
+     "ttBuy": 23.68,
+     "ttSell": 26.3
+    },
+    "SEK": {
+     "ttBuy": 9.22,
+     "ttSell": 9.35
+    },
+    "SGD": {
+     "ttBuy": 71.79,
+     "ttSell": 73.59
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 284.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.39,
+     "ttSell": 5.66
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-18",
+   "rateTime": "10:01 AM",
+   "fileDate": "2026-11-18",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-18.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.95,
+     "ttSell": 93.8
+    },
+    "AED": {
+     "ttBuy": 24.81,
+     "ttSell": 26.07
+    },
+    "AUD": {
+     "ttBuy": 61.67,
+     "ttSell": 63.93
+    },
+    "BHD": {
+     "ttBuy": 234.15,
+     "ttSell": 262.1
+    },
+    "CAD": {
+     "ttBuy": 64.5,
+     "ttSell": 66.02
+    },
+    "CHF": {
+     "ttBuy": 109.26,
+     "ttSell": 112.93
+    },
+    "DKK": {
+     "ttBuy": 13.62,
+     "ttSell": 13.84
+    },
+    "EUR": {
+     "ttBuy": 101.32,
+     "ttSell": 103.94
+    },
+    "GBP": {
+     "ttBuy": 121.85,
+     "ttSell": 124.66
+    },
+    "HKD": {
+     "ttBuy": 11.81,
+     "ttSell": 12.0
+    },
+    "JPY": {
+     "ttBuy": 57.96,
+     "ttSell": 59.23,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.9,
+     "ttSell": 307.58
+    },
+    "NOK": {
+     "ttBuy": 9.62,
+     "ttSell": 9.76
+    },
+    "NZD": {
+     "ttBuy": 50.23,
+     "ttSell": 52.38
+    },
+    "OMR": {
+     "ttBuy": 236.17,
+     "ttSell": 249.83
+    },
+    "QAR": {
+     "ttBuy": 24.1,
+     "ttSell": 27.29
+    },
+    "SAR": {
+     "ttBuy": 23.58,
+     "ttSell": 26.31
+    },
+    "SEK": {
+     "ttBuy": 9.15,
+     "ttSell": 9.28
+    },
+    "SGD": {
+     "ttBuy": 71.54,
+     "ttSell": 73.33
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 283.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.37,
+     "ttSell": 5.65
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-19",
+   "rateTime": "2:02 PM",
+   "fileDate": "2026-11-19",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-19.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.8,
+     "ttSell": 93.65
+    },
+    "AED": {
+     "ttBuy": 24.77,
+     "ttSell": 26.03
+    },
+    "AUD": {
+     "ttBuy": 61.33,
+     "ttSell": 63.58
+    },
+    "BHD": {
+     "ttBuy": 233.8,
+     "ttSell": 261.76
+    },
+    "CAD": {
+     "ttBuy": 64.34,
+     "ttSell": 65.84
+    },
+    "CHF": {
+     "ttBuy": 108.79,
+     "ttSell": 112.43
+    },
+    "DKK": {
+     "ttBuy": 13.59,
+     "ttSell": 13.81
+    },
+    "EUR": {
+     "ttBuy": 101.1,
+     "ttSell": 103.72
+    },
+    "GBP": {
+     "ttBuy": 121.22,
+     "ttSell": 124.02
+    },
+    "HKD": {
+     "ttBuy": 11.79,
+     "ttSell": 11.98
+    },
+    "JPY": {
+     "ttBuy": 57.72,
+     "ttSell": 58.99,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.42,
+     "ttSell": 307.07
+    },
+    "NOK": {
+     "ttBuy": 9.52,
+     "ttSell": 9.66
+    },
+    "NZD": {
+     "ttBuy": 50.27,
+     "ttSell": 52.43
+    },
+    "OMR": {
+     "ttBuy": 235.78,
+     "ttSell": 249.42
+    },
+    "QAR": {
+     "ttBuy": 24.07,
+     "ttSell": 27.25
+    },
+    "SAR": {
+     "ttBuy": 23.62,
+     "ttSell": 26.31
+    },
+    "SEK": {
+     "ttBuy": 9.11,
+     "ttSell": 9.24
+    },
+    "SGD": {
+     "ttBuy": 71.41,
+     "ttSell": 73.2
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 282.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.27,
+     "ttSell": 5.54
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-20",
+   "rateTime": "3:23 PM",
+   "fileDate": "2026-11-20",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-20.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.3,
+     "ttSell": 93.15
+    },
+    "AED": {
+     "ttBuy": 24.63,
+     "ttSell": 25.89
+    },
+    "AUD": {
+     "ttBuy": 60.67,
+     "ttSell": 62.9
+    },
+    "BHD": {
+     "ttBuy": 231.78,
+     "ttSell": 259.47
+    },
+    "CAD": {
+     "ttBuy": 64.03,
+     "ttSell": 65.53
+    },
+    "CHF": {
+     "ttBuy": 108.43,
+     "ttSell": 112.07
+    },
+    "DKK": {
+     "ttBuy": 13.5,
+     "ttSell": 13.73
+    },
+    "EUR": {
+     "ttBuy": 100.47,
+     "ttSell": 103.07
+    },
+    "GBP": {
+     "ttBuy": 120.22,
+     "ttSell": 123.0
+    },
+    "HKD": {
+     "ttBuy": 11.74,
+     "ttSell": 11.92
+    },
+    "JPY": {
+     "ttBuy": 57.75,
+     "ttSell": 59.02,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.95,
+     "ttSell": 305.54
+    },
+    "NOK": {
+     "ttBuy": 9.4,
+     "ttSell": 9.54
+    },
+    "NZD": {
+     "ttBuy": 49.97,
+     "ttSell": 52.11
+    },
+    "OMR": {
+     "ttBuy": 234.5,
+     "ttSell": 248.08
+    },
+    "QAR": {
+     "ttBuy": 23.93,
+     "ttSell": 27.09
+    },
+    "SAR": {
+     "ttBuy": 23.5,
+     "ttSell": 26.15
+    },
+    "SEK": {
+     "ttBuy": 9.03,
+     "ttSell": 9.16
+    },
+    "SGD": {
+     "ttBuy": 71.03,
+     "ttSell": 72.81
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.18,
+     "ttSell": 5.44
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-21",
+   "rateTime": "9:54 AM",
+   "fileDate": "2026-11-22",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-22.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.2,
+     "ttSell": 93.05
+    },
+    "AED": {
+     "ttBuy": 24.61,
+     "ttSell": 25.86
+    },
+    "AUD": {
+     "ttBuy": 60.2,
+     "ttSell": 62.46
+    },
+    "BHD": {
+     "ttBuy": 239.58,
+     "ttSell": 251.79
+    },
+    "CAD": {
+     "ttBuy": 63.79,
+     "ttSell": 65.31
+    },
+    "CHF": {
+     "ttBuy": 108.42,
+     "ttSell": 112.12
+    },
+    "DKK": {
+     "ttBuy": 13.48,
+     "ttSell": 13.7
+    },
+    "EUR": {
+     "ttBuy": 100.34,
+     "ttSell": 102.97
+    },
+    "GBP": {
+     "ttBuy": 119.76,
+     "ttSell": 122.56
+    },
+    "HKD": {
+     "ttBuy": 11.73,
+     "ttSell": 11.91
+    },
+    "JPY": {
+     "ttBuy": 57.78,
+     "ttSell": 59.06,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.46,
+     "ttSell": 305.03
+    },
+    "NOK": {
+     "ttBuy": 9.42,
+     "ttSell": 9.56
+    },
+    "NZD": {
+     "ttBuy": 49.59,
+     "ttSell": 51.77
+    },
+    "OMR": {
+     "ttBuy": 235.81,
+     "ttSell": 249.48
+    },
+    "QAR": {
+     "ttBuy": 24.8,
+     "ttSell": 26.08
+    },
+    "SAR": {
+     "ttBuy": 23.67,
+     "ttSell": 26.12
+    },
+    "SEK": {
+     "ttBuy": 8.99,
+     "ttSell": 9.12
+    },
+    "SGD": {
+     "ttBuy": 70.91,
+     "ttSell": 72.74
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.12,
+     "ttSell": 5.43
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-23",
+   "rateTime": "9:54 AM",
+   "fileDate": "2026-11-24",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-24.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.4,
+     "ttSell": 93.25
+    },
+    "AED": {
+     "ttBuy": 24.66,
+     "ttSell": 25.92
+    },
+    "AUD": {
+     "ttBuy": 60.5,
+     "ttSell": 62.74
+    },
+    "BHD": {
+     "ttBuy": 233.2,
+     "ttSell": 261.1
+    },
+    "CAD": {
+     "ttBuy": 64.02,
+     "ttSell": 65.52
+    },
+    "CHF": {
+     "ttBuy": 108.68,
+     "ttSell": 112.33
+    },
+    "DKK": {
+     "ttBuy": 13.52,
+     "ttSell": 13.75
+    },
+    "EUR": {
+     "ttBuy": 100.61,
+     "ttSell": 103.22
+    },
+    "GBP": {
+     "ttBuy": 120.27,
+     "ttSell": 123.06
+    },
+    "HKD": {
+     "ttBuy": 11.75,
+     "ttSell": 11.93
+    },
+    "JPY": {
+     "ttBuy": 57.74,
+     "ttSell": 59.01,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.09,
+     "ttSell": 305.68
+    },
+    "NOK": {
+     "ttBuy": 9.45,
+     "ttSell": 9.59
+    },
+    "NZD": {
+     "ttBuy": 49.71,
+     "ttSell": 51.85
+    },
+    "OMR": {
+     "ttBuy": 236.66,
+     "ttSell": 250.37
+    },
+    "QAR": {
+     "ttBuy": 23.93,
+     "ttSell": 27.09
+    },
+    "SAR": {
+     "ttBuy": 23.56,
+     "ttSell": 26.25
+    },
+    "SEK": {
+     "ttBuy": 9.02,
+     "ttSell": 9.15
+    },
+    "SGD": {
+     "ttBuy": 71.05,
+     "ttSell": 72.82
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.19,
+     "ttSell": 5.45
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-25",
+   "rateTime": "1:29 PM",
+   "fileDate": "2026-11-25",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-25.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.85,
+     "ttSell": 92.7
+    },
+    "AED": {
+     "ttBuy": 24.51,
+     "ttSell": 25.76
+    },
+    "AUD": {
+     "ttBuy": 59.52,
+     "ttSell": 61.74
+    },
+    "BHD": {
+     "ttBuy": 231.43,
+     "ttSell": 259.15
+    },
+    "CAD": {
+     "ttBuy": 63.84,
+     "ttSell": 65.35
+    },
+    "CHF": {
+     "ttBuy": 108.74,
+     "ttSell": 112.42
+    },
+    "DKK": {
+     "ttBuy": 13.4,
+     "ttSell": 13.62
+    },
+    "EUR": {
+     "ttBuy": 99.68,
+     "ttSell": 102.27
+    },
+    "GBP": {
+     "ttBuy": 119.32,
+     "ttSell": 122.1
+    },
+    "HKD": {
+     "ttBuy": 11.68,
+     "ttSell": 11.86
+    },
+    "JPY": {
+     "ttBuy": 57.38,
+     "ttSell": 58.64,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 288.16,
+     "ttSell": 303.67
+    },
+    "NOK": {
+     "ttBuy": 9.28,
+     "ttSell": 9.42
+    },
+    "NZD": {
+     "ttBuy": 49.3,
+     "ttSell": 51.43
+    },
+    "OMR": {
+     "ttBuy": 233.37,
+     "ttSell": 246.9
+    },
+    "QAR": {
+     "ttBuy": 24.7,
+     "ttSell": 25.95
+    },
+    "SAR": {
+     "ttBuy": 23.37,
+     "ttSell": 26.03
+    },
+    "SEK": {
+     "ttBuy": 8.91,
+     "ttSell": 9.03
+    },
+    "SGD": {
+     "ttBuy": 70.58,
+     "ttSell": 72.35
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 278.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.12,
+     "ttSell": 5.37
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-26",
+   "rateTime": "9:09 AM",
+   "fileDate": "2026-11-26",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-26.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.1,
+     "ttSell": 92.95
+    },
+    "AED": {
+     "ttBuy": 24.58,
+     "ttSell": 25.83
+    },
+    "AUD": {
+     "ttBuy": 60.32,
+     "ttSell": 62.55
+    },
+    "BHD": {
+     "ttBuy": 232.49,
+     "ttSell": 260.35
+    },
+    "CAD": {
+     "ttBuy": 64.3,
+     "ttSell": 65.82
+    },
+    "CHF": {
+     "ttBuy": 109.37,
+     "ttSell": 113.07
+    },
+    "DKK": {
+     "ttBuy": 13.46,
+     "ttSell": 13.68
+    },
+    "EUR": {
+     "ttBuy": 100.13,
+     "ttSell": 102.73
+    },
+    "GBP": {
+     "ttBuy": 119.84,
+     "ttSell": 122.64
+    },
+    "HKD": {
+     "ttBuy": 11.71,
+     "ttSell": 11.9
+    },
+    "JPY": {
+     "ttBuy": 57.48,
+     "ttSell": 58.75,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 288.9,
+     "ttSell": 304.45
+    },
+    "NOK": {
+     "ttBuy": 9.36,
+     "ttSell": 9.5
+    },
+    "NZD": {
+     "ttBuy": 49.67,
+     "ttSell": 51.81
+    },
+    "OMR": {
+     "ttBuy": 234.0,
+     "ttSell": 247.55
+    },
+    "QAR": {
+     "ttBuy": 23.93,
+     "ttSell": 27.1
+    },
+    "SAR": {
+     "ttBuy": 23.43,
+     "ttSell": 26.1
+    },
+    "SEK": {
+     "ttBuy": 8.97,
+     "ttSell": 9.1
+    },
+    "SGD": {
+     "ttBuy": 70.84,
+     "ttSell": 72.61
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 279.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.15,
+     "ttSell": 5.41
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-27",
+   "rateTime": "3:19 PM",
+   "fileDate": "2026-11-29",
+   "sourcePdf": "sbi-rates/2026/11/2026-11-29.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.5,
+     "ttSell": 93.35
+    },
+    "AED": {
+     "ttBuy": 24.69,
+     "ttSell": 25.94
+    },
+    "AUD": {
+     "ttBuy": 60.85,
+     "ttSell": 63.1
+    },
+    "BHD": {
+     "ttBuy": 233.1,
+     "ttSell": 260.98
+    },
+    "CAD": {
+     "ttBuy": 64.5,
+     "ttSell": 66.02
+    },
+    "CHF": {
+     "ttBuy": 109.57,
+     "ttSell": 113.32
+    },
+    "DKK": {
+     "ttBuy": 13.53,
+     "ttSell": 13.76
+    },
+    "EUR": {
+     "ttBuy": 100.69,
+     "ttSell": 103.31
+    },
+    "GBP": {
+     "ttBuy": 120.55,
+     "ttSell": 123.34
+    },
+    "HKD": {
+     "ttBuy": 11.78,
+     "ttSell": 11.96
+    },
+    "JPY": {
+     "ttBuy": 57.69,
+     "ttSell": 58.95,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.61,
+     "ttSell": 305.18
+    },
+    "NOK": {
+     "ttBuy": 9.48,
+     "ttSell": 9.62
+    },
+    "NZD": {
+     "ttBuy": 49.93,
+     "ttSell": 52.07
+    },
+    "OMR": {
+     "ttBuy": 235.02,
+     "ttSell": 248.62
+    },
+    "QAR": {
+     "ttBuy": 23.98,
+     "ttSell": 27.16
+    },
+    "SAR": {
+     "ttBuy": 23.54,
+     "ttSell": 26.24
+    },
+    "SEK": {
+     "ttBuy": 9.05,
+     "ttSell": 9.18
+    },
+    "SGD": {
+     "ttBuy": 71.22,
+     "ttSell": 73.0
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.22,
+     "ttSell": 5.49
+    }
+   }
+  },
+  {
+   "rateDate": "2026-11-30",
+   "rateTime": "2:46 PM",
+   "fileDate": "2026-12-01",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-01.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.0,
+     "ttSell": 92.85
+    },
+    "AED": {
+     "ttBuy": 24.55,
+     "ttSell": 25.81
+    },
+    "AUD": {
+     "ttBuy": 60.11,
+     "ttSell": 62.34
+    },
+    "BHD": {
+     "ttBuy": 230.5,
+     "ttSell": 258.09
+    },
+    "CAD": {
+     "ttBuy": 64.05,
+     "ttSell": 65.56
+    },
+    "CHF": {
+     "ttBuy": 108.38,
+     "ttSell": 112.03
+    },
+    "DKK": {
+     "ttBuy": 13.39,
+     "ttSell": 13.62
+    },
+    "EUR": {
+     "ttBuy": 99.65,
+     "ttSell": 102.24
+    },
+    "GBP": {
+     "ttBuy": 119.58,
+     "ttSell": 122.36
+    },
+    "HKD": {
+     "ttBuy": 11.71,
+     "ttSell": 11.89
+    },
+    "JPY": {
+     "ttBuy": 57.25,
+     "ttSell": 58.51,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.54,
+     "ttSell": 305.13
+    },
+    "NOK": {
+     "ttBuy": 9.33,
+     "ttSell": 9.47
+    },
+    "NZD": {
+     "ttBuy": 49.28,
+     "ttSell": 51.41
+    },
+    "OMR": {
+     "ttBuy": 233.74,
+     "ttSell": 247.29
+    },
+    "QAR": {
+     "ttBuy": 23.72,
+     "ttSell": 26.86
+    },
+    "SAR": {
+     "ttBuy": 23.34,
+     "ttSell": 26.0
+    },
+    "SEK": {
+     "ttBuy": 8.92,
+     "ttSell": 9.05
+    },
+    "SGD": {
+     "ttBuy": 70.78,
+     "ttSell": 72.56
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.17,
+     "ttSell": 5.44
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-02",
+   "rateTime": "9:14 AM",
+   "fileDate": "2026-12-02",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-02.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.26,
+     "ttSell": 93.11
+    },
+    "AED": {
+     "ttBuy": 24.62,
+     "ttSell": 25.88
+    },
+    "AUD": {
+     "ttBuy": 60.26,
+     "ttSell": 62.49
+    },
+    "BHD": {
+     "ttBuy": 230.93,
+     "ttSell": 258.63
+    },
+    "CAD": {
+     "ttBuy": 64.19,
+     "ttSell": 65.71
+    },
+    "CHF": {
+     "ttBuy": 107.65,
+     "ttSell": 111.24
+    },
+    "DKK": {
+     "ttBuy": 13.35,
+     "ttSell": 13.57
+    },
+    "EUR": {
+     "ttBuy": 99.3,
+     "ttSell": 101.9
+    },
+    "GBP": {
+     "ttBuy": 119.23,
+     "ttSell": 122.01
+    },
+    "HKD": {
+     "ttBuy": 11.73,
+     "ttSell": 11.92
+    },
+    "JPY": {
+     "ttBuy": 57.05,
+     "ttSell": 58.3,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.37,
+     "ttSell": 305.99
+    },
+    "NOK": {
+     "ttBuy": 9.36,
+     "ttSell": 9.5
+    },
+    "NZD": {
+     "ttBuy": 49.26,
+     "ttSell": 51.4
+    },
+    "OMR": {
+     "ttBuy": 234.39,
+     "ttSell": 247.99
+    },
+    "QAR": {
+     "ttBuy": 23.7,
+     "ttSell": 26.84
+    },
+    "SAR": {
+     "ttBuy": 23.41,
+     "ttSell": 26.08
+    },
+    "SEK": {
+     "ttBuy": 8.92,
+     "ttSell": 9.05
+    },
+    "SGD": {
+     "ttBuy": 70.76,
+     "ttSell": 72.53
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.18,
+     "ttSell": 5.44
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-03",
+   "rateTime": "3:57 PM",
+   "fileDate": "2026-12-03",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-03.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.4,
+     "ttSell": 93.25
+    },
+    "AED": {
+     "ttBuy": 24.66,
+     "ttSell": 25.92
+    },
+    "AUD": {
+     "ttBuy": 60.48,
+     "ttSell": 62.72
+    },
+    "BHD": {
+     "ttBuy": 231.93,
+     "ttSell": 259.83
+    },
+    "CAD": {
+     "ttBuy": 64.37,
+     "ttSell": 65.88
+    },
+    "CHF": {
+     "ttBuy": 107.62,
+     "ttSell": 111.21
+    },
+    "DKK": {
+     "ttBuy": 13.35,
+     "ttSell": 13.57
+    },
+    "EUR": {
+     "ttBuy": 99.3,
+     "ttSell": 101.9
+    },
+    "GBP": {
+     "ttBuy": 119.06,
+     "ttSell": 121.84
+    },
+    "HKD": {
+     "ttBuy": 11.76,
+     "ttSell": 11.94
+    },
+    "JPY": {
+     "ttBuy": 57.29,
+     "ttSell": 58.54,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.81,
+     "ttSell": 306.45
+    },
+    "NOK": {
+     "ttBuy": 9.36,
+     "ttSell": 9.5
+    },
+    "NZD": {
+     "ttBuy": 49.17,
+     "ttSell": 51.31
+    },
+    "OMR": {
+     "ttBuy": 234.75,
+     "ttSell": 248.36
+    },
+    "QAR": {
+     "ttBuy": 23.86,
+     "ttSell": 27.04
+    },
+    "SAR": {
+     "ttBuy": 23.48,
+     "ttSell": 26.06
+    },
+    "SEK": {
+     "ttBuy": 8.89,
+     "ttSell": 9.02
+    },
+    "SGD": {
+     "ttBuy": 70.88,
+     "ttSell": 72.65
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.23,
+     "ttSell": 5.49
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-04",
+   "rateTime": "9:07 AM",
+   "fileDate": "2026-12-04",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-04.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.5,
+     "ttSell": 93.35
+    },
+    "AED": {
+     "ttBuy": 24.69,
+     "ttSell": 25.94
+    },
+    "AUD": {
+     "ttBuy": 60.3,
+     "ttSell": 62.54
+    },
+    "BHD": {
+     "ttBuy": 232.47,
+     "ttSell": 260.49
+    },
+    "CAD": {
+     "ttBuy": 64.4,
+     "ttSell": 65.92
+    },
+    "CHF": {
+     "ttBuy": 107.38,
+     "ttSell": 110.96
+    },
+    "DKK": {
+     "ttBuy": 13.34,
+     "ttSell": 13.56
+    },
+    "EUR": {
+     "ttBuy": 99.22,
+     "ttSell": 101.81
+    },
+    "GBP": {
+     "ttBuy": 119.08,
+     "ttSell": 121.87
+    },
+    "HKD": {
+     "ttBuy": 11.77,
+     "ttSell": 11.95
+    },
+    "JPY": {
+     "ttBuy": 57.18,
+     "ttSell": 58.43,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.12,
+     "ttSell": 306.77
+    },
+    "NOK": {
+     "ttBuy": 9.34,
+     "ttSell": 9.48
+    },
+    "NZD": {
+     "ttBuy": 49.01,
+     "ttSell": 51.15
+    },
+    "OMR": {
+     "ttBuy": 234.98,
+     "ttSell": 248.61
+    },
+    "QAR": {
+     "ttBuy": 23.86,
+     "ttSell": 27.03
+    },
+    "SAR": {
+     "ttBuy": 23.52,
+     "ttSell": 26.14
+    },
+    "SEK": {
+     "ttBuy": 8.9,
+     "ttSell": 9.03
+    },
+    "SGD": {
+     "ttBuy": 70.88,
+     "ttSell": 72.66
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.2,
+     "ttSell": 5.47
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-05",
+   "rateTime": "9:11 AM",
+   "fileDate": "2026-12-06",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-06.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.6,
+     "ttSell": 93.45
+    },
+    "AED": {
+     "ttBuy": 24.71,
+     "ttSell": 25.97
+    },
+    "AUD": {
+     "ttBuy": 60.12,
+     "ttSell": 62.39
+    },
+    "BHD": {
+     "ttBuy": 233.65,
+     "ttSell": 261.84
+    },
+    "CAD": {
+     "ttBuy": 64.56,
+     "ttSell": 66.1
+    },
+    "CHF": {
+     "ttBuy": 107.37,
+     "ttSell": 110.99
+    },
+    "DKK": {
+     "ttBuy": 13.37,
+     "ttSell": 13.59
+    },
+    "EUR": {
+     "ttBuy": 99.44,
+     "ttSell": 102.07
+    },
+    "GBP": {
+     "ttBuy": 119.44,
+     "ttSell": 122.26
+    },
+    "HKD": {
+     "ttBuy": 11.78,
+     "ttSell": 11.97
+    },
+    "JPY": {
+     "ttBuy": 57.26,
+     "ttSell": 58.51,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.44,
+     "ttSell": 307.11
+    },
+    "NOK": {
+     "ttBuy": 9.31,
+     "ttSell": 9.45
+    },
+    "NZD": {
+     "ttBuy": 48.96,
+     "ttSell": 51.15
+    },
+    "OMR": {
+     "ttBuy": 235.38,
+     "ttSell": 249.02
+    },
+    "QAR": {
+     "ttBuy": 24.91,
+     "ttSell": 26.17
+    },
+    "SAR": {
+     "ttBuy": 23.54,
+     "ttSell": 26.19
+    },
+    "SEK": {
+     "ttBuy": 8.9,
+     "ttSell": 9.04
+    },
+    "SGD": {
+     "ttBuy": 70.89,
+     "ttSell": 72.71
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.17,
+     "ttSell": 5.47
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-07",
+   "rateTime": "2:35 PM",
+   "fileDate": "2026-12-07",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-07.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.4,
+     "ttSell": 93.25
+    },
+    "AED": {
+     "ttBuy": 24.66,
+     "ttSell": 25.92
+    },
+    "AUD": {
+     "ttBuy": 60.18,
+     "ttSell": 62.42
+    },
+    "BHD": {
+     "ttBuy": 233.0,
+     "ttSell": 261.12
+    },
+    "CAD": {
+     "ttBuy": 64.6,
+     "ttSell": 66.12
+    },
+    "CHF": {
+     "ttBuy": 107.26,
+     "ttSell": 110.84
+    },
+    "DKK": {
+     "ttBuy": 13.37,
+     "ttSell": 13.59
+    },
+    "EUR": {
+     "ttBuy": 99.46,
+     "ttSell": 102.05
+    },
+    "GBP": {
+     "ttBuy": 119.41,
+     "ttSell": 122.2
+    },
+    "HKD": {
+     "ttBuy": 11.76,
+     "ttSell": 11.94
+    },
+    "JPY": {
+     "ttBuy": 57.22,
+     "ttSell": 58.47,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.89,
+     "ttSell": 305.48
+    },
+    "NOK": {
+     "ttBuy": 9.32,
+     "ttSell": 9.46
+    },
+    "NZD": {
+     "ttBuy": 49.06,
+     "ttSell": 51.2
+    },
+    "OMR": {
+     "ttBuy": 234.76,
+     "ttSell": 248.36
+    },
+    "QAR": {
+     "ttBuy": 23.97,
+     "ttSell": 27.18
+    },
+    "SAR": {
+     "ttBuy": 23.53,
+     "ttSell": 26.23
+    },
+    "SEK": {
+     "ttBuy": 8.92,
+     "ttSell": 9.04
+    },
+    "SGD": {
+     "ttBuy": 70.89,
+     "ttSell": 72.67
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.21,
+     "ttSell": 5.48
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-08",
+   "rateTime": "9:06 AM",
+   "fileDate": "2026-12-08",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-08.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.2,
+     "ttSell": 93.05
+    },
+    "AED": {
+     "ttBuy": 24.61,
+     "ttSell": 25.86
+    },
+    "AUD": {
+     "ttBuy": 59.67,
+     "ttSell": 61.91
+    },
+    "BHD": {
+     "ttBuy": 232.26,
+     "ttSell": 260.21
+    },
+    "CAD": {
+     "ttBuy": 64.19,
+     "ttSell": 65.71
+    },
+    "CHF": {
+     "ttBuy": 106.82,
+     "ttSell": 110.38
+    },
+    "DKK": {
+     "ttBuy": 13.35,
+     "ttSell": 13.58
+    },
+    "EUR": {
+     "ttBuy": 99.35,
+     "ttSell": 101.94
+    },
+    "GBP": {
+     "ttBuy": 118.91,
+     "ttSell": 121.7
+    },
+    "HKD": {
+     "ttBuy": 11.73,
+     "ttSell": 11.92
+    },
+    "JPY": {
+     "ttBuy": 57.12,
+     "ttSell": 58.37,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.83,
+     "ttSell": 306.47
+    },
+    "NOK": {
+     "ttBuy": 9.28,
+     "ttSell": 9.42
+    },
+    "NZD": {
+     "ttBuy": 48.95,
+     "ttSell": 51.1
+    },
+    "OMR": {
+     "ttBuy": 234.25,
+     "ttSell": 247.84
+    },
+    "QAR": {
+     "ttBuy": 23.89,
+     "ttSell": 27.07
+    },
+    "SAR": {
+     "ttBuy": 23.44,
+     "ttSell": 26.13
+    },
+    "SEK": {
+     "ttBuy": 8.91,
+     "ttSell": 9.04
+    },
+    "SGD": {
+     "ttBuy": 70.72,
+     "ttSell": 72.49
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.19,
+     "ttSell": 5.46
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-09",
+   "rateTime": "10:54 AM",
+   "fileDate": "2026-12-10",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-10.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.1,
+     "ttSell": 92.95
+    },
+    "AED": {
+     "ttBuy": 24.58,
+     "ttSell": 25.83
+    },
+    "AUD": {
+     "ttBuy": 59.85,
+     "ttSell": 62.08
+    },
+    "BHD": {
+     "ttBuy": 232.24,
+     "ttSell": 260.21
+    },
+    "CAD": {
+     "ttBuy": 64.2,
+     "ttSell": 65.71
+    },
+    "CHF": {
+     "ttBuy": 106.39,
+     "ttSell": 109.92
+    },
+    "DKK": {
+     "ttBuy": 13.34,
+     "ttSell": 13.56
+    },
+    "EUR": {
+     "ttBuy": 99.22,
+     "ttSell": 101.81
+    },
+    "GBP": {
+     "ttBuy": 119.03,
+     "ttSell": 121.81
+    },
+    "HKD": {
+     "ttBuy": 11.73,
+     "ttSell": 11.91
+    },
+    "JPY": {
+     "ttBuy": 56.87,
+     "ttSell": 58.11,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.5,
+     "ttSell": 306.14
+    },
+    "NOK": {
+     "ttBuy": 9.32,
+     "ttSell": 9.45
+    },
+    "NZD": {
+     "ttBuy": 49.12,
+     "ttSell": 51.26
+    },
+    "OMR": {
+     "ttBuy": 233.99,
+     "ttSell": 247.56
+    },
+    "QAR": {
+     "ttBuy": 23.85,
+     "ttSell": 27.03
+    },
+    "SAR": {
+     "ttBuy": 23.42,
+     "ttSell": 26.09
+    },
+    "SEK": {
+     "ttBuy": 8.87,
+     "ttSell": 9.0
+    },
+    "SGD": {
+     "ttBuy": 70.65,
+     "ttSell": 72.41
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 280.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.18,
+     "ttSell": 5.45
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-10",
+   "rateTime": "2:40 PM",
+   "fileDate": "2026-12-11",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-11.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.35,
+     "ttSell": 93.2
+    },
+    "AED": {
+     "ttBuy": 24.65,
+     "ttSell": 25.9
+    },
+    "AUD": {
+     "ttBuy": 59.89,
+     "ttSell": 62.12
+    },
+    "BHD": {
+     "ttBuy": 232.8,
+     "ttSell": 260.8
+    },
+    "CAD": {
+     "ttBuy": 63.99,
+     "ttSell": 65.49
+    },
+    "CHF": {
+     "ttBuy": 106.44,
+     "ttSell": 109.96
+    },
+    "DKK": {
+     "ttBuy": 13.36,
+     "ttSell": 13.58
+    },
+    "EUR": {
+     "ttBuy": 99.38,
+     "ttSell": 101.98
+    },
+    "GBP": {
+     "ttBuy": 119.44,
+     "ttSell": 122.22
+    },
+    "HKD": {
+     "ttBuy": 11.75,
+     "ttSell": 11.94
+    },
+    "JPY": {
+     "ttBuy": 56.94,
+     "ttSell": 58.18,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.2,
+     "ttSell": 306.86
+    },
+    "NOK": {
+     "ttBuy": 9.37,
+     "ttSell": 9.51
+    },
+    "NZD": {
+     "ttBuy": 49.08,
+     "ttSell": 51.22
+    },
+    "OMR": {
+     "ttBuy": 234.64,
+     "ttSell": 248.24
+    },
+    "QAR": {
+     "ttBuy": 24.87,
+     "ttSell": 26.15
+    },
+    "SAR": {
+     "ttBuy": 23.5,
+     "ttSell": 26.17
+    },
+    "SEK": {
+     "ttBuy": 8.87,
+     "ttSell": 9.0
+    },
+    "SGD": {
+     "ttBuy": 70.86,
+     "ttSell": 72.64
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 281.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.19,
+     "ttSell": 5.45
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-11",
+   "rateTime": "3:06 PM",
+   "fileDate": "2026-12-14",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-14.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.0,
+     "ttSell": 92.85
+    },
+    "AED": {
+     "ttBuy": 24.55,
+     "ttSell": 25.81
+    },
+    "AUD": {
+     "ttBuy": 59.26,
+     "ttSell": 61.48
+    },
+    "BHD": {
+     "ttBuy": 229.98,
+     "ttSell": 257.66
+    },
+    "CAD": {
+     "ttBuy": 63.69,
+     "ttSell": 65.18
+    },
+    "CHF": {
+     "ttBuy": 106.16,
+     "ttSell": 109.68
+    },
+    "DKK": {
+     "ttBuy": 13.28,
+     "ttSell": 13.51
+    },
+    "EUR": {
+     "ttBuy": 98.84,
+     "ttSell": 101.43
+    },
+    "GBP": {
+     "ttBuy": 118.48,
+     "ttSell": 121.25
+    },
+    "HKD": {
+     "ttBuy": 11.71,
+     "ttSell": 11.89
+    },
+    "JPY": {
+     "ttBuy": 56.76,
+     "ttSell": 58.0,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.83,
+     "ttSell": 306.49
+    },
+    "NOK": {
+     "ttBuy": 9.25,
+     "ttSell": 9.38
+    },
+    "NZD": {
+     "ttBuy": 48.82,
+     "ttSell": 50.94
+    },
+    "OMR": {
+     "ttBuy": 233.74,
+     "ttSell": 247.3
+    },
+    "QAR": {
+     "ttBuy": 23.6,
+     "ttSell": 26.74
+    },
+    "SAR": {
+     "ttBuy": 24.32,
+     "ttSell": 26.04
+    },
+    "SEK": {
+     "ttBuy": 8.81,
+     "ttSell": 8.93
+    },
+    "SGD": {
+     "ttBuy": 70.49,
+     "ttSell": 72.25
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 279.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.14,
+     "ttSell": 5.41
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-15",
+   "rateTime": "9:08 AM",
+   "fileDate": "2026-12-15",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-15.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.6,
+     "ttSell": 92.45
+    },
+    "AED": {
+     "ttBuy": 24.45,
+     "ttSell": 25.69
+    },
+    "AUD": {
+     "ttBuy": 58.23,
+     "ttSell": 60.44
+    },
+    "BHD": {
+     "ttBuy": 230.27,
+     "ttSell": 258.17
+    },
+    "CAD": {
+     "ttBuy": 63.04,
+     "ttSell": 64.52
+    },
+    "CHF": {
+     "ttBuy": 104.43,
+     "ttSell": 107.87
+    },
+    "DKK": {
+     "ttBuy": 13.11,
+     "ttSell": 13.33
+    },
+    "EUR": {
+     "ttBuy": 97.56,
+     "ttSell": 100.14
+    },
+    "GBP": {
+     "ttBuy": 116.82,
+     "ttSell": 119.58
+    },
+    "HKD": {
+     "ttBuy": 11.65,
+     "ttSell": 11.84
+    },
+    "JPY": {
+     "ttBuy": 56.27,
+     "ttSell": 57.51,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 289.59,
+     "ttSell": 305.19
+    },
+    "NOK": {
+     "ttBuy": 9.07,
+     "ttSell": 9.21
+    },
+    "NZD": {
+     "ttBuy": 48.2,
+     "ttSell": 50.32
+    },
+    "OMR": {
+     "ttBuy": 232.72,
+     "ttSell": 246.25
+    },
+    "QAR": {
+     "ttBuy": 23.63,
+     "ttSell": 26.8
+    },
+    "SAR": {
+     "ttBuy": 23.21,
+     "ttSell": 25.89
+    },
+    "SEK": {
+     "ttBuy": 8.67,
+     "ttSell": 8.8
+    },
+    "SGD": {
+     "ttBuy": 69.91,
+     "ttSell": 71.66
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 278.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.09,
+     "ttSell": 5.36
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-16",
+   "rateTime": "9:05 AM",
+   "fileDate": "2026-12-16",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-16.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.55,
+     "ttSell": 92.4
+    },
+    "AED": {
+     "ttBuy": 24.43,
+     "ttSell": 25.68
+    },
+    "AUD": {
+     "ttBuy": 58.0,
+     "ttSell": 60.21
+    },
+    "BHD": {
+     "ttBuy": 230.98,
+     "ttSell": 259.0
+    },
+    "CAD": {
+     "ttBuy": 62.97,
+     "ttSell": 64.45
+    },
+    "CHF": {
+     "ttBuy": 104.11,
+     "ttSell": 107.53
+    },
+    "DKK": {
+     "ttBuy": 13.11,
+     "ttSell": 13.33
+    },
+    "EUR": {
+     "ttBuy": 97.54,
+     "ttSell": 100.11
+    },
+    "GBP": {
+     "ttBuy": 116.58,
+     "ttSell": 119.34
+    },
+    "HKD": {
+     "ttBuy": 11.65,
+     "ttSell": 11.83
+    },
+    "JPY": {
+     "ttBuy": 56.19,
+     "ttSell": 57.41,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 283.14,
+     "ttSell": 300.75
+    },
+    "NOK": {
+     "ttBuy": 9.03,
+     "ttSell": 9.17
+    },
+    "NZD": {
+     "ttBuy": 48.19,
+     "ttSell": 50.31
+    },
+    "OMR": {
+     "ttBuy": 232.59,
+     "ttSell": 246.11
+    },
+    "QAR": {
+     "ttBuy": 23.77,
+     "ttSell": 26.96
+    },
+    "SAR": {
+     "ttBuy": 23.24,
+     "ttSell": 25.9
+    },
+    "SEK": {
+     "ttBuy": 8.65,
+     "ttSell": 8.78
+    },
+    "SGD": {
+     "ttBuy": 69.81,
+     "ttSell": 71.55
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 277.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.08,
+     "ttSell": 5.34
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-17",
+   "rateTime": "9:06 AM",
+   "fileDate": "2026-12-17",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-17.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.9,
+     "ttSell": 92.75
+    },
+    "AED": {
+     "ttBuy": 24.53,
+     "ttSell": 25.78
+    },
+    "AUD": {
+     "ttBuy": 58.03,
+     "ttSell": 60.24
+    },
+    "BHD": {
+     "ttBuy": 230.78,
+     "ttSell": 258.82
+    },
+    "CAD": {
+     "ttBuy": 63.11,
+     "ttSell": 64.58
+    },
+    "CHF": {
+     "ttBuy": 104.15,
+     "ttSell": 107.56
+    },
+    "DKK": {
+     "ttBuy": 13.08,
+     "ttSell": 13.3
+    },
+    "EUR": {
+     "ttBuy": 97.32,
+     "ttSell": 99.9
+    },
+    "GBP": {
+     "ttBuy": 116.54,
+     "ttSell": 119.29
+    },
+    "HKD": {
+     "ttBuy": 11.69,
+     "ttSell": 11.88
+    },
+    "JPY": {
+     "ttBuy": 56.33,
+     "ttSell": 57.56,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 290.63,
+     "ttSell": 306.28
+    },
+    "NOK": {
+     "ttBuy": 9.05,
+     "ttSell": 9.18
+    },
+    "NZD": {
+     "ttBuy": 48.08,
+     "ttSell": 50.2
+    },
+    "OMR": {
+     "ttBuy": 233.47,
+     "ttSell": 247.05
+    },
+    "QAR": {
+     "ttBuy": 23.74,
+     "ttSell": 26.93
+    },
+    "SAR": {
+     "ttBuy": 23.43,
+     "ttSell": 26.05
+    },
+    "SEK": {
+     "ttBuy": 8.61,
+     "ttSell": 8.73
+    },
+    "SGD": {
+     "ttBuy": 69.94,
+     "ttSell": 71.69
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 279.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.09,
+     "ttSell": 5.35
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-18",
+   "rateTime": "2:29 PM",
+   "fileDate": "2026-12-18",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-18.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.98,
+     "ttSell": 92.83
+    },
+    "AED": {
+     "ttBuy": 24.55,
+     "ttSell": 25.8
+    },
+    "AUD": {
+     "ttBuy": 58.69,
+     "ttSell": 60.91
+    },
+    "BHD": {
+     "ttBuy": 232.35,
+     "ttSell": 260.58
+    },
+    "CAD": {
+     "ttBuy": 63.31,
+     "ttSell": 64.8
+    },
+    "CHF": {
+     "ttBuy": 104.98,
+     "ttSell": 108.43
+    },
+    "DKK": {
+     "ttBuy": 13.14,
+     "ttSell": 13.36
+    },
+    "EUR": {
+     "ttBuy": 97.75,
+     "ttSell": 100.33
+    },
+    "GBP": {
+     "ttBuy": 116.78,
+     "ttSell": 119.54
+    },
+    "HKD": {
+     "ttBuy": 11.7,
+     "ttSell": 11.89
+    },
+    "JPY": {
+     "ttBuy": 56.67,
+     "ttSell": 57.91,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 287.95,
+     "ttSell": 303.44
+    },
+    "NOK": {
+     "ttBuy": 9.17,
+     "ttSell": 9.31
+    },
+    "NZD": {
+     "ttBuy": 48.4,
+     "ttSell": 50.53
+    },
+    "OMR": {
+     "ttBuy": 233.67,
+     "ttSell": 247.25
+    },
+    "QAR": {
+     "ttBuy": 23.96,
+     "ttSell": 27.19
+    },
+    "SAR": {
+     "ttBuy": 23.45,
+     "ttSell": 26.26
+    },
+    "SEK": {
+     "ttBuy": 8.71,
+     "ttSell": 8.83
+    },
+    "SGD": {
+     "ttBuy": 70.13,
+     "ttSell": 71.88
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 277.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.09,
+     "ttSell": 5.35
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-19",
+   "rateTime": "9:52 AM",
+   "fileDate": "2026-12-20",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-20.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.9,
+     "ttSell": 92.75
+    },
+    "AED": {
+     "ttBuy": 24.53,
+     "ttSell": 25.78
+    },
+    "AUD": {
+     "ttBuy": 58.54,
+     "ttSell": 60.81
+    },
+    "BHD": {
+     "ttBuy": 230.6,
+     "ttSell": 258.6
+    },
+    "CAD": {
+     "ttBuy": 63.23,
+     "ttSell": 64.72
+    },
+    "CHF": {
+     "ttBuy": 104.46,
+     "ttSell": 107.94
+    },
+    "DKK": {
+     "ttBuy": 13.07,
+     "ttSell": 13.28
+    },
+    "EUR": {
+     "ttBuy": 97.25,
+     "ttSell": 99.85
+    },
+    "GBP": {
+     "ttBuy": 116.54,
+     "ttSell": 119.3
+    },
+    "HKD": {
+     "ttBuy": 11.69,
+     "ttSell": 11.88
+    },
+    "JPY": {
+     "ttBuy": 56.46,
+     "ttSell": 57.7,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.07,
+     "ttSell": 306.74
+    },
+    "NOK": {
+     "ttBuy": 9.16,
+     "ttSell": 9.31
+    },
+    "NZD": {
+     "ttBuy": 48.34,
+     "ttSell": 50.51
+    },
+    "OMR": {
+     "ttBuy": 232.84,
+     "ttSell": 246.38
+    },
+    "QAR": {
+     "ttBuy": 23.72,
+     "ttSell": 26.91
+    },
+    "SAR": {
+     "ttBuy": 23.36,
+     "ttSell": 26.16
+    },
+    "SEK": {
+     "ttBuy": 8.69,
+     "ttSell": 8.82
+    },
+    "SGD": {
+     "ttBuy": 70.01,
+     "ttSell": 71.8
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 277.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.06,
+     "ttSell": 5.33
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-21",
+   "rateTime": "9:09 AM",
+   "fileDate": "2026-12-21",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-21.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 91.95,
+     "ttSell": 92.8
+    },
+    "AED": {
+     "ttBuy": 24.54,
+     "ttSell": 25.79
+    },
+    "AUD": {
+     "ttBuy": 58.75,
+     "ttSell": 60.96
+    },
+    "BHD": {
+     "ttBuy": 231.0,
+     "ttSell": 259.05
+    },
+    "CAD": {
+     "ttBuy": 63.38,
+     "ttSell": 64.88
+    },
+    "CHF": {
+     "ttBuy": 104.81,
+     "ttSell": 108.26
+    },
+    "DKK": {
+     "ttBuy": 13.1,
+     "ttSell": 13.31
+    },
+    "EUR": {
+     "ttBuy": 97.42,
+     "ttSell": 99.99
+    },
+    "GBP": {
+     "ttBuy": 116.68,
+     "ttSell": 119.45
+    },
+    "HKD": {
+     "ttBuy": 11.7,
+     "ttSell": 11.88
+    },
+    "JPY": {
+     "ttBuy": 56.49,
+     "ttSell": 57.73,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 291.23,
+     "ttSell": 306.91
+    },
+    "NOK": {
+     "ttBuy": 9.2,
+     "ttSell": 9.34
+    },
+    "NZD": {
+     "ttBuy": 48.43,
+     "ttSell": 50.6
+    },
+    "OMR": {
+     "ttBuy": 233.24,
+     "ttSell": 246.8
+    },
+    "QAR": {
+     "ttBuy": 23.73,
+     "ttSell": 26.92
+    },
+    "SAR": {
+     "ttBuy": 23.32,
+     "ttSell": 26.02
+    },
+    "SEK": {
+     "ttBuy": 8.71,
+     "ttSell": 8.84
+    },
+    "SGD": {
+     "ttBuy": 70.08,
+     "ttSell": 71.82
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 277.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.08,
+     "ttSell": 5.34
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-22",
+   "rateTime": "3:54 PM",
+   "fileDate": "2026-12-22",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-22.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.28,
+     "ttSell": 93.13
+    },
+    "AED": {
+     "ttBuy": 24.63,
+     "ttSell": 25.88
+    },
+    "AUD": {
+     "ttBuy": 59.17,
+     "ttSell": 61.4
+    },
+    "BHD": {
+     "ttBuy": 231.96,
+     "ttSell": 260.13
+    },
+    "CAD": {
+     "ttBuy": 63.83,
+     "ttSell": 65.33
+    },
+    "CHF": {
+     "ttBuy": 105.55,
+     "ttSell": 109.02
+    },
+    "DKK": {
+     "ttBuy": 13.18,
+     "ttSell": 13.4
+    },
+    "EUR": {
+     "ttBuy": 98.05,
+     "ttSell": 100.63
+    },
+    "GBP": {
+     "ttBuy": 117.11,
+     "ttSell": 119.87
+    },
+    "HKD": {
+     "ttBuy": 11.74,
+     "ttSell": 11.93
+    },
+    "JPY": {
+     "ttBuy": 56.79,
+     "ttSell": 58.03,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 288.89,
+     "ttSell": 304.42
+    },
+    "NOK": {
+     "ttBuy": 9.28,
+     "ttSell": 9.42
+    },
+    "NZD": {
+     "ttBuy": 48.82,
+     "ttSell": 50.95
+    },
+    "OMR": {
+     "ttBuy": 234.43,
+     "ttSell": 248.05
+    },
+    "QAR": {
+     "ttBuy": 23.8,
+     "ttSell": 26.99
+    },
+    "SAR": {
+     "ttBuy": 23.41,
+     "ttSell": 26.12
+    },
+    "SEK": {
+     "ttBuy": 8.77,
+     "ttSell": 8.9
+    },
+    "SGD": {
+     "ttBuy": 70.42,
+     "ttSell": 72.18
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 279.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.08,
+     "ttSell": 5.34
+    }
+   }
+  },
+  {
+   "rateDate": "2026-12-23",
+   "rateTime": "9:13 AM",
+   "fileDate": "2026-12-24",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-24.pdf",
+   "rates": {
+    "USD": {
+     "ttBuy": 92.48,
+     "ttSell": 93.33
+    },
+    "AED": {
+     "ttBuy": 24.68,
+     "ttSell": 25.94
+    },
+    "AUD": {
+     "ttBuy": 59.22,
+     "ttSell": 61.45
+    },
+    "BHD": {
+     "ttBuy": 232.76,
+     "ttSell": 261.03
+    },
+    "CAD": {
+     "ttBuy": 63.99,
+     "ttSell": 65.49
+    },
+    "CHF": {
+     "ttBuy": 105.69,
+     "ttSell": 109.16
+    },
+    "DKK": {
+     "ttBuy": 13.18,
+     "ttSell": 13.4
+    },
+    "EUR": {
+     "ttBuy": 98.03,
+     "ttSell": 100.62
+    },
+    "GBP": {
+     "ttBuy": 117.34,
+     "ttSell": 120.11
+    },
+    "HKD": {
+     "ttBuy": 11.76,
+     "ttSell": 11.95
+    },
+    "JPY": {
+     "ttBuy": 56.87,
+     "ttSell": 58.11,
+     "per100": true
+    },
+    "KWD": {
+     "ttBuy": 292.97,
+     "ttSell": 308.73
+    },
+    "NOK": {
+     "ttBuy": 9.27,
+     "ttSell": 9.41
+    },
+    "NZD": {
+     "ttBuy": 48.88,
+     "ttSell": 51.02
+    },
+    "OMR": {
+     "ttBuy": 235.0,
+     "ttSell": 248.65
+    },
+    "QAR": {
+     "ttBuy": 23.88,
+     "ttSell": 27.08
+    },
+    "SAR": {
+     "ttBuy": 23.46,
+     "ttSell": 26.18
+    },
+    "SEK": {
+     "ttBuy": 8.76,
+     "ttSell": 8.89
+    },
+    "SGD": {
+     "ttBuy": 70.52,
+     "ttSell": 72.28
+    },
+    "THB": {
+     "ttBuy": 260.0,
+     "ttSell": 279.0,
+     "per100": true
+    },
+    "ZAR": {
+     "ttBuy": 5.08,
+     "ttSell": 5.34
+    }
+   }
+  }
+ ]
+}

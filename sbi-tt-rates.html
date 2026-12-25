@@ -327,8 +327,8 @@ crossorigin="anonymous"></script>
                 <span>Selected date</span>
               </div>
               <div class="stat-card">
-                <strong>10 AM IST</strong>
-                <span>Daily fetch</span>
+                <strong>Through the day</strong>
+                <span>Auto fetch</span>
               </div>
             </div>
           </div>
@@ -343,6 +343,66 @@ crossorigin="anonymous"></script>
               <strong id="archivePath">sbi-rates/YYYY/MM/YYYY-MM-DD.pdf</strong>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="page-section" id="live-rates">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div class="section-kicker">Live from SBI official PDF</div>
+            <h2>Latest SBI TT rates, without opening the PDF.</h2>
+            <p id="liveRateMeta">Loading rates from the latest archived SBI FOREX Card Rates PDF…</p>
+          </div>
+
+          <div class="live-rate-grid reveal" id="liveRateCards" aria-live="polite"></div>
+
+          <div class="live-tools reveal">
+            <div class="live-tool-card">
+              <h3>Foreign income converter</h3>
+              <p>Convert foreign income to INR using the SBI TT buying rate (TTBR) of the selected rate-card date — useful for Schedule FA, Schedule FSI and Rule 115.</p>
+              <div class="live-tool-fields">
+                <label class="field"><span>Amount</span>
+                  <input class="text-input" id="convAmount" type="number" min="0" step="any" value="1000" />
+                </label>
+                <label class="field"><span>Currency</span>
+                  <select id="convCurrency"></select>
+                </label>
+                <label class="field"><span>Rate-card date</span>
+                  <select id="convDate"></select>
+                </label>
+                <label class="field"><span>Rate type</span>
+                  <select id="convType">
+                    <option value="ttBuy">TT Buying (TTBR)</option>
+                    <option value="ttSell">TT Selling</option>
+                  </select>
+                </label>
+              </div>
+              <div class="conv-result" id="convResult">Select an amount to convert.</div>
+            </div>
+
+            <div class="live-tool-card">
+              <h3>USD TTBR history</h3>
+              <p id="chartMeta">USD TT buying rate from archived SBI rate cards.</p>
+              <canvas id="ttbrChart" width="640" height="260" aria-label="USD TT buying rate history chart"></canvas>
+              <div class="live-tool-fields">
+                <label class="field"><span>Pick a date</span>
+                  <input class="text-input" id="historyDate" type="date" />
+                </label>
+              </div>
+              <div class="conv-result" id="historyResult">Pick a date to see that day's rates. If SBI did not publish that day, the previous available card is shown and labelled.</div>
+            </div>
+          </div>
+
+          <details class="live-all-rates reveal">
+            <summary>All currencies in the latest SBI card</summary>
+            <div class="live-table-wrap">
+              <table class="live-rate-table">
+                <thead><tr><th>Currency</th><th>TT Buying</th><th>TT Selling</th></tr></thead>
+                <tbody id="liveRateTable"></tbody>
+              </table>
+            </div>
+            <p class="live-source-note" id="liveSourceNote"></p>
+          </details>
         </div>
       </section>
 
@@ -795,6 +855,144 @@ crossorigin="anonymous"></script>
               .catch(function () { if (status) status.textContent = "Could not subscribe right now. Please try again later."; });
           });
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        var TOP = ["USD", "EUR", "GBP", "AED", "AUD", "CAD", "SGD", "CHF"];
+        var NAMES = {USD:"US Dollar",EUR:"Euro",GBP:"British Pound",AED:"UAE Dirham",AUD:"Australian Dollar",CAD:"Canadian Dollar",SGD:"Singapore Dollar",CHF:"Swiss Franc",JPY:"Japanese Yen",HKD:"Hong Kong Dollar",NZD:"NZ Dollar",SAR:"Saudi Riyal",QAR:"Qatari Riyal",KWD:"Kuwaiti Dinar",BHD:"Bahraini Dinar",OMR:"Omani Riyal",ZAR:"South African Rand",SEK:"Swedish Krona",NOK:"Norwegian Krone",DKK:"Danish Krone",THB:"Thai Baht"};
+        function fmt(n) { return "₹" + Number(n).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
+        function fmtDate(iso) {
+          var d = new Date(iso + "T00:00:00");
+          return d.toLocaleDateString("en-IN", {day: "numeric", month: "short", year: "numeric"});
+        }
+        function todayIst() {
+          return new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Kolkata"});
+        }
+        fetch("./sbi-rates-data.json", {cache: "no-store"})
+          .then(function (r) { if (!r.ok) throw new Error("no data"); return r.json(); })
+          .then(function (data) {
+            var latest = data.latest, history = data.history || [];
+            if (!latest) throw new Error("empty");
+            var isToday = latest.rateDate === todayIst();
+            document.getElementById("liveRateMeta").textContent =
+              (isToday ? "Today's SBI rate card" : "Latest available SBI rate card") +
+              " dated " + fmtDate(latest.rateDate) + (latest.rateTime ? " (" + latest.rateTime + ")" : "") +
+              ". Rates are taken exactly from SBI's official FOREX Card Rates PDF archived on TaxBro" +
+              (isToday ? "." : " — SBI has not published a newer card yet.");
+            document.getElementById("liveSourceNote").textContent =
+              "Source: SBI FOREX Card Rates PDF dated " + fmtDate(latest.rateDate) +
+              " (archive file " + latest.sourcePdf + "). JPY/THB are quoted per 100 units in the SBI card. Verify with the PDF before filing.";
+
+            var cards = document.getElementById("liveRateCards");
+            cards.innerHTML = TOP.filter(function (c) { return latest.rates[c]; }).map(function (c) {
+              var r = latest.rates[c];
+              return '<article class="live-rate-card">' +
+                '<div class="live-rate-code">' + c + ' <span>' + (NAMES[c] || "") + '</span></div>' +
+                '<div class="live-rate-buy">' + (r.ttBuy ? fmt(r.ttBuy) : "—") + '</div>' +
+                '<div class="live-rate-label">TT Buying (TTBR)</div>' +
+                '<div class="live-rate-sell">TT Selling <strong>' + (r.ttSell ? fmt(r.ttSell) : "—") + '</strong></div>' +
+                '</article>';
+            }).join("");
+
+            document.getElementById("liveRateTable").innerHTML =
+              Object.keys(latest.rates).sort().map(function (c) {
+                var r = latest.rates[c];
+                return "<tr><td><strong>" + c + "</strong> " + (NAMES[c] || "") + (r.per100 ? " (per 100)" : "") +
+                  "</td><td>" + (r.ttBuy ? fmt(r.ttBuy) : "—") + "</td><td>" + (r.ttSell ? fmt(r.ttSell) : "—") + "</td></tr>";
+              }).join("");
+
+            var convCurrency = document.getElementById("convCurrency");
+            convCurrency.innerHTML = Object.keys(latest.rates).sort().map(function (c) {
+              return '<option value="' + c + '"' + (c === "USD" ? " selected" : "") + ">" + c + " — " + (NAMES[c] || c) + "</option>";
+            }).join("");
+            var convDate = document.getElementById("convDate");
+            convDate.innerHTML = history.slice().reverse().map(function (h) {
+              return '<option value="' + h.rateDate + '">' + fmtDate(h.rateDate) + "</option>";
+            }).join("");
+
+            function byDate(iso) {
+              for (var i = 0; i < history.length; i++) if (history[i].rateDate === iso) return history[i];
+              return null;
+            }
+            function convert() {
+              var amount = parseFloat(document.getElementById("convAmount").value);
+              var cur = convCurrency.value, type = document.getElementById("convType").value;
+              var card = byDate(convDate.value) || latest;
+              var r = card.rates[cur];
+              var box = document.getElementById("convResult");
+              if (!r || !r[type] || !(amount > 0)) { box.textContent = "Enter an amount to convert."; return; }
+              var per = r.per100 ? 100 : 1;
+              var inr = amount / per * r[type];
+              box.innerHTML = "<strong>" + amount.toLocaleString("en-IN") + " " + cur + " = " + fmt(inr) + "</strong>" +
+                "<span> at " + (type === "ttBuy" ? "TT buying" : "TT selling") + " rate " + fmt(r[type]) +
+                (r.per100 ? " per 100 " + cur : " per " + cur) + ", SBI card dated " + fmtDate(card.rateDate) + ".</span>";
+            }
+            ["convAmount", "convCurrency", "convDate", "convType"].forEach(function (id) {
+              document.getElementById(id).addEventListener("input", convert);
+              document.getElementById(id).addEventListener("change", convert);
+            });
+            convert();
+
+            // USD TTBR chart (last 30 cards)
+            var points = history.filter(function (h) { return h.rates.USD && h.rates.USD.ttBuy; }).slice(-30);
+            var canvas = document.getElementById("ttbrChart");
+            if (canvas && points.length > 1) {
+              document.getElementById("chartMeta").textContent =
+                "USD TT buying rate, " + fmtDate(points[0].rateDate) + " to " + fmtDate(points[points.length - 1].rateDate) +
+                " (" + points.length + " SBI rate cards).";
+              var ctx = canvas.getContext("2d");
+              var W = canvas.width, H = canvas.height, pad = 34;
+              var vals = points.map(function (p) { return p.rates.USD.ttBuy; });
+              var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+              if (max - min < 0.5) { max += 0.25; min -= 0.25; }
+              function X(i) { return pad + i * (W - pad * 2) / (points.length - 1); }
+              function Y(v) { return H - pad - (v - min) * (H - pad * 2) / (max - min); }
+              ctx.strokeStyle = "rgba(168,188,214,0.25)"; ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(pad, Y(min)); ctx.lineTo(W - pad, Y(min)); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(pad, Y(max)); ctx.lineTo(W - pad, Y(max)); ctx.stroke();
+              ctx.fillStyle = "rgba(223,233,247,0.65)"; ctx.font = "12px Arial";
+              ctx.fillText(fmt(max), 2, Y(max) + 4); ctx.fillText(fmt(min), 2, Y(min) + 4);
+              var grad = ctx.createLinearGradient(0, 0, W, 0);
+              grad.addColorStop(0, "#12f2a6"); grad.addColorStop(1, "#1ee4ff");
+              ctx.strokeStyle = grad; ctx.lineWidth = 3; ctx.lineJoin = "round";
+              ctx.beginPath();
+              points.forEach(function (p, i) { i ? ctx.lineTo(X(i), Y(p.rates.USD.ttBuy)) : ctx.moveTo(X(i), Y(p.rates.USD.ttBuy)); });
+              ctx.stroke();
+              var last = points[points.length - 1];
+              ctx.fillStyle = "#12f2a6";
+              ctx.beginPath(); ctx.arc(X(points.length - 1), Y(last.rates.USD.ttBuy), 5, 0, 7); ctx.fill();
+              ctx.fillStyle = "#eef4ff"; ctx.font = "bold 13px Arial";
+              ctx.fillText(fmt(last.rates.USD.ttBuy), X(points.length - 1) - 58, Y(last.rates.USD.ttBuy) - 12);
+            }
+
+            var historyDate = document.getElementById("historyDate");
+            if (history.length) {
+              historyDate.min = history[0].rateDate;
+              historyDate.max = todayIst();
+              historyDate.value = latest.rateDate;
+            }
+            historyDate.addEventListener("change", function () {
+              var picked = historyDate.value, box = document.getElementById("historyResult");
+              if (!picked) return;
+              var card = null;
+              for (var i = history.length - 1; i >= 0; i--) {
+                if (history[i].rateDate <= picked) { card = history[i]; break; }
+              }
+              if (!card) { box.textContent = "No archived SBI card on or before that date."; return; }
+              var usd = card.rates.USD || {}, eur = card.rates.EUR || {}, gbp = card.rates.GBP || {};
+              box.innerHTML = (card.rateDate === picked
+                  ? "<strong>SBI card dated " + fmtDate(card.rateDate) + "</strong>"
+                  : "<strong>No SBI card on " + fmtDate(picked) + ".</strong> Previous available card: " + fmtDate(card.rateDate)) +
+                "<span> USD TT Buy " + (usd.ttBuy ? fmt(usd.ttBuy) : "—") + " • EUR TT Buy " + (eur.ttBuy ? fmt(eur.ttBuy) : "—") +
+                " • GBP TT Buy " + (gbp.ttBuy ? fmt(gbp.ttBuy) : "—") + ". </span>" +
+                '<a href="./' + card.sourcePdf + '" target="_blank" rel="noreferrer">Open that PDF</a>';
+            });
+          })
+          .catch(function () {
+            document.getElementById("liveRateMeta").textContent =
+              "Live rate cards are being prepared from the archived SBI PDF. Please use the PDF viewer below for the latest rates.";
+          });
       })();
     </script>
   </body>
