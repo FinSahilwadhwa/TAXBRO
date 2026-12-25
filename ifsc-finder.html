@@ -95,7 +95,9 @@
       <section class="page-section">
         <div class="wrap">
           <div class="rates-panel reveal">
+            <div class="ifsc-tags" id="popularBanks" style="margin-bottom:16px"></div>
             <div class="ifsc-controls">
+              <label class="field"><span>Bank search karo</span><input class="text-input" id="bankSearch" type="search" placeholder="e.g. SBI, HDFC, PNB" /></label>
               <label class="field"><span>Bank</span><select id="bankSelect"><option value="">Select bank…</option></select></label>
               <label class="field"><span>State</span><select id="stateSelect" disabled><option value="">Select state…</option></select></label>
               <label class="field"><span>District / City</span><select id="districtSelect" disabled><option value="">All districts</option></select></label>
@@ -216,6 +218,25 @@
           bankSelect.innerHTML = '<option value="">Select bank…</option>' + banks.map(function (b) {
             return '<option value="' + b.code + '">' + esc(b.name) + ' (' + b.branches.toLocaleString("en-IN") + ' branches)</option>';
           }).join("");
+          var popular = ["SBIN","HDFC","ICIC","PUNB","UTIB","BARB","CNRB","KKBK"];
+          document.getElementById("popularBanks").innerHTML = popular.map(function (code) {
+            var b = banks.filter(function (x) { return x.code === code; })[0];
+            return b ? '<button class="btn btn-secondary" type="button" data-bank="' + code + '">' + esc(b.name) + '</button>' : "";
+          }).join("");
+          document.getElementById("popularBanks").addEventListener("click", function (e) {
+            var btn = e.target.closest("[data-bank]");
+            if (!btn) return;
+            bankSelect.value = btn.getAttribute("data-bank");
+            loadBank(bankSelect.value);
+          });
+          document.getElementById("bankSearch").addEventListener("input", function () {
+            var q = this.value.trim().toUpperCase();
+            var list = q ? banks.filter(function (b) { return (b.name + " " + b.code).toUpperCase().indexOf(q) > -1; }) : banks;
+            bankSelect.innerHTML = '<option value="">Select bank…</option>' + list.map(function (b) {
+              return '<option value="' + b.code + '">' + esc(b.name) + ' (' + b.branches.toLocaleString("en-IN") + ' branches)</option>';
+            }).join("");
+            if (list.length === 1) { bankSelect.value = list[0].code; loadBank(list[0].code); }
+          });
           var params = new URLSearchParams(location.search);
           var pre = (params.get("bank") || "").toUpperCase();
           if (pre && banks.some(function (b) { return b.code === pre; })) { bankSelect.value = pre; loadBank(pre); }
