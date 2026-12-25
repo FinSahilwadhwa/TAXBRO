@@ -35,18 +35,18 @@
 
     <link rel="stylesheet" href="./styles.css?v=20261225-live" />
   <style>
-.ny-banner{position:relative;z-index:60;text-align:center;padding:12px 16px 14px;background:linear-gradient(90deg,#0b1e3a,#123,#0b2e25,#0b1e3a);background-size:300% 100%;animation:nyshine 9s linear infinite;border-bottom:1px solid rgba(255,209,102,.35);overflow:hidden}
+.ny-banner{position:relative;z-index:60;text-align:center;padding:8px 16px 10px;background:linear-gradient(90deg,#0b1e3a,#123,#0b2e25,#0b1e3a);background-size:300% 100%;animation:nyshine 9s linear infinite;border-bottom:1px solid rgba(255,209,102,.35);overflow:hidden}
 @keyframes nyshine{to{background-position:300% 0}}
 .ny-lights{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto 6px;padding:0 6px}
-.ny-lights i{width:9px;height:9px;border-radius:50%;display:block;animation:nyblink 1.6s ease-in-out infinite}
+.ny-lights i{width:6px;height:6px;border-radius:50%;display:block;animation:nyblink 1.6s ease-in-out infinite}
 .ny-lights i:nth-child(4n+1){background:#ffd166;box-shadow:0 0 14px #ffd166}
 .ny-lights i:nth-child(4n+2){background:#12f2a6;box-shadow:0 0 14px #12f2a6;animation-delay:.4s}
 .ny-lights i:nth-child(4n+3){background:#1ee4ff;box-shadow:0 0 14px #1ee4ff;animation-delay:.8s}
 .ny-lights i:nth-child(4n){background:#ff4d6d;box-shadow:0 0 14px #ff4d6d;animation-delay:1.2s}
 @keyframes nyblink{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:.35;transform:scale(.8)}}
-.ny-text{font-family:Sora,sans-serif;color:#eef4ff;font-weight:700;font-size:15px}
+.ny-text{font-family:Sora,sans-serif;color:#eef4ff;font-weight:700;font-size:13.5px}
 .ny-text .ny-gold{color:#ffd166}
-.ny-count{color:#a9bcd6;font-size:13px;margin-top:3px}
+.ny-count{color:#a9bcd6;font-size:12px;margin-top:3px}
 .ny-count strong{color:#12f2a6;font-variant-numeric:tabular-nums}
 .ny-banner a{color:#1ee4ff;text-decoration:none;font-weight:700}
 .ny-spark{position:absolute;font-size:14px;animation:nyfloat 5s ease-in-out infinite;pointer-events:none}
@@ -62,11 +62,7 @@
     <div class="bg-grid" aria-hidden="true"></div>
 
     <div class="ny-banner" id="nyBanner">
-      <span class="ny-spark" style="left:6%;top:8px">✦</span>
-      <span class="ny-spark" style="right:8%;top:14px;animation-delay:1.4s">✦</span>
-      <span class="ny-spark" style="left:18%;bottom:6px;animation-delay:2.3s">✦</span>
-      <span class="ny-spark" style="right:20%;bottom:8px;animation-delay:.7s">✦</span>
-      <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="ny-text">🎆 <span class="ny-gold">Happy New Year 2027</span> from TaxBro — first finish your 31 December deadlines!</div>
       <div class="ny-count" id="nyCount">New Year countdown loading…</div>
     </div>
