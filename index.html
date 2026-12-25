@@ -33,7 +33,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261225-live" />
   </head>
 
   <body>
@@ -70,7 +70,7 @@
       </div>
     </header>
     <div class="rate-ticker" id="rateTicker" hidden>
-      <div class="rate-ticker-inner" id="rateTickerInner"></div>
+      <div class="rate-ticker-inner" id="rateTickerInner" style="display:flex;gap:10px 28px;align-items:center;justify-content:center;flex-wrap:wrap;padding:9px 16px"></div>
     </div>
 
     <main id="top">
@@ -639,7 +639,7 @@
               .map(function (c) { return "<span>" + c + " TTBR <strong>" + fmt(latest.rates[c].ttBuy) + "</strong></span>"; });
             if (!parts.length) return;
             document.getElementById("rateTickerInner").innerHTML =
-              "<span>SBI TT rates • " + d + "</span>" + parts.join("") +
+              "<span>SBI TT rates • " + d + "</span>" + parts.join("<span aria-hidden=\"true\">•</span>") + "<span aria-hidden=\"true\">•</span>" +
               '<a href="./sbi-tt-rates.html">All rates & converter</a>';
             document.getElementById("rateTicker").hidden = false;
           })
