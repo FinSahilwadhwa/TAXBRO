@@ -212,7 +212,7 @@
             fillDistricts(); render();
           }).catch(function () { status.textContent = "Could not load branch data. Please refresh."; });
         }
-        fetch("./ifsc-data/banks.json").then(function (r) { return r.json(); }).then(function (data) {
+        fetch("./ifsc-data/banks.json?v=20261225-merged").then(function (r) { return r.json(); }).then(function (data) {
           banks = data.banks;
           var activeBanks = banks.filter(function (b) { return !b.mergedInto; });
           document.getElementById("statBranches").textContent = data.totalBranches.toLocaleString("en-IN");
