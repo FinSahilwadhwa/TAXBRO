@@ -34,14 +34,39 @@
     />
 
     <link rel="stylesheet" href="./styles.css?v=20261225-live" />
-  </head>
+  <style>
+.ny-banner{position:relative;z-index:60;text-align:center;padding:8px 16px 10px;background:linear-gradient(90deg,#0b1e3a,#123,#0b2e25,#0b1e3a);background-size:300% 100%;animation:nyshine 9s linear infinite;border-bottom:1px solid rgba(255,209,102,.35);overflow:hidden}
+@keyframes nyshine{to{background-position:300% 0}}
+.ny-lights{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto 6px;padding:0 6px}
+.ny-lights i{width:6px;height:6px;border-radius:50%;display:block;animation:nyblink 1.6s ease-in-out infinite}
+.ny-lights i:nth-child(4n+1){background:#ffd166;box-shadow:0 0 14px #ffd166}
+.ny-lights i:nth-child(4n+2){background:#12f2a6;box-shadow:0 0 14px #12f2a6;animation-delay:.4s}
+.ny-lights i:nth-child(4n+3){background:#1ee4ff;box-shadow:0 0 14px #1ee4ff;animation-delay:.8s}
+.ny-lights i:nth-child(4n){background:#ff4d6d;box-shadow:0 0 14px #ff4d6d;animation-delay:1.2s}
+@keyframes nyblink{0%,100%{opacity:1;transform:scale(1.15)}50%{opacity:.35;transform:scale(.8)}}
+.ny-text{font-family:Sora,sans-serif;color:#eef4ff;font-weight:700;font-size:13.5px}
+.ny-text .ny-gold{color:#ffd166}
+.ny-count{color:#a9bcd6;font-size:12px;margin-top:3px}
+.ny-count strong{color:#12f2a6;font-variant-numeric:tabular-nums}
+.ny-banner a{color:#1ee4ff;text-decoration:none;font-weight:700}
+.ny-spark{position:absolute;font-size:14px;animation:nyfloat 5s ease-in-out infinite;pointer-events:none}
+@keyframes nyfloat{0%,100%{transform:translateY(0) rotate(0);opacity:.9}50%{transform:translateY(-8px) rotate(25deg);opacity:.4}}
+#nyConfetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
+@media (prefers-reduced-motion:reduce){.ny-banner,.ny-lights i,.ny-spark{animation:none!important}}
+</style>
+</head>
 
   <body>
     <div class="bg-orb orb-a" aria-hidden="true"></div>
     <div class="bg-orb orb-b" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
-    <header class="site-header">
+    <div class="ny-banner" id="nyBanner">
+      <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ny-text">🎆 <span class="ny-gold">Happy New Year 2027</span> from TaxBro — first finish your 31 December deadlines!</div>
+      <div class="ny-count" id="nyCount">New Year countdown loading…</div>
+    </div>
+<header class="site-header">
       <div class="wrap nav-shell">
         <a class="brand" href="#top" aria-label="TaxBro home">
           <img class="brand-logo" src="./assets/taxbro-logo.jpeg" alt="TaxBro logo" />
@@ -667,7 +692,40 @@
           .catch(function () {});
       })();
     </script>
-  </body>
+  <script>
+(function(){
+  var el=document.getElementById("nyCount");
+  var target=new Date("2027-01-01T00:00:00+05:30").getTime();
+  var confettiDone=false;
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var now=Date.now(); var diff=target-now;
+    if(diff<=0){
+      el.innerHTML="<strong>2027 is here!</strong> Wishing you a year of growth, clean books and zero notices. <a href='./december-31-2026-tax-deadlines.html'>January compliance checklist</a>";
+      if(!confettiDone){confettiDone=true;launchConfetti();}
+      return;
+    }
+    var d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+    el.innerHTML="2027 begins in <strong>"+d+" days "+pad(h)+":"+pad(m)+":"+pad(s)+"</strong> &nbsp;•&nbsp; <a href='./december-31-2026-tax-deadlines.html'>31 December deadlines checklist</a>";
+  }
+  function launchConfetti(){
+    if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var c=document.createElement("canvas");c.id="nyConfetti";document.body.appendChild(c);
+    var x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+    var colors=["#ffd166","#12f2a6","#1ee4ff","#ff4d6d","#eef4ff"];
+    var parts=[];for(var i=0;i<160;i++){parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,w:6+Math.random()*7,h:8+Math.random()*8,vy:2+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.1+Math.random()*.2,col:colors[i%colors.length]});}
+    var start=Date.now();
+    (function frame(){
+      x.clearRect(0,0,c.width,c.height);
+      parts.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+      if(Date.now()-start<6000){requestAnimationFrame(frame);}else{c.remove();}
+    })();
+  }
+  document.getElementById("nyBanner").addEventListener("click",launchConfetti);
+  tick();setInterval(tick,1000);
+})();
+</script>
+</body>
 </html>
 
 
