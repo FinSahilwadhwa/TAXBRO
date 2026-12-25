@@ -44,7 +44,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css?v=20261225-live" />
+    <link rel="stylesheet" href="./styles.css?v=20261225-share" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -391,6 +391,20 @@ crossorigin="anonymous"></script>
               </div>
               <div class="conv-result" id="historyResult">Pick a date to see that day's rates. If SBI did not publish that day, the previous available card is shown and labelled.</div>
             </div>
+          </div>
+
+
+          <div class="live-share reveal">
+            <div>
+              <h3>Share today's SBI TT rates</h3>
+              <p>Download a ready rate-card image for WhatsApp, Instagram or LinkedIn, or share the rates as text. The card uses the latest available SBI rate card and shows its date.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="downloadRateCard" type="button">Download rate card image</button>
+              <a class="btn btn-secondary" id="whatsappShare" href="#" target="_blank" rel="noreferrer">Share on WhatsApp</a>
+              <button class="btn btn-secondary" id="nativeShare" type="button" hidden>Share image</button>
+            </div>
+            <canvas id="rateCardCanvas" width="1080" height="1080" hidden></canvas>
           </div>
 
           <details class="live-all-rates reveal">
@@ -988,6 +1002,87 @@ crossorigin="anonymous"></script>
                 " • GBP TT Buy " + (gbp.ttBuy ? fmt(gbp.ttBuy) : "—") + ". </span>" +
                 '<a href="./' + card.sourcePdf + '" target="_blank" rel="noreferrer">Open that PDF</a>';
             });
+
+            // Shareable daily rate card image + WhatsApp text share
+            (function () {
+              var shareCurrencies = ["USD", "EUR", "GBP", "AED", "AUD", "CAD"];
+              var lines = shareCurrencies.filter(function (c) { return latest.rates[c] && latest.rates[c].ttBuy; })
+                .map(function (c) {
+                  var r = latest.rates[c];
+                  return c + " TT Buy " + fmt(r.ttBuy) + (r.ttSell ? " | TT Sell " + fmt(r.ttSell) : "");
+                });
+              var text = "SBI TT Rates (" + fmtDate(latest.rateDate) + ")\n" + lines.join("\n") +
+                "\nLive rates, converter & PDF: https://www.taxbro.in/sbi-tt-rates.html";
+              document.getElementById("whatsappShare").href =
+                "https://wa.me/?text=" + encodeURIComponent(text);
+
+              function drawCard() {
+                var canvas = document.getElementById("rateCardCanvas");
+                var ctx = canvas.getContext("2d");
+                var W = 1080, H = 1080;
+                var bg = ctx.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, "#05070b"); bg.addColorStop(1, "#0a1420");
+                ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+                var glow = ctx.createRadialGradient(150, 120, 40, 150, 120, 520);
+                glow.addColorStop(0, "rgba(18,242,166,0.28)"); glow.addColorStop(1, "rgba(18,242,166,0)");
+                ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = "rgba(18,242,166,0.45)"; ctx.lineWidth = 4;
+                ctx.strokeRect(36, 36, W - 72, H - 72);
+                ctx.fillStyle = "#12f2a6"; ctx.font = "800 44px Arial";
+                ctx.fillText("{₹} TaxBro", 80, 130);
+                ctx.fillStyle = "#eef4ff"; ctx.font = "800 64px Arial";
+                ctx.fillText("SBI TT Rates", 80, 225);
+                ctx.fillStyle = "rgba(223,233,247,0.75)"; ctx.font = "400 36px Arial";
+                ctx.fillText("Rate card dated " + fmtDate(latest.rateDate), 80, 282);
+                var y = 390;
+                shareCurrencies.forEach(function (c) {
+                  var r = latest.rates[c];
+                  if (!r || !r.ttBuy) return;
+                  ctx.fillStyle = "rgba(12,18,26,0.92)";
+                  ctx.beginPath(); ctx.roundRect(80, y - 62, W - 160, 118, 24); ctx.fill();
+                  ctx.strokeStyle = "rgba(168,188,214,0.22)"; ctx.lineWidth = 2; ctx.stroke();
+                  ctx.fillStyle = "#12f2a6"; ctx.font = "800 40px Arial";
+                  ctx.fillText(c, 116, y + 16);
+                  ctx.fillStyle = "#eef4ff"; ctx.font = "800 46px Arial";
+                  ctx.fillText(fmt(r.ttBuy), 300, y + 14);
+                  ctx.fillStyle = "rgba(223,233,247,0.65)"; ctx.font = "400 30px Arial";
+                  ctx.fillText("TT Buy", 300, y + 50);
+                  if (r.ttSell) {
+                    ctx.fillStyle = "#1ee4ff"; ctx.font = "700 38px Arial";
+                    ctx.fillText(fmt(r.ttSell), 660, y + 14);
+                    ctx.fillStyle = "rgba(223,233,247,0.65)"; ctx.font = "400 30px Arial";
+                    ctx.fillText("TT Sell", 660, y + 52);
+                  }
+                  y += 128;
+                });
+                ctx.fillStyle = "rgba(223,233,247,0.7)"; ctx.font = "400 32px Arial";
+                ctx.fillText("Live rates, converter & official PDF", 80, H - 150);
+                ctx.fillStyle = "#12f2a6"; ctx.font = "800 40px Arial";
+                ctx.fillText("taxbro.in/sbi-tt-rates", 80, H - 95);
+                return canvas;
+              }
+              document.getElementById("downloadRateCard").addEventListener("click", function () {
+                var canvas = drawCard();
+                var a = document.createElement("a");
+                a.download = "taxbro-sbi-tt-rates-" + latest.rateDate + ".png";
+                a.href = canvas.toDataURL("image/png");
+                a.click();
+              });
+              var nativeBtn = document.getElementById("nativeShare");
+              if (navigator.share && navigator.canShare) {
+                nativeBtn.hidden = false;
+                nativeBtn.addEventListener("click", function () {
+                  drawCard().toBlob(function (blob) {
+                    var file = new File([blob], "taxbro-sbi-tt-rates-" + latest.rateDate + ".png", {type: "image/png"});
+                    if (navigator.canShare({files: [file]})) {
+                      navigator.share({files: [file], title: "SBI TT Rates", text: text}).catch(function () {});
+                    } else {
+                      navigator.share({title: "SBI TT Rates", text: text}).catch(function () {});
+                    }
+                  }, "image/png");
+                });
+              }
+            })();
           })
           .catch(function () {
             document.getElementById("liveRateMeta").textContent =
