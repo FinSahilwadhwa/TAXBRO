@@ -22,12 +22,12 @@ const COUNTRY_CONTENT = {
     navPrimarySeven: "e-Stamp",
     navPrimarySevenHref: "./e-stamp-paper-online.html",
     navCta: "WhatsApp",
-    navCtaHref: "https://wa.link/u67tem",
+    navCtaHref: "https://wa.me/918800249069",
     heroEyebrow: "Full HSN + SAC master loaded",
     heroTitle:
-      "Find HSN and SAC codes, <span>then convert demand</span> into invoices, e-Stamp, courier, and notary business.",
+      "Find HSN and SAC codes, <span>file GST with confidence</span>, and get document support in one place.",
     heroText:
-      "TaxBro helps users search the full HSN and SAC master, view daily SBI TT rates for foreign income, review GST rate updates from your supplied 2025 sheet, build GST invoices, and message you for e-Stamp requests across India, physical stamp paper by fast courier, or Delhi NCR notary support.",
+      "Search 22,000+ HSN and SAC codes with updated GST rates, check daily SBI TT rates, make GST invoices, and get expert help with GST registration, return filing, e-Stamp paper across India, and notary support in Delhi NCR.",
     heroActionOne: "Open Finder",
     heroActionOneHref: "./hsn-sac-finder.html",
     heroActionTwo: "View SBI TT Rates",
@@ -40,10 +40,10 @@ const COUNTRY_CONTENT = {
     statTwoValue: null,
     statThreeLabel: "SAC records",
     statThreeValue: null,
-    statFourLabel: "Update sheet effective date",
+    statFourLabel: "GST rates updated on",
     statFourValue: null,
-    visualFloatingLabel: "Rate sheet active",
-    visualFloatingValue: "2025 HSN update rules loaded",
+    visualFloatingLabel: "Updated GST rates",
+    visualFloatingValue: "Latest HSN rate changes included",
     tickerOne: "Search by code, keyword, or prefix.",
     tickerTwo: "Filter between HSN, SAC, and updated-rate matches.",
     tickerThree: "View daily SBI TT rates for foreign income conversion.",
@@ -64,15 +64,15 @@ const COUNTRY_CONTENT = {
     primaryCardThreeActionOne: "Open unified finder",
     primaryCardThreeActionOneHref: "./hsn-sac-finder.html",
     primaryCardThreeActionTwo: "Ask on WhatsApp",
-    primaryCardThreeActionTwoHref: "https://wa.link/u67tem",
+    primaryCardThreeActionTwoHref: "https://wa.me/918800249069",
     servicesKicker: "Services",
-    servicesTitle: "One document desk for digital, physical, and Delhi NCR execution support.",
+    servicesTitle: "GST services, e-Stamp and document support — with clear prices.",
     servicesText:
-      "Visitors can arrive for HSN or SAC search, then move into one connected service flow: e-Stamp by request, physical stamp paper by fast courier, and notary support through the Delhi NCR desk only.",
+      "Start with a free HSN/SAC search, then get help from a tax professional when you need it: GST registration, nil return filing, e-Stamp paper across India, physical stamp paper by courier, and notary support in Delhi NCR.",
     seoKicker: "SEO Pages",
     seoTitle: "Dedicated landing pages for the searches people actually make.",
     seoText:
-      "TaxBro now uses a unified HSN + SAC finder, a separate MCA activity-code finder, a GST invoice maker, and one document-services page for e-Stamp, physical dispatch, and Delhi NCR notary support.",
+      "Use our HSN + SAC finder, MCA activity-code finder and GST invoice maker for free — and message us when you need e-Stamp, stamp paper delivery, or Delhi NCR notary support.",
   },
   US: {
     brandTagline: "USA EIN and business tax ID guidance",
@@ -456,7 +456,7 @@ function buildCopyText(item, rateMatches) {
     lines.push("Effective date: " + formatDateIso(firstMatch.effectiveDate));
     lines.push("Matched rule: " + (firstMatch.label || firstMatch.raw));
   } else {
-    lines.push("Rate note: No mapped update found in supplied rate sheet");
+    lines.push("Rate note: No recent rate change found for this code");
   }
 
   return lines.join("\n");
@@ -513,8 +513,8 @@ function renderCards(results, isFeaturedMode) {
           .filter(Boolean)
           .join(" | ")
       : item.type === "SAC"
-        ? "No SAC rate mapping found in the supplied update sheet."
-        : "No mapped rate update found in the supplied sheet for this code.";
+        ? "No recent SAC rate change found for this code."
+        : "No recent rate change found for this code.";
 
     card.innerHTML =
       '<div class="result-top">' +
@@ -543,7 +543,7 @@ function renderCards(results, isFeaturedMode) {
           '<div class="rate-box is-old"><strong>' +
           esc(firstMatch.oldRate) +
           '</strong><span>Previous GST</span></div>'
-        : '<div class="rate-box unknown"><strong>Check source</strong><span>Rate not present in supplied update sheet</span></div>') +
+        : '<div class="rate-box unknown"><strong>Check source</strong><span>No recent rate change found</span></div>') +
       "</div>" +
       '<div class="result-footer">' +
       '<div class="match-note">' +
@@ -605,7 +605,7 @@ function render() {
 
     els.empty.style.display = "none";
     els.count.textContent = featured.length + " highlighted codes";
-    els.finderNote.textContent = "Showing curated highlights from the supplied 2025 update sheet.";
+    els.finderNote.textContent = "Showing highlights from the latest GST rate updates.";
     renderCards(featured, true);
     return;
   }
@@ -1128,7 +1128,7 @@ function hydrateMeta() {
       formatIndianNumber(totalCount) +
       " codes and " +
       formatIndianNumber(META.rateRuleCount || RATE_RULES.length) +
-      " rate-update rules from your supplied files.";
+      " latest GST rate-update rules.";
   }
 }
 
