@@ -22,7 +22,40 @@
     <link rel="stylesheet" href="./styles.css" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "31 December 2026 Tax Deadlines: Belated ITR, GSTR-9 & Revised Return Fee", "description": "31 December 2026 is the last date for belated ITR (AY 2026-27), GSTR-9/GSTR-9C for FY 2025-26 and fee-free revised returns. From 1 January 2027, revised ITR fee, RCM e-invoicing and 14-digit e-way bills start. Full checklist inside.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "TaxBro"}, "publisher": {"@type": "Organization", "name": "TaxBro", "logo": {"@type": "ImageObject", "url": "https://www.taxbro.in/assets/taxbro-logo.jpeg"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.taxbro.in/december-31-2026-tax-deadlines.html"}}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the last date for belated ITR for AY 2026-27?", "acceptedAnswer": {"@type": "Answer", "text": "31 December 2026. After that, only an updated return (ITR-U) can be filed, and an updated return cannot claim or increase a refund."}}, {"@type": "Question", "name": "Can I revise my ITR after 31 December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, revision is allowed up to 31 March 2027, but from 1 January 2027 a fee applies: Rs 1,000 if total income is up to Rs 5 lakh and Rs 5,000 above that. Revising on or before 31 December 2026 avoids this fee."}}, {"@type": "Question", "name": "Who must file GSTR-9 and GSTR-9C for FY 2025-26?", "acceptedAnswer": {"@type": "Answer", "text": "GSTR-9 is compulsory if aggregate turnover in FY 2025-26 exceeded Rs 2 crore. GSTR-9C is also required above Rs 5 crore and is self-certified. Both are due by 31 December 2026."}}, {"@type": "Question", "name": "What is the late fee for GSTR-9?", "acceptedAnswer": {"@type": "Answer", "text": "Rs 50 per day up to Rs 5 crore turnover, Rs 100 per day for Rs 5-20 crore, and Rs 200 per day above Rs 20 crore, subject to caps linked to turnover in the State."}}, {"@type": "Question", "name": "What changes from 1 January 2027 in GST?", "acceptedAnswer": {"@type": "Answer", "text": "Businesses covered by e-invoicing must generate IRN for RCM self-invoices (unregistered purchases and import of services), and e-way bill numbers move from 12 to 14 digits."}}]}</script>
-  </head>
+  <style>
+.deadline-scene{position:relative;min-height:430px;border-radius:28px;overflow:hidden;background:radial-gradient(600px 300px at 80% -10%,rgba(30,228,255,.22),transparent 60%),radial-gradient(500px 280px at 10% 110%,rgba(18,242,166,.18),transparent 60%),linear-gradient(160deg,#0a1220,#05070b);border:1px solid rgba(255,255,255,.08)}
+.deadline-scene .qmark{position:absolute;font-family:Sora,sans-serif;font-weight:800;color:rgba(30,228,255,.85);text-shadow:0 0 24px rgba(30,228,255,.55);animation:qfloat 4.5s ease-in-out infinite}
+.deadline-scene .q1{top:6%;left:8%;font-size:64px}
+.deadline-scene .q2{top:14%;right:10%;font-size:44px;color:rgba(18,242,166,.9);animation-delay:.8s}
+.deadline-scene .q3{top:42%;left:4%;font-size:34px;animation-delay:1.6s}
+.deadline-scene .q4{top:4%;left:46%;font-size:28px;color:rgba(255,209,102,.95);text-shadow:0 0 24px rgba(255,209,102,.5);animation-delay:2.2s}
+@keyframes qfloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(7deg)}}
+.cal-card{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:190px;background:#0d1626;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:calbob 5s ease-in-out infinite}
+@keyframes calbob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1.5deg)}50%{transform:translateX(-50%) translateY(-10px) rotate(1.5deg)}}
+.cal-head{background:linear-gradient(90deg,#ff4d6d,#ff7a59);color:#fff;font-family:Sora,sans-serif;font-weight:800;letter-spacing:.18em;text-align:center;padding:10px 0;font-size:15px}
+.cal-day{font-family:Sora,sans-serif;font-size:74px;font-weight:800;text-align:center;color:#eef4ff;line-height:1.05;padding-top:8px}
+.cal-sub{text-align:center;color:#8fa3bf;font-size:13px;padding-bottom:14px;letter-spacing:.08em}
+.cal-rings{position:absolute;top:-8px;left:0;right:0;display:flex;justify-content:space-evenly}
+.cal-rings i{width:10px;height:26px;border-radius:6px;background:linear-gradient(#dfe9ff,#7d90b5);display:block}
+.govt-row{position:absolute;left:0;right:0;bottom:0;padding:18px 20px 20px;display:flex;align-items:flex-end;gap:16px;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.govt{flex:0 0 auto;text-align:center}
+.govt svg{display:block;margin:0 auto}
+.govt span{font-size:11px;letter-spacing:.14em;color:#8fa3bf}
+.penalty-bubble{position:relative;flex:1;background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.45);border-radius:16px;padding:12px 14px;color:#ffd7de;font-size:14px;line-height:1.45;animation:bubblepulse 2.6s ease-in-out infinite}
+.penalty-bubble strong{color:#fff}
+.penalty-bubble:before{content:"";position:absolute;left:-9px;bottom:22px;border:9px solid transparent;border-right-color:rgba(255,77,109,.55);border-left:0}
+@keyframes bubblepulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.0)}50%{box-shadow:0 0 34px 2px rgba(255,77,109,.28)}}
+.coin{position:absolute;font-family:Sora,sans-serif;font-weight:800;color:#ffd166;text-shadow:0 0 16px rgba(255,209,102,.6);animation:coinfall 3.6s linear infinite}
+.coin.c1{left:22%;top:-6%;font-size:26px}
+.coin.c2{left:66%;top:-6%;font-size:20px;animation-delay:1.2s}
+.coin.c3{left:82%;top:-6%;font-size:30px;animation-delay:2.1s}
+.coin.c4{left:38%;top:-6%;font-size:18px;animation-delay:2.8s}
+@keyframes coinfall{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(330px) rotate(320deg);opacity:0}}
+.clock-hand{transform-origin:32px 32px;animation:tick 6s linear infinite}
+@keyframes tick{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.deadline-scene *{animation:none!important}}
+</style>
+</head>
   <body data-article-page="december-31-2026-tax-deadlines">
     <div class="bg-orb orb-a" aria-hidden="true"></div>
     <div class="bg-orb orb-b" aria-hidden="true"></div>
@@ -63,14 +96,38 @@
             </div>
           </div>
           <div class="hero-visual reveal">
-            <div class="tax-signal-shell" data-spotlight data-tilt-card>
-              <div class="tax-signal-grid" aria-hidden="true"></div>
-              <div class="tax-signal-ring ring-a" aria-hidden="true"></div>
-              <div class="tax-signal-ring ring-b" aria-hidden="true"></div>
-              <div class="tax-signal-core"><span>Deadline alert</span><strong>TaxBro</strong><p>31 December 2026 tax deadlines</p></div>
-              <div class="tax-signal-pill pill-392">ITR</div>
-              <div class="tax-signal-pill pill-394">GSTR-9</div>
-              <div class="tax-signal-pill pill-402">GST</div>
+            <div class="deadline-scene" role="img" aria-label="Animated illustration: 31 December calendar, question marks, government building asking for penalty money">
+              <span class="qmark q1">?</span><span class="qmark q2">?</span><span class="qmark q3">?</span><span class="qmark q4">?</span>
+              <span class="coin c1">₹</span><span class="coin c2">₹</span><span class="coin c3">₹</span><span class="coin c4">₹</span>
+              <div class="cal-card">
+                <div class="cal-rings"><i></i><i></i><i></i></div>
+                <div class="cal-head">DECEMBER</div>
+                <div class="cal-day">31</div>
+                <div class="cal-sub">LAST DATE • 2026</div>
+              </div>
+              <div class="govt-row">
+                <div class="govt">
+                  <svg width="92" height="78" viewBox="0 0 92 78" fill="none" aria-hidden="true">
+                    <path d="M46 4 L88 24 H4 Z" fill="#1ee4ff" opacity=".9"/>
+                    <circle cx="46" cy="16" r="4" fill="#05070b"/>
+                    <rect x="10" y="28" width="8" height="34" rx="2" fill="#dfe9ff"/>
+                    <rect x="26" y="28" width="8" height="34" rx="2" fill="#dfe9ff"/>
+                    <rect x="42" y="28" width="8" height="34" rx="2" fill="#12f2a6"/>
+                    <rect x="58" y="28" width="8" height="34" rx="2" fill="#dfe9ff"/>
+                    <rect x="74" y="28" width="8" height="34" rx="2" fill="#dfe9ff"/>
+                    <rect x="4" y="64" width="84" height="6" rx="3" fill="#8fa3bf"/>
+                    <rect x="0" y="72" width="92" height="5" rx="2.5" fill="#5b6f8f"/>
+                  </svg>
+                  <span>GOVERNMENT</span>
+                </div>
+                <div class="penalty-bubble">Deadline miss ki to <strong>penalty + late fee</strong> ready rakho…<br/>ITR revision fee <strong>₹1,000 / ₹5,000</strong> • GSTR-9 late fee <strong>₹50–₹200/day</strong></div>
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="flex:0 0 auto">
+                  <circle cx="32" cy="32" r="28" stroke="#ffd166" stroke-width="4"/>
+                  <line x1="32" y1="32" x2="32" y2="16" stroke="#eef4ff" stroke-width="4" stroke-linecap="round"/>
+                  <g class="clock-hand"><line x1="32" y1="32" x2="46" y2="32" stroke="#ff4d6d" stroke-width="4" stroke-linecap="round"/></g>
+                  <circle cx="32" cy="32" r="4" fill="#ffd166"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
