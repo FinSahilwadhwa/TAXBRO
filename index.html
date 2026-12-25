@@ -55,6 +55,37 @@
 #nyConfetti{position:fixed;inset:0;pointer-events:none;z-index:9999}
 @media (prefers-reduced-motion:reduce){.ny-banner *{animation:none!important}}
 </style>
+<style>
+/* TaxBro New Look (premium) */
+html.new-look{--bg:#0d0b08;--bg-2:#14110c;--panel:rgba(26,22,16,.94);--panel-2:rgba(32,27,19,.96);--panel-3:rgba(20,17,12,.85);--stroke:rgba(255,209,102,.18);--stroke-strong:rgba(255,209,102,.45);--text:#f7f1e3;--muted:rgba(247,241,227,.74);--muted-2:rgba(247,241,227,.5);--accent:#e8b64c;--accent-2:#c98f2d;--accent-3:#f2d492;--shadow:0 24px 60px rgba(0,0,0,.5)}
+html.new-look body{background:radial-gradient(circle at 15% 10%,rgba(232,182,76,.10),transparent 26%),linear-gradient(180deg,#0b0906,#100d09 45%,#0d0b08)}
+html.new-look .bg-orb{opacity:.14}
+html.new-look .bg-grid{opacity:.05}
+html.new-look .btn-primary{background:linear-gradient(135deg,#f2d492,#e8b64c);color:#241a05!important}
+html.new-look .nav-cta{background:linear-gradient(135deg,#f2d492,#e8b64c);color:#241a05!important}
+/* Bulb toggle */
+#bulbToggle{position:fixed;right:16px;top:158px;z-index:9991;width:58px;height:74px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(10,15,22,.88);backdrop-filter:blur(8px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .2s}
+#bulbToggle:hover{transform:translateY(-2px)}
+#bulbToggle .bulb-label{font-size:9px;letter-spacing:.12em;color:#8fa3bf;font-weight:800;font-family:Manrope,Arial,sans-serif}
+#bulbToggle .bulb-glass{fill:#2a3648;stroke:#5b6f8f;stroke-width:1.6;transition:all .4s}
+#bulbToggle .bulb-filament{stroke:#5b6f8f;stroke-width:1.8;fill:none;transition:all .4s}
+#bulbToggle.on .bulb-glass{fill:#ffe9a8;stroke:#e8b64c;filter:drop-shadow(0 0 14px rgba(255,209,102,.85))}
+#bulbToggle.on .bulb-filament{stroke:#b97e14}
+#bulbToggle.on .bulb-label{color:#e8b64c}
+#bulbToggle.fusing{animation:bulbfuse .55s ease-in-out}
+@keyframes bulbfuse{0%,100%{transform:translate(0)}15%{transform:translate(-3px,1px) rotate(-4deg)}30%{transform:translate(3px,-1px) rotate(4deg)}45%{transform:translate(-4px,0) rotate(-6deg)}60%{transform:translate(4px,1px) rotate(6deg)}75%{transform:translate(-2px,-1px) rotate(-3deg)}}
+.bulb-spark{position:fixed;z-index:9993;pointer-events:none;font-size:15px;color:#ffd166;text-shadow:0 0 12px #ffd166;animation:sparkfly .8s ease-out forwards}
+@keyframes sparkfly{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.4);opacity:0}}
+/* Dark clouds overlay */
+#lookOverlay{position:fixed;inset:0;z-index:9992;background:#000;opacity:0;pointer-events:none;transition:opacity .55s ease;overflow:hidden}
+#lookOverlay.show{opacity:1;pointer-events:all}
+#lookOverlay .cloud{position:absolute;width:340px;height:110px;border-radius:999px;background:radial-gradient(closest-side,rgba(70,80,100,.85),rgba(30,36,50,.55) 65%,transparent);filter:blur(6px);animation:clouddrift 2.2s ease-in-out forwards}
+@keyframes clouddrift{from{transform:translateX(-60px);opacity:0}35%{opacity:1}to{transform:translateX(90px);opacity:.92}}
+#lookOverlay .look-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#f2d492;font-family:Sora,sans-serif;font-weight:800;font-size:clamp(20px,5vw,34px);letter-spacing:.04em;text-shadow:0 0 30px rgba(255,209,102,.45);opacity:0;transition:opacity .4s .35s;text-align:center;padding:20px}
+#lookOverlay.show .look-msg{opacity:1}
+@media(max-width:640px){#bulbToggle{top:auto;bottom:18px;width:52px;height:66px}}
+@media (prefers-reduced-motion:reduce){#bulbToggle.fusing,#lookOverlay .cloud{animation:none!important}}
+</style>
 </head>
 
   <body>
@@ -784,6 +815,70 @@
     },{threshold:0.35});
     io.observe(els[0]);
   }else{els.forEach(animate);}
+})();
+</script>
+<button id="bulbToggle" type="button" aria-label="Toggle new look" title="New look">
+      <svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true">
+        <path class="bulb-glass" d="M15 2a10 10 0 0 1 6.2 17.8c-.9.8-1.4 1.7-1.6 3.2H10.4c-.2-1.5-.7-2.4-1.6-3.2A10 10 0 0 1 15 2z"/>
+        <path class="bulb-filament" d="M11 19l2.5-5 2 4 2-4L20 19"/>
+        <rect x="10.5" y="25" width="9" height="3" rx="1.4" fill="#8fa3bf"/>
+        <rect x="11.5" y="29.5" width="7" height="3" rx="1.4" fill="#5b6f8f"/>
+        <path d="M12.5 35h5l-1.2 2.4h-2.6z" fill="#5b6f8f"/>
+      </svg>
+      <span class="bulb-label" id="bulbLabel">NEW LOOK</span>
+    </button>
+    <div id="lookOverlay" aria-hidden="true">
+      <div class="cloud" style="top:6%;left:-4%"></div>
+      <div class="cloud" style="top:22%;right:-6%;animation-delay:.15s"></div>
+      <div class="cloud" style="top:48%;left:8%;animation-delay:.3s"></div>
+      <div class="cloud" style="bottom:10%;right:4%;animation-delay:.45s"></div>
+      <div class="cloud" style="bottom:28%;left:-8%;animation-delay:.2s"></div>
+      <div class="look-msg" id="lookMsg">✨ TaxBro New Look ✨</div>
+    </div>
+<script>
+/* Bulb new-look toggle */
+(function(){
+  var btn=document.getElementById("bulbToggle");
+  var overlay=document.getElementById("lookOverlay");
+  var msg=document.getElementById("lookMsg");
+  var label=document.getElementById("bulbLabel");
+  var busy=false;
+  function apply(on){
+    document.documentElement.classList.toggle("new-look",on);
+    btn.classList.toggle("on",on);
+    label.textContent=on?"CLASSIC":"NEW LOOK";
+    try{localStorage.setItem("taxbroLook",on?"new":"classic");}catch(e){}
+  }
+  try{if(localStorage.getItem("taxbroLook")==="new")apply(true);}catch(e){}
+  function sparks(){
+    var r=btn.getBoundingClientRect();
+    for(var i=0;i<16;i++){
+      var s=document.createElement("span");
+      s.className="bulb-spark";s.textContent="✦";
+      s.style.left=(r.left+r.width/2)+"px";s.style.top=(r.top+16)+"px";
+      s.style.setProperty("--dx",(Math.random()*180-90)+"px");
+      s.style.setProperty("--dy",(Math.random()*-130-10)+"px");
+      document.body.appendChild(s);
+      setTimeout(function(el){return function(){el.remove();};}(s),850);
+    }
+  }
+  btn.addEventListener("click",function(){
+    if(busy)return;busy=true;
+    var turningOn=!document.documentElement.classList.contains("new-look");
+    btn.classList.add("fusing");
+    sparks();
+    setTimeout(function(){sparks();},220);
+    setTimeout(function(){
+      msg.textContent=turningOn?"✨ TaxBro New Look ✨":"TaxBro Classic Look";
+      overlay.classList.add("show");
+    },480);
+    setTimeout(function(){apply(turningOn);},1250);
+    setTimeout(function(){
+      overlay.classList.remove("show");
+      btn.classList.remove("fusing");
+      busy=false;
+    },2050);
+  });
 })();
 </script>
 </body>
