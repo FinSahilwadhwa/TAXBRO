@@ -214,8 +214,9 @@
         }
         fetch("./ifsc-data/banks.json").then(function (r) { return r.json(); }).then(function (data) {
           banks = data.banks;
+          var activeBanks = banks.filter(function (b) { return !b.mergedInto; });
           document.getElementById("statBranches").textContent = data.totalBranches.toLocaleString("en-IN");
-          bankSelect.innerHTML = '<option value="">Select bank…</option>' + banks.map(function (b) {
+          bankSelect.innerHTML = '<option value="">Select bank…</option>' + activeBanks.map(function (b) {
             return '<option value="' + b.code + '">' + esc(b.name) + ' (' + b.branches.toLocaleString("en-IN") + ' branches)</option>';
           }).join("");
           var popular = ["SBIN","HDFC","ICIC","PUNB","UTIB","BARB","CNRB","KKBK"];
@@ -231,7 +232,7 @@
           });
           document.getElementById("bankSearch").addEventListener("input", function () {
             var q = this.value.trim().toUpperCase();
-            var list = q ? banks.filter(function (b) { return (b.name + " " + b.code).toUpperCase().indexOf(q) > -1; }) : banks;
+            var list = q ? activeBanks.filter(function (b) { return (b.name + " " + b.code).toUpperCase().indexOf(q) > -1; }) : activeBanks;
             bankSelect.innerHTML = '<option value="">Select bank…</option>' + list.map(function (b) {
               return '<option value="' + b.code + '">' + esc(b.name) + ' (' + b.branches.toLocaleString("en-IN") + ' branches)</option>';
             }).join("");
@@ -255,6 +256,10 @@
           var bankCode = code.slice(0, 4);
           var bank = banks.filter(function (b) { return b.code === bankCode; })[0];
           if (!bank) { results.innerHTML = '<p class="live-source-note">Is IFSC ka bank data mein nahi mila. Code check karke phir try karo.</p>'; return; }
+          if (bank.mergedInto) {
+            results.innerHTML = '<p class="live-source-note">Ye purana IFSC hai — ye bank ab <strong>' + esc(bank.mergedInto) + '</strong> mein merge ho chuka hai. Apni branch ka naya IFSC ' + esc(bank.mergedInto) + ' select karke dhundho, ya cheque book/passbook par dekho.</p>';
+            return;
+          }
           status.textContent = "Searching " + code + "…";
           loadFiles(bankCode, [].concat.apply([], Object.values(bank.states))).then(function (data) {
             var found = data.filter(function (r) { return r[0] === code; });
