@@ -3,8 +3,8 @@
  "latest": {
   "rateDate": "2026-12-23",
   "rateTime": "9:13 AM",
-  "fileDate": "2026-12-24",
-  "sourcePdf": "sbi-rates/2026/12/2026-12-24.pdf",
+  "fileDate": "2026-12-25",
+  "sourcePdf": "sbi-rates/2026/12/2026-12-25.pdf",
   "rates": {
    "USD": {
     "ttBuy": 92.48,
@@ -2918,8 +2918,8 @@
   {
    "rateDate": "2026-12-23",
    "rateTime": "9:13 AM",
-   "fileDate": "2026-12-24",
-   "sourcePdf": "sbi-rates/2026/12/2026-12-24.pdf",
+   "fileDate": "2026-12-25",
+   "sourcePdf": "sbi-rates/2026/12/2026-12-25.pdf",
    "rates": {
     "USD": {
      "ttBuy": 92.48,
