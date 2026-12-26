@@ -94,6 +94,18 @@
 
       <section class="page-section">
         <div class="wrap">
+
+          <div class="rates-panel reveal" style="margin-bottom:16px">
+            <h3 style="margin:0 0 6px;font-family:Sora,sans-serif">IFSC nahi pata? Area se dhundho</h3>
+            <p class="live-source-note" style="margin:0 0 12px">Apna area, mohalla, city ya PIN code likho — saare bank ki branch mil jayegi, IFSC ke saath.</p>
+            <div class="ifsc-controls">
+              <label class="field"><span>State</span><select id="areaState"><option value="">Select state…</option></select></label>
+              <label class="field"><span>Area / Address / PIN code</span><input class="text-input" id="areaSearch" type="search" placeholder="e.g. Connaught Place, Rohini, 110085" /></label>
+              <div class="field"><span>&nbsp;</span><button class="btn btn-primary" id="areaBtn" type="button">Search branches</button></div>
+            </div>
+            <p class="live-source-note" id="areaStatus"></p>
+          </div>
+
           <div class="rates-panel reveal">
             <div class="ifsc-tags" id="popularBanks" style="margin-bottom:16px"></div>
             <div class="ifsc-controls">
@@ -302,6 +314,47 @@
             if (found.length) results.scrollIntoView({behavior: "smooth"});
           });
         });
+      })();
+    </script>
+  
+    <script>
+      (function(){
+        var stateSel=document.getElementById("areaState"), input=document.getElementById("areaSearch"),
+            btn=document.getElementById("areaBtn"), status=document.getElementById("areaStatus"),
+            results=document.getElementById("ifscResults"), index=null, cache={};
+        function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+        fetch("./ifsc-area/index.json").then(function(r){return r.json();}).then(function(d){
+          index=d;
+          stateSel.innerHTML='<option value="">Select state…</option>'+Object.keys(d).sort().map(function(s){return '<option>'+esc(s)+'</option>';}).join("");
+        });
+        function search(){
+          var state=stateSel.value, q=input.value.trim().toUpperCase();
+          if(!state){status.textContent="Pehle state select karo.";return;}
+          if(q.length<3){status.textContent="Area ya PIN code ke kam se kam 3 akshar likho.";return;}
+          status.textContent="Dhundh rahe hain…";
+          var load=cache[state]?Promise.resolve(cache[state]):
+            Promise.all(index[state].files.map(function(f){return fetch("./ifsc-area/"+f).then(function(r){return r.json();});}))
+            .then(function(parts){cache[state]=[].concat.apply([],parts);return cache[state];});
+          load.then(function(rows){
+            var tokens=q.split(/\s+/);
+            var found=rows.filter(function(r){
+              var hay=(r[0]+" "+r[1]+" "+r[2]+" "+r[3]+" "+r[4]+" "+r[5]).toUpperCase();
+              return tokens.every(function(tok){return hay.indexOf(tok)>-1;});
+            });
+            status.textContent=found.length.toLocaleString("en-IN")+" branch mili "+state+" mein"+(found.length>30?" — pehli 30 dikha rahe hain, area aur specific likho.":".");
+            results.innerHTML=found.slice(0,30).map(function(r){
+              var text=r[4]+" "+r[1]+" IFSC: "+r[0]+(r[6]?" MICR: "+r[6]:"")+" — via taxbro.in/ifsc-finder";
+              return '<article class="ifsc-card"><div class="ifsc-code">'+esc(r[0])+'</div>'+
+              '<div class="ifsc-meta"><strong>'+esc(r[4])+' — '+esc(r[1])+'</strong><br>'+esc(r[5])+'<br>'+esc(r[2])+(r[3]&&r[3]!==r[2]?", "+esc(r[3]):"")+", "+esc(state)+
+              (r[6]?'<br>MICR: <strong>'+esc(r[6])+'</strong>':"")+'</div>'+
+              '<div class="ifsc-actions"><button class="btn btn-primary" type="button" data-copy="'+esc(r[0])+'">Copy IFSC</button>'+
+              '<a class="btn btn-secondary" target="_blank" rel="noreferrer" href="https://wa.me/?text='+encodeURIComponent(text)+'">Share on WhatsApp</a></div></article>';
+            }).join("")||'<p class="live-source-note">Koi branch nahi mili. Spelling check karo ya paas ke area ka naam likho.</p>';
+            results.scrollIntoView({behavior:"smooth",block:"start"});
+          }).catch(function(){status.textContent="Data load nahi hua, refresh karke try karo.";});
+        }
+        btn.addEventListener("click",search);
+        input.addEventListener("keydown",function(e){if(e.key==="Enter")search();});
       })();
     </script>
   </body>
