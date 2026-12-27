@@ -1190,6 +1190,19 @@ if (hasFinder) {
 }
 
 const SUBSCRIBE_STORAGE_KEY = "taxbroSubscribeModalDismissed";
+const SUBSCRIBED_KEY = "taxbroSubscribed";
+function taxbroValidEmail(value) {
+  var email = String(value || "").trim().toLowerCase();
+  if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return "Please enter a valid email address.";
+  var local = email.split("@")[0], domain = email.split("@")[1];
+  if (/^(.)\1{4,}$/.test(local) || /^(test|asdf|qwerty|abcd|xyz|fake|noemail)/.test(local)) return "Please enter your real email address.";
+  var typos = {"gmail.con":"gmail.com","gmail.co":"gmail.com","gmial.com":"gmail.com","gmal.com":"gmail.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","outlok.com":"outlook.com"};
+  if (typos[domain]) return "Did you mean " + local + "@" + typos[domain] + "?";
+  var disposable = ["mailinator.com","tempmail.com","10minutemail.com","guerrillamail.com","yopmail.com","throwaway.email"];
+  if (disposable.indexOf(domain) !== -1) return "Please use a permanent email address.";
+  return "";
+}
+
 const SUBSCRIBE_SESSION_KEY = "taxbroSubscribeModalShownThisSession";
 const SUBSCRIBE_ENDPOINT = window.TAXBRO_SUBSCRIBE_ENDPOINT || "/api/subscribe";
 
@@ -1205,7 +1218,7 @@ function initSubscribeModal() {
   let timer = null;
 
   function isDismissed() {
-    return localStorage.getItem(SUBSCRIBE_STORAGE_KEY) === "1" || sessionStorage.getItem(SUBSCRIBE_SESSION_KEY) === "1";
+    return localStorage.getItem(SUBSCRIBED_KEY) === "1" || localStorage.getItem(SUBSCRIBE_STORAGE_KEY) === "1" || sessionStorage.getItem(SUBSCRIBE_SESSION_KEY) === "1";
   }
 
   function setStatus(message, type) {
@@ -1262,6 +1275,8 @@ function initSubscribeModal() {
     }
 
     if (honeypot && honeypot.value.trim()) return;
+    const emailError = taxbroValidEmail(email.value);
+    if (emailError) { setStatus(emailError, "error"); email.focus(); return; }
 
     const payload = new URLSearchParams();
     payload.set("email", email.value.trim());
@@ -1282,7 +1297,8 @@ function initSubscribeModal() {
         referrerPolicy: "no-referrer",
       });
       localStorage.setItem(SUBSCRIBE_STORAGE_KEY, "1");
-      setStatus("Subscribed. You will receive only the updates you selected.", "success");
+      localStorage.setItem(SUBSCRIBED_KEY, "1");
+      setStatus("Almost done. Please check your inbox and click the confirmation link.", "success");
       window.setTimeout(() => closeModal(false), 1300);
     } catch (error) {
       setStatus("Could not subscribe right now. Please try again later.", "error");

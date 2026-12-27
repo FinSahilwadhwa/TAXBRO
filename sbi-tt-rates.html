@@ -811,10 +811,24 @@ crossorigin="anonymous"></script>
       (function () {
         var ENDPOINT = "https://script.google.com/macros/s/AKfycbw-PYbYvqmDEO_BgaBfUFz6pR5urY84g5I-cJD3yxANbqYcLoebU5-1cyrWrYavyBzoSg/exec";
         var DISMISS_KEY = "taxbroSbiSubscribeDismissedAt";
+        var SUBSCRIBED_KEY = "taxbroSubscribed";
+        function taxbroValidEmail(value) {
+          var email = String(value || "").trim().toLowerCase();
+          if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) return "Please enter a valid email address.";
+          var local = email.split("@")[0], domain = email.split("@")[1];
+          if (/^(.)\1{4,}$/.test(local) || /^(test|asdf|qwerty|abcd|xyz|fake|noemail)/.test(local)) return "Please enter your real email address.";
+          var typos = {"gmail.con":"gmail.com","gmail.co":"gmail.com","gmial.com":"gmail.com","gmal.com":"gmail.com","yahoo.con":"yahoo.com","hotmial.com":"hotmail.com","outlok.com":"outlook.com"};
+          if (typos[domain]) return "Did you mean " + local + "@" + typos[domain] + "?";
+          var disposable = ["mailinator.com","tempmail.com","10minutemail.com","guerrillamail.com","yopmail.com","throwaway.email"];
+          if (disposable.indexOf(domain) !== -1) return "Please use a permanent email address.";
+          return "";
+        }
+        
         var SESSION_KEY = "taxbroSbiSubscribeShownThisSession";
         var modal = document.getElementById("subscribeModal");
         function dismissed() {
           try {
+            if (localStorage.getItem(SUBSCRIBED_KEY) === "1") return true;
             if (sessionStorage.getItem(SESSION_KEY) === "1") return true;
             var at = Number(localStorage.getItem(DISMISS_KEY) || 0);
             return at && Date.now() - at < 14 * 24 * 60 * 60 * 1000;
@@ -848,6 +862,7 @@ crossorigin="anonymous"></script>
             }
           }, { passive: true });
         }
+        try { if (localStorage.getItem(SUBSCRIBED_KEY) === "1") { document.querySelectorAll(".js-subscribe-form").forEach(function (f) { var sec = f.closest("section"); if (sec && !sec.classList.contains("subscribe-modal")) sec.style.display = "none"; }); } } catch (e) {}
         document.querySelectorAll(".js-subscribe-form").forEach(function (form) {
           form.addEventListener("submit", function (event) {
             event.preventDefault();
@@ -855,6 +870,8 @@ crossorigin="anonymous"></script>
             var emailInput = form.querySelector('input[name="email"]');
             var cats = Array.from(form.querySelectorAll('input[name="categories"]:checked, input[type="hidden"][name="categories"]')).map(function (i) { return i.value; });
             if (!cats.length) { if (status) status.textContent = "Please choose at least one update category."; return; }
+            var emailError = taxbroValidEmail(emailInput.value);
+            if (emailError) { if (status) status.textContent = emailError; emailInput.focus(); return; }
             var payload = new URLSearchParams();
             payload.set("email", emailInput.value.trim());
             payload.set("categories", cats.join(","));
@@ -862,8 +879,8 @@ crossorigin="anonymous"></script>
             if (status) status.textContent = "Subscribing...";
             fetch(ENDPOINT, { method: "POST", body: payload, mode: "no-cors", cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" })
               .then(function () {
-                try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
-                if (status) status.textContent = "Subscribed. You will receive SBI TT rate updates on working days.";
+                try { localStorage.setItem(DISMISS_KEY, String(Date.now())); localStorage.setItem(SUBSCRIBED_KEY, "1"); } catch (e) {}
+                if (status) status.textContent = "Almost done. Please check your inbox and click the confirmation link.";
                 window.setTimeout(function () { closeModal(false); }, 1400);
               })
               .catch(function () { if (status) status.textContent = "Could not subscribe right now. Please try again later."; });
