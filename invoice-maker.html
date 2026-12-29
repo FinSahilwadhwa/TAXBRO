@@ -1,453 +1,558 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="robots" content="index,follow" />
-    <!-- Google tag (gtag.js) -->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="index,follow" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RVSDTNS5G1"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RVSDTNS5G1');</script>
+<title>GST Invoice Maker India | TaxBro</title>
+<meta name="description" content="Create GST invoices directly on the bill with TaxBro. Your seller details, customers, items and saved invoices stay in your own browser. Print to PDF, export CSV and share on WhatsApp." />
+<link rel="canonical" href="https://www.taxbro.in/invoice-maker.html" />
+<meta property="og:title" content="GST Invoice Maker India | TaxBro" />
+<meta property="og:description" content="Fill the bill itself. No side form. Data saved in your browser, with a backup file to move to another computer." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.taxbro.in/invoice-maker.html" />
+<meta property="og:image" content="https://www.taxbro.in/assets/taxbro-logo.jpeg" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/jpeg" href="./assets/taxbro-logo.jpeg" />
+<link rel="shortcut icon" href="./assets/taxbro-logo.jpeg" />
+<link rel="apple-touch-icon" href="./assets/taxbro-logo.jpeg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3274572988972599" crossorigin="anonymous"></script>
+<style>
+/* Direct-bill invoice maker (page-local, no new dependencies) */
+.inv-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.inv-toolbar .btn{cursor:pointer}
+.inv-toolbar .spacer{flex:1}
+.inv-toggle{display:flex;gap:0;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.inv-toggle button{background:transparent;color:inherit;border:0;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.inv-toggle button.active{background:#22c55e;color:#04140a}
+.inv-help{opacity:.85;margin:0 0 18px;line-height:1.6}
+.inv-status{font-size:.9rem;opacity:.85}
+.saved-wrap{margin:18px 0}
+.saved-list{display:grid;gap:10px}
+.saved-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px}
+.saved-item small{opacity:.75;display:block}
+.saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+.saved-actions button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.bill{background:#fff;color:#111;border-radius:8px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.45);font-family:Manrope,Arial,sans-serif;max-width:920px;margin:0 auto}
+.bill input,.bill textarea{font:inherit;color:#111;background:transparent;border:0;border-bottom:1px dashed transparent;outline:none;width:100%;padding:3px 2px;min-height:30px}
+.bill input:hover,.bill textarea:hover{border-bottom-color:#cbd5e1}
+.bill input:focus,.bill textarea:focus{border-bottom-color:#16a34a;background:#f0fdf4}
+.bill textarea{resize:vertical;min-height:52px}
+.bill-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #111;padding-bottom:18px}
+.bill h2{margin:0;font-family:Sora,Manrope,sans-serif;letter-spacing:.04em}
+.seller-name{font-size:1.55rem;font-weight:800;font-family:Sora,Manrope,sans-serif}
+.bill-meta{text-align:right;min-width:230px}
+.bill-meta label{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:.9rem}
+.bill-meta input{width:150px;text-align:right}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 0}
+.parties h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#475569}
+.party-name{font-weight:800;font-size:1.08rem}
+.inline-label{display:flex;gap:6px;align-items:center;font-size:.92rem}
+.inline-label span{white-space:nowrap;color:#475569}
+.items-head,.item-row{display:grid;grid-template-columns:2.4fr 1fr .65fr .9fr .7fr 1fr 34px;gap:8px;align-items:center}
+.items-head{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#475569;border-top:2px solid #111;border-bottom:1px solid #cbd5e1;padding:9px 0}
+.item-row{border-bottom:1px solid #e2e8f0;padding:7px 0;position:relative}
+.item-row input[type=number]{text-align:right}
+.row-amount{text-align:right;font-weight:700;white-space:nowrap}
+.remove-item{width:32px;height:32px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:18px;cursor:pointer}
+.add-item{margin:14px 0;background:#111827;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.totals{margin-left:auto;width:min(360px,100%);border-top:2px solid #111;padding-top:12px}
+.totals div{display:flex;justify-content:space-between;gap:20px;padding:5px 0}
+.totals .grand{font-size:1.25rem;font-weight:900;border-top:1px solid #111;margin-top:8px;padding-top:12px}
+.words{margin-top:18px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;line-height:1.55}
+.bill-bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.sign{text-align:right;align-self:end}
+.seller-head{display:flex;gap:16px;align-items:flex-start}
+.seller-fields{flex:1;min-width:0}
+.img-slot{position:relative;display:flex;align-items:center;justify-content:center;border:1.5px dashed #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;text-align:center;color:#64748b;font-size:.85rem;font-weight:700;padding:8px;box-sizing:border-box}
+.img-slot:hover,.img-slot:focus-visible{border-color:#16a34a;background:#f0fdf4;outline:none}
+.img-slot.has-image{border-color:transparent;background:transparent}
+.img-slot img{max-width:100%;object-fit:contain;display:block}
+.img-slot img[hidden],.img-slot [hidden]{display:none!important}
+.logo-slot{width:150px;height:92px;flex:none}
+.logo-slot img{max-height:76px}
+.sign-slot{width:220px;height:80px;margin:6px 0 6px auto}
+.sign-slot img{max-height:64px}
+.img-remove{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:16px;line-height:1;cursor:pointer;z-index:2}
+.suggest{position:absolute;z-index:30;left:0;top:calc(100% + 2px);width:min(430px,92vw);background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 18px 45px rgba(0,0,0,.22);overflow:hidden}
+.suggest button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f1f5f9;padding:11px 13px;font:inherit;cursor:pointer;color:#111}
+.suggest button:hover,.suggest button:focus{background:#f0fdf4}
+.suggest small{color:#64748b;white-space:nowrap}
+.suggest .mine{color:#15803d;font-weight:800}
+@media(max-width:760px){
+ .bill{padding:20px 16px;border-radius:4px}
+ .bill-top,.parties,.bill-bottom{grid-template-columns:1fr;display:grid}
+ .seller-head{flex-direction:column}
+ .sign-slot{margin-left:0}
+ .bill-meta{text-align:left;min-width:0}.bill-meta label{justify-content:flex-start}.bill-meta input{text-align:left}
+ .items-head{display:none}
+ .item-row{grid-template-columns:1fr 1fr 34px;gap:6px;padding:14px 0}
+ .item-row .desc-wrap{grid-column:1/3}
+ .item-row input{min-height:42px;background:#f8fafc;border-radius:6px;padding:8px}
+ .row-amount{grid-column:1/3;text-align:left}
+ .remove-item{grid-row:1;grid-column:3}
+}
+@media print{
+ @page{margin:12mm}
+ body{background:#fff!important}
+ body *{visibility:hidden!important}
+ #bill,#bill *{visibility:visible!important}
+ #bill{position:absolute;inset:0 auto auto 0;width:100%;max-width:none;box-shadow:none;border-radius:0;padding:0}
+ .no-print{display:none!important}
+ .img-slot{border:0!important;background:transparent!important;padding:0}
+ .img-slot.empty{display:none!important}
+ .img-remove{display:none!important}
+ .bill input,.bill textarea{border-bottom:0!important;background:transparent!important}
+ .bill input::placeholder,.bill textarea::placeholder{color:transparent!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-orb orb-a" aria-hidden="true"></div><div class="bg-orb orb-b" aria-hidden="true"></div><div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap nav-shell">
+<a class="brand" href="./index.html" aria-label="TaxBro home"><img class="brand-logo" src="./assets/taxbro-logo.jpeg" alt="TaxBro logo" /><div class="brand-copy"><strong>TaxBro</strong><span>HSN, SAC + MCA code tools for India</span></div></a>
+<nav class="nav-links" aria-label="Primary navigation"><a href="./index.html">Home</a><a href="./hsn-sac-finder.html">HSN + SAC</a><a href="./mca-activity-code-finder.html">MCA Codes</a><a href="./sbi-tt-rates.html">SBI TT Rates</a><a href="#builder">Invoice Maker</a><a href="./e-stamp-paper-online.html">e-Stamp</a><a class="nav-cta" href="https://wa.link/u67tem" target="_blank" rel="noreferrer">WhatsApp</a></nav>
+</div></header>
+<main id="top">
+<section class="page-hero"><div class="wrap hero-grid"><div class="hero-copy reveal">
+<div class="crumbs"><a href="./index.html">TaxBro</a><span>/</span><span>GST Invoice Maker</span></div>
+<div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Direct bill, saved in your browser</div>
+<h1>Fill the bill itself.<span>No side form.</span></h1>
+<p class="hero-text">Click on the bill below and type, just like writing on paper. Your business details, customers, items and saved invoices stay in this browser on this computer. No login and no server.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#builder">Open Invoice Maker</a><a class="btn btn-secondary" href="https://wa.link/u67tem" target="_blank" rel="noreferrer">Ask on WhatsApp</a></div>
+<div class="hero-mini"><span>HSN / SAC suggestions while typing</span><span>Your items remembered first</span><span>Backup file for another computer</span></div>
+</div>
+<div class="hero-visual reveal"><div class="visual-panel logo-panel invoice-brand-panel"><img src="./assets/taxbro-logo.jpeg" alt="TaxBro brand mark" /></div>
+<div class="visual-panel code-panel invoice-signal-panel"><div class="code-preview-head">How it works</div>
+<div class="snippet-row"><strong>Type on the bill</strong><span>Names, GSTIN, items, quantity and rate are edited directly on the white sheet.</span></div>
+<div class="snippet-row"><strong>Come back tomorrow</strong><span>Your seller details and last draft are restored automatically in this browser.</span></div>
+<div class="snippet-row"><strong>Move computers safely</strong><span>Download one backup file, then restore it on the other computer. No special software needed.</span></div>
+</div></div></div></section>
+
+<section id="builder" class="finder-section"><div class="wrap">
+<div class="section-head reveal"><div class="section-kicker">Invoice Maker</div><h2>Your bill is below. Click and fill it.</h2>
+<p class="inv-help">Your data stays in your browser on this device. It is not sent to TaxBro. To move to another computer, or before clearing browser data, use <strong>Download backup</strong>. On the other computer, open this page and use <strong>Restore backup</strong>. GST rates in suggestions are common rates only, please confirm the rate for your exact goods or service. Click <strong>Add logo</strong> at the top of the bill and <strong>Add signature</strong> at the bottom to upload your own images; they are saved in this browser and included in your backup file.</p></div>
+
+<div class="inv-toolbar no-print">
+<button class="btn btn-primary" id="printBtn" type="button">Print / PDF</button>
+<button class="btn btn-secondary" id="saveBtn" type="button">Save invoice</button>
+<button class="btn btn-secondary" id="newBtn" type="button">New invoice</button>
+<button class="btn btn-secondary" id="csvBtn" type="button">Download CSV</button>
+<button class="btn btn-secondary" id="shareBtn" type="button">WhatsApp summary</button>
+<div class="inv-toggle" role="group" aria-label="Tax type">
+<button id="modeLocal" type="button" class="active">CGST + SGST</button><button id="modeIgst" type="button">IGST</button>
+</div>
+<span class="spacer"></span><span class="inv-status" id="saveState">Draft ready</span>
+</div>
+<div class="inv-toolbar no-print">
+<button class="btn btn-secondary" id="backupBtn" type="button">Download backup</button>
+<label class="btn btn-secondary" for="restoreFile" style="cursor:pointer">Restore backup</label>
+<input id="restoreFile" type="file" accept="application/json,.json" hidden />
+<span class="inv-status">One small file carries your profile, logo, signature, customers, items and saved invoices.</span>
+</div>
+<input id="logoFile" type="file" accept="image/*" hidden />
+<input id="signFile" type="file" accept="image/*" hidden />
+
+<div class="bill" id="bill">
+<div class="bill-top">
+<div class="seller-head">
+<div class="img-slot logo-slot empty" id="logoSlot" role="button" tabindex="0" aria-label="Upload your business logo" title="Click to add or change your logo">
+<img id="logoImg" alt="Business logo" hidden />
+<span class="img-placeholder no-print" id="logoPlaceholder">+ Add logo</span>
+<button class="img-remove no-print" id="logoRemove" type="button" aria-label="Remove logo" hidden>&times;</button>
+</div>
+<div class="seller-fields">
+<input class="seller-name" id="sellerName" placeholder="Your business name" autocomplete="organization" />
+<textarea id="sellerAddress" placeholder="Your address"></textarea>
+<label class="inline-label"><span>GSTIN</span><input id="sellerGstin" placeholder="Your GSTIN" autocomplete="off" /></label>
+<label class="inline-label"><span>Phone</span><input id="sellerPhone" placeholder="Your phone" autocomplete="tel" /></label>
+</div>
+</div>
+<div class="bill-meta">
+<h2>TAX INVOICE</h2>
+<label>Invoice No. <input id="invoiceNumber" placeholder="INV-001" /></label>
+<label>Date <input id="invoiceDate" type="date" /></label>
+<label>Due date <input id="dueDate" type="date" /></label>
+<label>Place of supply <input id="placeOfSupply" placeholder="State" /></label>
+</div>
+</div>
+
+<div class="parties">
+<div><h3>Billed to</h3>
+<input class="party-name" id="buyerName" placeholder="Customer name" list="buyerNames" autocomplete="off" />
+<datalist id="buyerNames"></datalist>
+<textarea id="buyerAddress" placeholder="Customer address"></textarea>
+<label class="inline-label"><span>GSTIN</span><input id="buyerGstin" placeholder="Customer GSTIN (if any)" autocomplete="off" /></label>
+<label class="inline-label"><span>Phone</span><input id="buyerPhone" placeholder="Customer phone" autocomplete="off" /></label>
+</div>
+<div><h3>Notes</h3>
+<textarea id="notes" placeholder="Payment terms, bank details or a thank-you note"></textarea>
+<label class="inline-label"><input id="reverseCharge" type="checkbox" style="width:auto;min-height:auto" /> <span style="color:#111">Reverse charge applicable</span></label>
+</div>
+</div>
+
+<div class="items-head"><span>Description</span><span>HSN / SAC</span><span>Qty</span><span>Rate (Rs)</span><span>GST %</span><span style="text-align:right">Amount</span><span></span></div>
+<div id="itemRows"></div>
+<button class="add-item no-print" id="addItemBtn" type="button">+ Add item</button>
+
+<div class="totals">
+<div><span>Taxable value</span><strong id="taxableTotal">Rs 0.00</strong></div>
+<div id="cgstRow"><span>CGST</span><strong id="cgstTotal">Rs 0.00</strong></div>
+<div id="sgstRow"><span>SGST</span><strong id="sgstTotal">Rs 0.00</strong></div>
+<div id="igstRow" hidden><span>IGST</span><strong id="igstTotal">Rs 0.00</strong></div>
+<div class="grand"><span>Grand total</span><strong id="grandTotal">Rs 0.00</strong></div>
+</div>
+<div class="words"><strong>Amount in words:</strong> <span id="amountWords">Zero rupees only</span></div>
+
+<div class="bill-bottom">
+<div><strong>Thank you for your business.</strong><br /><span style="color:#475569">Generated with TaxBro, taxbro.in</span></div>
+<div class="sign">For <span id="signSeller">your business</span>
+<div class="img-slot sign-slot empty" id="signSlot" role="button" tabindex="0" aria-label="Upload your signature" title="Click to add or change your signature">
+<img id="signImg" alt="Authorised signature" hidden />
+<span class="img-placeholder no-print" id="signPlaceholder">+ Add signature</span>
+<button class="img-remove no-print" id="signRemove" type="button" aria-label="Remove signature" hidden>&times;</button>
+</div>
+Authorised signatory</div>
+</div>
+</div>
+
+<section class="saved-wrap no-print">
+<div class="section-head"><div class="section-kicker">Saved in this browser</div><h2>Saved invoices</h2><p>Open an old invoice to edit or print it again. Deleting here removes it from this browser only.</p></div>
+<div class="saved-list" id="savedList"></div>
+<p class="inv-status" id="savedEmpty">No saved invoices yet. Fill the bill and press Save invoice.</p>
+</section>
+</div></section>
+
+<section class="page-section"><div class="wrap">
+<div class="section-head reveal"><div class="section-kicker">FAQ</div><h2>Common questions</h2></div>
+<div class="faq-grid">
+<details class="faq-item reveal"><summary>Where is my data saved?</summary><p>In this browser on this device, using local storage. TaxBro does not receive your invoice data. If you clear browser data, saved invoices can be lost, so download a backup file from time to time.</p></details>
+<details class="faq-item reveal"><summary>How do I move to another computer?</summary><p>Press Download backup here. Carry that one file to the other computer, open this page there, and press Restore backup. Your profile, logo, signature, customers, items and saved invoices will come with it. No special software is needed.</p></details>
+<details class="faq-item reveal"><summary>How do I get a PDF?</summary><p>Press Print / PDF and choose Save as PDF in the print window. Only the white bill prints, buttons and menus stay out.</p></details>
+<details class="faq-item reveal"><summary>CGST + SGST or IGST?</summary><p>Use CGST + SGST when seller and place of supply are in the same state. Use IGST for inter-state supply. The switch above the bill changes the split, the grand total stays the same.</p></details>
+</div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-shell">
+<div><strong>TaxBro</strong><p>HSN + SAC search, MCA lookup, invoice drafting, and document-support workflows in one system.</p></div>
+<div class="footer-meta"><span>Your invoice data stays in your browser. Download a backup to move computers.</span><span>Copyright (c) <span id="year"></span> TaxBro.</span></div>
+</div></footer>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-RVSDTNS5G1');
+(function(){
+"use strict";
+var KEY="taxbro_invoice_maker_v2";
+var $=function(id){return document.getElementById(id);};
+var HSN=[
+["6109","T-shirts, singlets and vests, knitted",5],["6203","Men's suits, jackets, trousers",12],["6204","Women's suits, dresses, skirts",12],["6205","Men's shirts",12],["6206","Women's blouses and shirts",12],["6211","Track suits, swimwear, other garments",12],["6307","Made-up textile articles",12],["5208","Woven cotton fabrics",5],["5407","Woven synthetic filament fabrics",12],["5512","Woven synthetic staple fabrics",12],
+["6403","Footwear with leather uppers",18],["6404","Footwear with textile uppers",18],["6402","Footwear with rubber or plastic uppers",18],["4202","Bags, suitcases, handbags, wallets",18],["4203","Leather garments and accessories",18],
+["8517","Mobile phones and telephone sets",18],["8528","Televisions and monitors",18],["8471","Computers, laptops and units",18],["8473","Computer parts and accessories",18],["8504","Chargers, adapters, transformers",18],["8518","Speakers, headphones, microphones",18],["8525","Cameras and video recording equipment",18],["8544","Electric wires and cables",18],["8536","Switches, plugs, sockets, connectors",18],["9405","Lamps and lighting fittings",18],
+["9401","Chairs and other seats",18],["9403","Other furniture, tables, beds, wardrobes",18],["9404","Mattresses and bedding supports",18],["3926","Plastic articles for household or office",18],["7615","Aluminium household articles and utensils",12],["7323","Iron or steel household articles and utensils",12],["6911","Ceramic tableware and kitchenware",12],["7013","Glassware for table or kitchen",18],
+["1006","Rice",5],["1101","Wheat flour and meslin flour",5],["1701","Sugar",5],["1512","Sunflower, safflower and cotton-seed oil",5],["0902","Tea",5],["0901","Coffee",5],["1905","Bread, biscuits, cakes and pastries",18],["2106","Food preparations, mixes and supplements",18],["2202","Aerated and flavoured drinks",28],["0402","Milk and cream, concentrated or sweetened",5],
+["3004","Medicines and medicaments",12],["3304","Beauty and make-up preparations, skin care",18],["3305","Hair care preparations, shampoo",18],["3401","Soap and washing preparations",18],["9619","Sanitary towels, diapers and similar articles",12],["4901","Printed books, brochures and leaflets",0],["4820","Notebooks, registers and paper stationery",18],["9608","Pens and writing instruments",18],
+["8703","Motor cars and passenger vehicles",28],["8708","Motor vehicle parts and accessories",28],["8711","Motorcycles and scooters",28],["4011","New pneumatic tyres",28],["2710","Petrol, diesel and petroleum oils",18],
+["9983","Professional, technical and business services",18],["9982","Legal and accounting services",18],["9985","Support services, office and business support",18],["9987","Maintenance and repair services",18],["9972","Real estate services, renting of property",18],["9965","Goods transport services by road",5],["9964","Passenger transport services",5],["9963","Accommodation, food and beverage services",5],["9988","Manufacturing services on physical inputs",18],["9981","Research and development services",18],["9973","Leasing or rental services of goods",18],["9997","Other services, personal and community",18],["9986","Agricultural and related support services",18],["9967","Supporting services in transport",18],["9984","Telecommunication and broadcasting services",18],["9971","Financial and related services",18],["9961","Wholesale trade services",18],["9962","Retail trade services",18]
+];
+var store={profile:{},buyers:[],items:[],invoices:[],draft:null};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
+var taxMode="local",currentId=null,saveTimer=null;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){setStatus("Browser storage is full or blocked. Download a backup.");}}
+function setStatus(t){$("saveState").textContent=t;}
+function money(n){return "Rs "+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function today(){return new Date().toISOString().slice(0,10);}
+function renderImages(){
+ var p=store.profile||{};
+ [["logo",p.logo],["sign",p.signature]].forEach(function(pair){
+  var slot=$(pair[0]+"Slot"),img=$(pair[0]+"Img"),ph=$(pair[0]+"Placeholder"),rm=$(pair[0]+"Remove");
+  if(pair[1]){img.src=pair[1];img.hidden=false;ph.hidden=true;rm.hidden=false;slot.classList.add("has-image");slot.classList.remove("empty");}
+  else{img.removeAttribute("src");img.hidden=true;ph.hidden=false;rm.hidden=true;slot.classList.remove("has-image");slot.classList.add("empty");}
+ });
+}
+function saveImage(kind,dataUrl){
+ if(!store.profile)store.profile={};
+ if(kind==="logo")store.profile.logo=dataUrl||"";else store.profile.signature=dataUrl||"";
+ persist();renderImages();
+ setStatus(dataUrl?(kind==="logo"?"Logo saved in this browser":"Signature saved in this browser"):(kind==="logo"?"Logo removed":"Signature removed"));
+}
+function handleImageFile(kind,file){
+ if(!file)return;
+ if(file.type&&file.type.indexOf("image/")!==0){alert("Please choose an image file for your "+(kind==="logo"?"logo":"signature")+".");return;}
+ if(file.size>15*1024*1024){alert("That image is too large. Please choose an image under 15 MB.");return;}
+ var reader=new FileReader();
+ reader.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var maxW=kind==="logo"?400:500,maxH=kind==="logo"?400:300;
+   var scale=Math.min(1,maxW/img.naturalWidth,maxH/img.naturalHeight);
+   var canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+   canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+   var keepAlpha=kind==="sign"||file.type==="image/png"||file.type==="image/webp"||file.type==="image/gif";
+   var dataUrl=keepAlpha?canvas.toDataURL("image/png"):canvas.toDataURL("image/jpeg",0.85);
+   saveImage(kind,dataUrl);
+  };
+  img.onerror=function(){alert("That image could not be read. Please try a PNG or JPG image.");};
+  img.src=reader.result;
+ };
+ reader.onerror=function(){alert("That image could not be read. Please try again.");};
+ reader.readAsDataURL(file);
+}
+function bindImageSlot(kind){
+ var slot=$(kind+"Slot"),input=$(kind+"File"),rm=$(kind+"Remove");
+ slot.addEventListener("click",function(){input.click();});
+ slot.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+ rm.addEventListener("click",function(e){e.stopPropagation();saveImage(kind,"");});
+ input.addEventListener("change",function(){handleImageFile(kind,this.files&&this.files[0]);this.value="";});
+}
+function blankItem(){return{desc:"",hsn:"",qty:1,rate:0,gst:18};}
+function collect(){
+ var items=[];
+ document.querySelectorAll(".item-row").forEach(function(r){
+  items.push({desc:r.querySelector(".i-desc").value.trim(),hsn:r.querySelector(".i-hsn").value.trim(),qty:parseFloat(r.querySelector(".i-qty").value)||0,rate:parseFloat(r.querySelector(".i-rate").value)||0,gst:parseFloat(r.querySelector(".i-gst").value)||0});
+ });
+ return{id:currentId,invoiceNumber:$("invoiceNumber").value.trim(),invoiceDate:$("invoiceDate").value,dueDate:$("dueDate").value,placeOfSupply:$("placeOfSupply").value.trim(),
+ sellerName:$("sellerName").value.trim(),sellerAddress:$("sellerAddress").value.trim(),sellerGstin:$("sellerGstin").value.trim(),sellerPhone:$("sellerPhone").value.trim(),
+ buyerName:$("buyerName").value.trim(),buyerAddress:$("buyerAddress").value.trim(),buyerGstin:$("buyerGstin").value.trim(),buyerPhone:$("buyerPhone").value.trim(),
+ notes:$("notes").value.trim(),reverseCharge:$("reverseCharge").checked,taxMode:taxMode,items:items.length?items:[blankItem()]};
+}
+function totals(inv){
+ var taxable=0,tax=0;
+ inv.items.forEach(function(i){var t=i.qty*i.rate;taxable+=t;tax+=t*i.gst/100;});
+ return{taxable:taxable,tax:tax,grand:taxable+tax};
+}
+function words(n){
+ n=Math.round(n);if(n===0)return"Zero rupees only";
+ var ones=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+ var tens=["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+ function two(x){return x<20?ones[x]:(tens[Math.floor(x/10)]+(x%10?" "+ones[x%10]:""));}
+ function three(x){return (x>=100?ones[Math.floor(x/100)]+" Hundred"+(x%100?" ":""):"")+(x%100?two(x%100):"");}
+ var out="";
+ var crore=Math.floor(n/10000000);n%=10000000;
+ var lakh=Math.floor(n/100000);n%=100000;
+ var thousand=Math.floor(n/1000);n%=1000;
+ if(crore)out+=three(crore)+" Crore ";
+ if(lakh)out+=two(lakh)+" Lakh ";
+ if(thousand)out+=two(thousand)+" Thousand ";
+ if(n)out+=three(n);
+ return out.trim()+" rupees only";
+}
+function renderTotals(){
+ var inv=collect(),t=totals(inv);
+ document.querySelectorAll(".item-row").forEach(function(r,i){
+  var it=inv.items[i];r.querySelector(".row-amount").textContent=money(it.qty*it.rate*(1+it.gst/100));
+ });
+ $("taxableTotal").textContent=money(t.taxable);
+ $("cgstTotal").textContent=money(t.tax/2);$("sgstTotal").textContent=money(t.tax/2);$("igstTotal").textContent=money(t.tax);
+ $("cgstRow").hidden=taxMode!=="local";$("sgstRow").hidden=taxMode!=="local";$("igstRow").hidden=taxMode!=="igst";
+ $("grandTotal").textContent=money(t.grand);
+ $("amountWords").textContent=words(t.grand);
+ $("signSeller").textContent=inv.sellerName||"your business";
+ $("modeLocal").classList.toggle("active",taxMode==="local");
+ $("modeIgst").classList.toggle("active",taxMode==="igst");
+ return inv;
+}
+function autosave(){
+ clearTimeout(saveTimer);
+ saveTimer=setTimeout(function(){
+  var inv=renderTotals();
+  store.draft=inv;
+  store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPhone:inv.sellerPhone});
+  persist();setStatus("Auto-saved in this browser");
+ },350);
+}
+function closeSuggest(){document.querySelectorAll(".suggest").forEach(function(s){s.remove();});}
+function suggestions(q){
+ q=q.trim().toLowerCase();if(q.length<2)return[];
+ var mine=[],common=[];
+ store.items.forEach(function(i){
+  if((i.desc+" "+i.hsn).toLowerCase().indexOf(q)>-1)mine.push({desc:i.desc,hsn:i.hsn,gst:i.gst,rate:i.rate,mine:true});
+ });
+ HSN.forEach(function(h){
+  if((h[0]+" "+h[1]).toLowerCase().indexOf(q)>-1)common.push({desc:h[1],hsn:h[0],gst:h[2],mine:false});
+ });
+ return mine.concat(common).slice(0,8);
+}
+function showSuggest(input,row){
+ closeSuggest();
+ var list=suggestions(input.value);if(!list.length)return;
+ var box=document.createElement("div");box.className="suggest no-print";
+ list.forEach(function(s){
+  var b=document.createElement("button");b.type="button";
+  b.innerHTML="<span>"+(s.mine?'<span class="mine">Your item: </span>':"")+esc(s.desc)+"</span><small>"+esc(s.hsn)+" | GST "+esc(s.gst)+"%</small>";
+  b.addEventListener("mousedown",function(ev){
+   ev.preventDefault();
+   row.querySelector(".i-desc").value=s.desc;
+   row.querySelector(".i-hsn").value=s.hsn;
+   row.querySelector(".i-gst").value=s.gst;
+   if(s.mine&&s.rate)row.querySelector(".i-rate").value=s.rate;
+   closeSuggest();renderTotals();autosave();
+  });
+  box.appendChild(b);
+ });
+ row.appendChild(box);
+}
+function addRow(item){
+ item=item||blankItem();
+ var row=document.createElement("div");row.className="item-row";
+ row.innerHTML='<div class="desc-wrap"><input class="i-desc" placeholder="Item or service name" autocomplete="off" /></div>'+
+ '<input class="i-hsn" placeholder="HSN / SAC" autocomplete="off" />'+
+ '<input class="i-qty" type="number" min="0" step="any" aria-label="Quantity" />'+
+ '<input class="i-rate" type="number" min="0" step="any" aria-label="Rate" />'+
+ '<input class="i-gst" type="number" min="0" step="any" aria-label="GST percent" />'+
+ '<span class="row-amount">Rs 0.00</span>'+
+ '<button class="remove-item no-print" type="button" aria-label="Remove item">&times;</button>';
+ row.querySelector(".i-desc").value=item.desc||"";
+ row.querySelector(".i-hsn").value=item.hsn||"";
+ row.querySelector(".i-qty").value=item.qty==null?1:item.qty;
+ row.querySelector(".i-rate").value=item.rate||"";
+ row.querySelector(".i-gst").value=item.gst==null?18:item.gst;
+ row.querySelector(".remove-item").addEventListener("click",function(){
+  if(document.querySelectorAll(".item-row").length>1)row.remove();
+  else{row.querySelectorAll("input").forEach(function(i){i.value="";});row.querySelector(".i-qty").value=1;row.querySelector(".i-gst").value=18;}
+  renderTotals();autosave();
+ });
+ ["i-desc","i-hsn"].forEach(function(cls){
+  var inp=row.querySelector("."+cls);
+  inp.addEventListener("input",function(){showSuggest(inp,row);});
+  inp.addEventListener("focus",function(){showSuggest(inp,row);});
+  inp.addEventListener("blur",function(){setTimeout(closeSuggest,180);});
+ });
+ $("itemRows").appendChild(row);
+ return row;
+}
+function fill(inv){
+ currentId=inv.id||null;taxMode=inv.taxMode==="igst"?"igst":"local";
+ ["invoiceNumber","invoiceDate","dueDate","placeOfSupply","sellerName","sellerAddress","sellerGstin","sellerPhone","buyerName","buyerAddress","buyerGstin","buyerPhone","notes"].forEach(function(id){$(id).value=inv[id]||"";});
+ $("reverseCharge").checked=!!inv.reverseCharge;
+ $("itemRows").innerHTML="";
+ (inv.items&&inv.items.length?inv.items:[blankItem()]).forEach(addRow);
+ renderTotals();refreshBuyers();renderImages();
+}
+function refreshBuyers(){
+ $("buyerNames").innerHTML=store.buyers.map(function(b){return'<option value="'+esc(b.name)+'"></option>';}).join("");
+}
+function remember(inv){
+ if(inv.buyerName){
+  var b={name:inv.buyerName,address:inv.buyerAddress,gstin:inv.buyerGstin,phone:inv.buyerPhone};
+  store.buyers=store.buyers.filter(function(x){return x.name.toLowerCase()!==b.name.toLowerCase();});
+  store.buyers.unshift(b);store.buyers=store.buyers.slice(0,100);
+ }
+ inv.items.forEach(function(i){
+  if(!i.desc)return;
+  store.items=store.items.filter(function(x){return !(x.desc.toLowerCase()===i.desc.toLowerCase()&&x.hsn===i.hsn);});
+  store.items.unshift({desc:i.desc,hsn:i.hsn,gst:i.gst,rate:i.rate});
+ });
+ store.items=store.items.slice(0,200);
+ refreshBuyers();
+}
+function renderSaved(){
+ var list=$("savedList");list.innerHTML="";
+ $("savedEmpty").style.display=store.invoices.length?"none":"block";
+ store.invoices.forEach(function(inv){
+  var t=totals(inv),div=document.createElement("div");div.className="saved-item";
+  div.innerHTML="<div><strong>"+esc(inv.invoiceNumber||"Invoice")+" - "+esc(inv.buyerName||"Customer")+"</strong><small>"+esc(inv.invoiceDate||"")+" | "+money(t.grand)+"</small></div>";
+  var acts=document.createElement("div");acts.className="saved-actions";
+  var open=document.createElement("button");open.type="button";open.textContent="Open";
+  open.addEventListener("click",function(){fill(JSON.parse(JSON.stringify(inv)));store.draft=collect();persist();setStatus("Saved invoice opened");window.scrollTo({top:$("builder").offsetTop,behavior:"smooth"});});
+  var del=document.createElement("button");del.type="button";del.textContent="Delete";
+  del.addEventListener("click",function(){
+   if(!confirm("Delete this saved invoice from this browser?"))return;
+   store.invoices=store.invoices.filter(function(x){return x.id!==inv.id;});
+   if(currentId===inv.id)currentId=null;
+   persist();renderSaved();setStatus("Saved invoice deleted");
+  });
+  acts.appendChild(open);acts.appendChild(del);div.appendChild(acts);list.appendChild(div);
+ });
+}
+function nextNumber(){
+ var max=0;
+ store.invoices.forEach(function(i){var m=String(i.invoiceNumber||"").match(/(\d+)\s*$/);if(m)max=Math.max(max,parseInt(m[1],10));});
+ return "INV-"+String(max+1).padStart(3,"0");
+}
+function download(name,text,type){
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+}
+$("addItemBtn").addEventListener("click",function(){var r=addRow();r.querySelector(".i-desc").focus();renderTotals();autosave();});
+$("modeLocal").addEventListener("click",function(){taxMode="local";renderTotals();autosave();});
+$("modeIgst").addEventListener("click",function(){taxMode="igst";renderTotals();autosave();});
+$("bill").addEventListener("input",function(){renderTotals();autosave();});
+$("buyerName").addEventListener("change",function(){
+ var b=store.buyers.find(function(x){return x.name.toLowerCase()===$("buyerName").value.trim().toLowerCase();});
+ if(b){$("buyerAddress").value=b.address||"";$("buyerGstin").value=b.gstin||"";$("buyerPhone").value=b.phone||"";renderTotals();autosave();}
+});
+$("saveBtn").addEventListener("click",function(){
+ var inv=renderTotals();
+ if(!inv.id){inv.id="inv-"+Date.now();currentId=inv.id;}
+ inv.savedAt=new Date().toISOString();
+ store.invoices=store.invoices.filter(function(x){return x.id!==inv.id;});
+ store.invoices.unshift(JSON.parse(JSON.stringify(inv)));
+ remember(inv);store.draft=inv;persist();renderSaved();
+ setStatus("Invoice saved in this browser");
+});
+$("newBtn").addEventListener("click",function(){
+ var p=store.profile||{};
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPhone:p.sellerPhone,taxMode:taxMode,items:[blankItem()]});
+ autosave();setStatus("New invoice ready");
+});
+$("printBtn").addEventListener("click",function(){renderTotals();window.print();});
+$("csvBtn").addEventListener("click",function(){
+ var inv=renderTotals(),t=totals(inv);
+ function q(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+ var rows=[["Invoice Number",inv.invoiceNumber],["Invoice Date",inv.invoiceDate],["Seller",inv.sellerName],["Seller GSTIN",inv.sellerGstin],["Buyer",inv.buyerName],["Buyer GSTIN",inv.buyerGstin],[],
+ ["Description","HSN/SAC","Qty","Rate","GST %","Taxable","Tax","Amount"]];
+ inv.items.forEach(function(i){var tax=i.qty*i.rate;rows.push([i.desc,i.hsn,i.qty,i.rate,i.gst,tax.toFixed(2),(tax*i.gst/100).toFixed(2),(tax*(1+i.gst/100)).toFixed(2)]);});
+ rows.push([],["Taxable value",t.taxable.toFixed(2)],[taxMode==="igst"?"IGST":"CGST + SGST",t.tax.toFixed(2)],["Grand total",t.grand.toFixed(2)]);
+ download((inv.invoiceNumber||"taxbro-invoice")+".csv",rows.map(function(r){return r.map(q).join(",");}).join("\n"),"text/csv");
+});
+$("shareBtn").addEventListener("click",function(){
+ var inv=renderTotals(),t=totals(inv);
+ var text="Invoice "+(inv.invoiceNumber||"")+" from "+(inv.sellerName||"us")+" for "+(inv.buyerName||"you")+". Grand total: "+money(t.grand)+". Date: "+(inv.invoiceDate||today())+". Thank you.";
+ window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+});
+$("backupBtn").addEventListener("click",function(){
+ var inv=renderTotals();store.draft=inv;
+ store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPhone:inv.sellerPhone});
+ persist();
+ download("taxbro-invoice-backup-"+today()+".json",JSON.stringify({app:"TaxBro Invoice Maker",version:2,exportedAt:new Date().toISOString(),data:store},null,2),"application/json");
+ setStatus("Backup file downloaded");
+});
+$("restoreFile").addEventListener("change",function(){
+ var file=this.files&&this.files[0];if(!file)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  try{
+   var parsed=JSON.parse(reader.result);
+   var data=parsed&&parsed.data?parsed.data:parsed;
+   if(!data||typeof data!=="object"||!Array.isArray(data.invoices))throw new Error("bad file");
+   if(!confirm("Restore this backup? It will replace invoice data saved in this browser."))return;
+   store={profile:data.profile||{},buyers:data.buyers||[],items:data.items||[],invoices:data.invoices||[],draft:data.draft||null};
+   persist();
+   if(store.draft)fill(store.draft);else $("newBtn").click();
+   renderSaved();setStatus("Backup restored");
+  }catch(e){alert("This backup file could not be read. Please choose a TaxBro invoice backup file.");}
+ };
+ reader.readAsText(file);this.value="";
+});
+document.addEventListener("click",function(e){if(!e.target.closest(".item-row"))closeSuggest();});
+bindImageSlot("logo");bindImageSlot("sign");
+$("year").textContent=new Date().getFullYear();
+if(store.draft&&store.draft.items){fill(store.draft);}
+else{
+ var p=store.profile||{};
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPhone:p.sellerPhone,items:[blankItem()]});
+}
+renderSaved();
+})();
 </script>
-    <title>GST Invoice Maker India | TaxBro</title>
-    <meta
-      name="description"
-      content="Create GST-ready invoices in TaxBro's browser-first invoice maker with live preview, GST totals, CSV export, WhatsApp sharing, and print-to-PDF support."
-    />
-    <link rel="canonical" href="https://www.taxbro.in/invoice-maker.html" />
-    <meta property="og:title" content="GST Invoice Maker India | TaxBro" />
-    <meta
-      property="og:description"
-      content="Use TaxBro's GST Invoice Maker to prepare seller and buyer details, line items, tax totals, and export-ready invoice drafts on one page."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.taxbro.in/invoice-maker.html" />
-    <meta property="og:image" content="https://www.taxbro.in/assets/taxbro-logo.jpeg" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="icon" type="image/jpeg" href="./assets/taxbro-logo.jpeg" />
-    <link rel="shortcut icon" href="./assets/taxbro-logo.jpeg" />
-    <link rel="apple-touch-icon" href="./assets/taxbro-logo.jpeg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3274572988972599"
-crossorigin="anonymous"></script>
-  </head>
-  <body>
-    <div class="bg-orb orb-a" aria-hidden="true"></div>
-    <div class="bg-orb orb-b" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <div class="wrap nav-shell">
-        <a class="brand" href="./index.html" aria-label="TaxBro home">
-          <img class="brand-logo" src="./assets/taxbro-logo.jpeg" alt="TaxBro logo" />
-          <div class="brand-copy">
-            <strong>TaxBro</strong>
-            <span>HSN, SAC + MCA code tools for India</span>
-          </div>
-        </a>
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="./index.html">Home</a>
-          <a href="./hsn-sac-finder.html">HSN + SAC</a>
-          <a href="./mca-activity-code-finder.html">MCA Codes</a>
-          <a href="./sbi-tt-rates.html">SBI TT Rates</a>
-          <a href="#builder">Invoice Maker</a>
-          <a href="./e-stamp-paper-online.html">e-Stamp</a>
-          <a class="nav-cta" href="https://wa.link/u67tem" target="_blank" rel="noreferrer">WhatsApp</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="top">
-      <section class="page-hero">
-        <div class="wrap hero-grid">
-          <div class="hero-copy reveal">
-            <div class="crumbs">
-              <a href="./index.html">TaxBro</a>
-              <span>/</span>
-              <span>GST Invoice Maker</span>
-            </div>
-            <div class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              Browser-first invoice workflow
-            </div>
-            <h1>
-              Build GST invoices
-              <span>with live preview</span>
-              and export-ready totals.
-            </h1>
-            <p class="hero-text">
-              This invoice maker keeps the whole flow inside TaxBro's static site, so it works cleanly on GitHub Pages.
-              Add seller and buyer details, line items, GST rates, notes, and print-ready branding from one page.
-            </p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#builder">Open Invoice Maker</a>
-              <a class="btn btn-secondary" href="https://wa.link/u67tem" target="_blank" rel="noreferrer">Ask on WhatsApp</a>
-            </div>
-            <div class="hero-mini">
-              <span>Live GST totals with CGST, SGST, or IGST split</span>
-              <span>Save drafts locally in this browser</span>
-              <span>Print to PDF, export CSV, and share on WhatsApp</span>
-            </div>
-            <div class="hero-stats">
-              <div class="stat-card">
-                <strong id="heroItemCount">1</strong>
-                <span>Line items active</span>
-              </div>
-              <div class="stat-card">
-                <strong id="heroTaxMode">CGST + SGST</strong>
-                <span>Current tax mode</span>
-              </div>
-              <div class="stat-card">
-                <strong id="heroGrandTotal">Rs 0</strong>
-                <span>Invoice total</span>
-              </div>
-              <div class="stat-card">
-                <strong id="heroDraftState">Local draft</strong>
-                <span>No login required</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-visual reveal">
-            <div class="visual-panel logo-panel invoice-brand-panel">
-              <img src="./assets/taxbro-logo.jpeg" alt="TaxBro brand mark" />
-            </div>
-
-            <div class="visual-floating">
-              <span>Invoice preview</span>
-              <strong id="heroPreviewMeta">GST invoice builder is ready</strong>
-            </div>
-
-            <div class="visual-panel code-panel invoice-signal-panel">
-              <div class="code-preview-head">What this builder handles</div>
-              <div class="snippet-row">
-                <strong>Seller + buyer setup</strong>
-                <span>Capture GSTIN, address, phone, email, due date, and place of supply in one form.</span>
-              </div>
-              <div class="snippet-row">
-                <strong>Line-item GST math</strong>
-                <span>Each row calculates quantity, rate, taxable value, and tax percentage automatically.</span>
-              </div>
-              <div class="snippet-row">
-                <strong>Export-ready output</strong>
-                <span>Print a clean invoice sheet, download CSV, or send a WhatsApp summary to the client.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section">
-        <div class="wrap">
-          <div class="detail-grid">
-            <article class="detail-card reveal">
-              <h3>Why this page exists</h3>
-              <p>
-                People coming to TaxBro often need a code finder first and an invoice next. This separate page gives
-                them a second utility layer without dragging in a heavy app stack.
-              </p>
-              <ul class="detail-list">
-                <li>Works inside the same static site you already deployed</li>
-                <li>Keeps invoice drafting separate from HSN, SAC, and MCA search journeys</li>
-                <li>Feels on-brand instead of bolted on from another tool</li>
-              </ul>
-            </article>
-            <article class="detail-card reveal">
-              <h3>What it can do now</h3>
-              <p>
-                This first release focuses on practical export and client-sharing actions rather than requiring a backend.
-              </p>
-              <ul class="detail-list">
-                <li>Live preview with amount-in-words and tax split</li>
-                <li>Print / PDF flow through the browser</li>
-                <li>CSV export, WhatsApp share, and local draft save</li>
-              </ul>
-            </article>
-            <article class="detail-card reveal">
-              <h3>What we can add later</h3>
-              <p>
-                Once you like the UX, we can connect this screen to customer storage, invoice history, numbering rules,
-                and downloadable PDFs from a proper backend.
-              </p>
-              <ul class="detail-list">
-                <li>Saved invoice list and invoice history</li>
-                <li>Customer master and recurring invoice templates</li>
-                <li>Shareable hosted invoices and branded PDF pipeline</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="builder" class="finder-section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div class="section-kicker">Invoice Builder</div>
-            <h2>Complete the form on the left and watch the invoice sheet update on the right.</h2>
-            <p>
-              This is a browser-side builder, so your draft stays on this device unless you export or share it.
-              Replace the TaxBro logo if needed, add your signature, and use the export buttons whenever the preview is ready.
-            </p>
-          </div>
-
-          <div class="invoice-shell reveal">
-            <div class="invoice-form">
-              <section class="invoice-panel invoice-panel-actions">
-                <div class="invoice-section-head">
-                  <h3>Export and draft tools</h3>
-                  <p>Use these actions anytime. The preview updates live while you type.</p>
-                </div>
-                <div class="invoice-actions">
-                  <button class="btn btn-primary" id="printBtn" type="button">Print / PDF</button>
-                  <button class="btn btn-secondary" id="csvBtn" type="button">Download CSV</button>
-                  <button class="btn btn-secondary" id="shareBtn" type="button">WhatsApp Summary</button>
-                  <button class="btn btn-secondary" id="saveBtn" type="button">Save Draft</button>
-                  <button class="btn btn-secondary" id="resetBtn" type="button">Reset</button>
-                </div>
-              </section>
-
-              <section class="invoice-panel">
-                <div class="invoice-section-head">
-                  <h3>General settings</h3>
-                  <p>Invoice meta, dates, place of supply, and reverse-charge status.</p>
-                </div>
-                <div class="invoice-two-col">
-                  <label class="field">
-                    <span>Invoice Number</span>
-                    <input class="text-input" id="invoiceNumber" data-model-field="invoiceNumber" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>Invoice Date</span>
-                    <input class="text-input" id="invoiceDate" data-model-field="invoiceDate" type="date" />
-                  </label>
-                  <label class="field">
-                    <span>Due Date</span>
-                    <input class="text-input" id="dueDate" data-model-field="dueDate" type="date" />
-                  </label>
-                  <label class="field">
-                    <span>Place of Supply</span>
-                    <input
-                      class="text-input"
-                      id="placeOfSupply"
-                      data-model-field="placeOfSupply"
-                      placeholder="Example: 27-Maharashtra"
-                      autocomplete="off"
-                    />
-                  </label>
-                </div>
-                <label class="invoice-switch">
-                  <input id="reverseCharge" data-model-field="reverseCharge" type="checkbox" />
-                  <span>Reverse charge applicable</span>
-                </label>
-              </section>
-
-              <section class="invoice-panel">
-                <div class="invoice-section-head">
-                  <h3>Seller details</h3>
-                  <p>Your business identity for the invoice header.</p>
-                </div>
-                <div class="invoice-two-col">
-                  <label class="field">
-                    <span>Business Name</span>
-                    <input class="text-input" id="sellerName" data-model-field="sellerName" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>GSTIN</span>
-                    <input class="text-input" id="sellerGstin" data-model-field="sellerGstin" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>Phone</span>
-                    <input class="text-input" id="sellerPhone" data-model-field="sellerPhone" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>Email</span>
-                    <input class="text-input" id="sellerEmail" data-model-field="sellerEmail" autocomplete="off" />
-                  </label>
-                </div>
-                <label class="field">
-                  <span>Address</span>
-                  <textarea id="sellerAddress" data-model-field="sellerAddress" placeholder="Business address"></textarea>
-                </label>
-                <label class="field invoice-file-input">
-                  <span>Upload Logo</span>
-                  <input id="logoFile" type="file" accept="image/*" />
-                </label>
-              </section>
-
-              <section class="invoice-panel">
-                <div class="invoice-section-head">
-                  <h3>Buyer details</h3>
-                  <p>Client details shown in the billed-to block.</p>
-                </div>
-                <div class="invoice-two-col">
-                  <label class="field">
-                    <span>Client Name</span>
-                    <input class="text-input" id="buyerName" data-model-field="buyerName" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>GSTIN</span>
-                    <input class="text-input" id="buyerGstin" data-model-field="buyerGstin" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>Phone</span>
-                    <input class="text-input" id="buyerPhone" data-model-field="buyerPhone" autocomplete="off" />
-                  </label>
-                  <label class="field">
-                    <span>Email</span>
-                    <input class="text-input" id="buyerEmail" data-model-field="buyerEmail" autocomplete="off" />
-                  </label>
-                </div>
-                <label class="field">
-                  <span>Address</span>
-                  <textarea id="buyerAddress" data-model-field="buyerAddress" placeholder="Client billing address"></textarea>
-                </label>
-                <label class="field invoice-file-input">
-                  <span>Upload Signature</span>
-                  <input id="signatureFile" type="file" accept="image/*" />
-                </label>
-              </section>
-
-              <section class="invoice-panel">
-                <div class="invoice-item-toolbar">
-                  <div class="invoice-section-head">
-                    <h3>Line items</h3>
-                    <p>Add products or services with HSN or SAC, quantity, rate, and GST.</p>
-                  </div>
-                  <button class="btn btn-secondary" id="addItemBtn" type="button">Add Item</button>
-                </div>
-                <div id="itemRows" class="invoice-item-stack"></div>
-              </section>
-
-              <section class="invoice-panel">
-                <div class="invoice-section-head">
-                  <h3>Notes and payment terms</h3>
-                  <p>These blocks appear near the bottom of the invoice preview.</p>
-                </div>
-                <label class="field">
-                  <span>Payment Terms</span>
-                  <textarea id="paymentTerms" data-model-field="paymentTerms" placeholder="Example: Pay within 7 days"></textarea>
-                </label>
-                <label class="field">
-                  <span>Notes</span>
-                  <textarea id="notes" data-model-field="notes" placeholder="Optional thank-you note, bank details, or support note"></textarea>
-                </label>
-              </section>
-            </div>
-
-            <aside class="invoice-preview-wrap">
-              <div class="invoice-summary-band">
-                <div class="invoice-summary-card">
-                  <span>Subtotal</span>
-                  <strong id="summarySubtotal">Rs 0</strong>
-                </div>
-                <div class="invoice-summary-card">
-                  <span>Total GST</span>
-                  <strong id="summaryGst">Rs 0</strong>
-                </div>
-                <div class="invoice-summary-card">
-                  <span>Items</span>
-                  <strong id="summaryItems">1</strong>
-                </div>
-                <div class="invoice-summary-card">
-                  <span>Grand Total</span>
-                  <strong id="summaryTotal">Rs 0</strong>
-                </div>
-              </div>
-
-              <div class="invoice-preview-shell">
-                <div class="invoice-preview-head">
-                  <div>
-                    <strong>Live invoice preview</strong>
-                    <p>White-sheet print layout that updates as you edit.</p>
-                  </div>
-                  <span class="status-pill muted" id="saveState">Draft ready</span>
-                </div>
-                <div id="invoicePreview" class="invoice-preview-root"></div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section">
-        <div class="wrap">
-          <div class="section-head reveal">
-            <div class="section-kicker">FAQ</div>
-            <h2>Common questions about the TaxBro invoice maker.</h2>
-            <p>This first version is intentionally practical: fast, light, and export-focused.</p>
-          </div>
-
-          <div class="faq-grid">
-            <details class="faq-item reveal">
-              <summary>Does this save invoices online?</summary>
-              <p>
-                Not yet. This version saves drafts in your current browser through local storage, which keeps deployment simple and works on GitHub Pages.
-              </p>
-            </details>
-            <details class="faq-item reveal">
-              <summary>How do I get a PDF?</summary>
-              <p>
-                Use the <code>Print / PDF</code> button. Your browser's print dialog lets you save the invoice preview as a PDF with the clean sheet layout.
-              </p>
-            </details>
-            <details class="faq-item reveal">
-              <summary>Does it support IGST versus CGST and SGST?</summary>
-              <p>
-                Yes. The builder compares the seller GSTIN state code with place of supply or buyer GSTIN state code and switches the tax split automatically.
-              </p>
-            </details>
-            <details class="faq-item reveal">
-              <summary>Can I replace the logo and signature?</summary>
-              <p>
-                Yes. Upload both from the form and the preview will update immediately. If you do nothing, the TaxBro logo remains as the default placeholder.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="page-section">
-        <div class="wrap">
-          <div class="cta-band reveal">
-            <div>
-              <h3>Use the invoice maker, then keep users inside the TaxBro system.</h3>
-              <p>
-                Someone may start with HSN or SAC search, move into invoice prep, and then still need document or compliance help. That is exactly the connected product flow we want.
-              </p>
-            </div>
-            <div class="cta-actions">
-              <a class="btn btn-primary" href="./hsn-sac-finder.html">Open HSN + SAC Finder</a>
-              <a class="btn btn-secondary" href="https://wa.link/u67tem" target="_blank" rel="noreferrer">Ask on WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="wrap footer-shell">
-        <div>
-          <strong>TaxBro</strong>
-          <p>HSN + SAC search, MCA lookup, invoice drafting, and document-support workflows in one system.</p>
-        </div>
-        <div class="footer-meta">
-          <span id="footerMeta">Drafts save locally in this browser until you reset them.</span>
-          <span>Copyright (c) <span id="year"></span> TaxBro.</span>
-        </div>
-      </div>
-    </footer>
-
-    <script src="./invoice-maker.js"></script>
-  </body>
+</body>
 </html>
