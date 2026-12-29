@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="./assets/taxbro-logo.jpeg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="./styles.css" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3274572988972599" crossorigin="anonymous"></script>
 <style>
@@ -53,120 +53,160 @@
 .saved-item small{opacity:.75;display:block}
 .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
 .saved-actions button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.bill{background:#fff;color:#111;border-radius:8px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.45);font-family:Manrope,Arial,sans-serif;max-width:920px;margin:0 auto}
-.bill input,.bill textarea,.bill select{font:inherit;color:#111;background:transparent;border:0;border-bottom:1px dashed transparent;outline:none;width:100%;padding:3px 2px;min-height:30px}
+/* Beautiful bill, template-inspired (29 Dec 2026): big title, whitespace, accent band,
+   clean table, payment details, footer strip. Themes: green / yellow / black. */
+.theme-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.theme-picker .tp-label{font-weight:800;font-size:.92rem;opacity:.9}
+.theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.theme-btn .sw{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.65)}
+.theme-btn.active{border-color:#fff;background:rgba(255,255,255,.14)}
+.bill{--accent:#15803d;--accent-deep:#14532d;--accent-ink:#fff;--accent-soft:#f0fdf4;--ink:#191c1a;--muted:#6b7280;--line:#e5e7eb;
+ background:#fff;color:var(--ink);border-radius:6px;padding:0 44px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5);
+ font-family:Manrope,Arial,sans-serif;max-width:920px;margin:0 auto;overflow:hidden;font-variant-numeric:tabular-nums}
+.bill[data-theme="yellow"]{--accent:#f7b500;--accent-deep:#23243a;--accent-ink:#23243a;--accent-soft:#fff8e1;--ink:#23243a}
+.bill[data-theme="black"]{--accent:#111111;--accent-deep:#111111;--accent-ink:#fff;--accent-soft:#f4f4f5;--ink:#111111}
+.bill-band{height:10px;margin:0 -44px 30px;background:linear-gradient(90deg,var(--accent-deep) 0 62%,var(--accent) 62% 100%)}
+.bill-foot{height:10px;margin:30px -44px -34px;background:linear-gradient(90deg,var(--accent-deep) 0 62%,var(--accent) 62% 100%)}
+.bill input,.bill textarea,.bill select{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed transparent;outline:none;width:100%;padding:3px 2px;min-height:30px}
 .bill select{cursor:pointer;max-width:100%}
 .bill .hint{display:block;font-size:.78rem;color:#b45309;min-height:0;line-height:1.35}
 .bill .hint:empty{display:none}
 .bill input:hover,.bill textarea:hover,.bill select:hover{border-bottom-color:#cbd5e1}
-.bill input:focus,.bill textarea:focus,.bill select:focus{border-bottom-color:#16a34a;background:#f0fdf4}
+.bill input:focus,.bill textarea:focus,.bill select:focus{border-bottom-color:var(--accent);background:var(--accent-soft)}
 .bill textarea{resize:vertical;min-height:44px}
-.bill-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #111;padding-bottom:18px}
-.bill h2{margin:0;font-family:Sora,Manrope,sans-serif;letter-spacing:.04em}
-.seller-name{font-size:1.55rem;font-weight:800;font-family:Sora,Manrope,sans-serif}
-.bill-meta{text-align:right;min-width:230px}
-.bill-meta label{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:.9rem}
-.bill-meta input{width:150px;text-align:right}
-.bill-meta select{width:190px;text-align:right;direction:rtl}
+.bill-top{display:flex;justify-content:space-between;gap:32px;align-items:flex-start}
+.seller-head{display:flex;gap:18px;align-items:flex-start;flex:1;min-width:0}
+.seller-fields{flex:1;min-width:0}
+.seller-name{font-size:1.6rem;font-weight:800;font-family:Sora,Manrope,sans-serif;letter-spacing:-.01em;line-height:1.15}
+.bill-meta{text-align:right;min-width:250px}
+.bill h2{margin:0 0 14px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.9rem;line-height:1;letter-spacing:.14em;color:var(--ink)}
+.bill h2 .accent-dot{color:var(--accent)}
+.bill-meta label{display:flex;justify-content:flex-end;gap:10px;align-items:center;font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:2px 0}
+.bill-meta input{width:150px;text-align:right;font-size:.98rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
+.bill-meta select{width:190px;text-align:right;direction:rtl;font-size:.95rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink)}
 .bill-meta select option{direction:ltr}
-.parties{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 0}
-.parties h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#475569}
-.party-name{font-weight:800;font-size:1.08rem}
-.inline-label{display:flex;gap:6px;align-items:center;font-size:.92rem}
-.inline-label span{white-space:nowrap;color:#475569}
-.items-table{width:100%;border-collapse:collapse;table-layout:fixed}
-.items-table th{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#475569;border-top:2px solid #111;border-bottom:1px solid #cbd5e1;padding:9px 6px;text-align:left}
-.items-table td{border-bottom:1px solid #e2e8f0;padding:5px 6px;vertical-align:middle}
-.items-table .c-sno{width:38px}.items-table .c-desc{width:auto}.items-table .c-hsn{width:15%}.items-table .c-qty{width:9%}.items-table .c-rate{width:14%}.items-table .c-gst{width:10%}.items-table .c-amt{width:16%}.items-table .c-x{width:36px}
+.bill-rule{height:3px;background:var(--accent);margin:24px 0 0;border-radius:2px}
+.parties{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;padding:26px 0 8px}
+.parties h3,.pay-block h3{margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.parties h3::after,.pay-block h3::after{content:"";display:block;width:34px;height:3px;background:var(--accent);margin-top:7px;border-radius:2px}
+.party-name{font-weight:800;font-size:1.15rem}
+.inline-label{display:flex;gap:7px;align-items:center;font-size:.92rem}
+.inline-label span{white-space:nowrap;color:var(--muted);font-weight:600}
+.items-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:18px}
+.items-table th{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;background:var(--accent-deep);color:#fff;padding:13px 10px;text-align:left}
+.bill[data-theme="yellow"] .items-table th{background:var(--accent-deep)}
+.items-table th:first-child{border-radius:6px 0 0 6px}
+.items-table th:last-child{border-radius:0 6px 6px 0}
+.items-table td{border-bottom:1px solid var(--line);padding:10px;vertical-align:middle}
+.items-table tbody tr:nth-child(even) td{background:#fafafa}
+.items-table .c-sno{width:40px}.items-table .c-desc{width:auto}.items-table .c-hsn{width:15%}.items-table .c-qty{width:9%}.items-table .c-rate{width:14%}.items-table .c-gst{width:10%}.items-table .c-amt{width:16%}.items-table .c-x{width:38px}
 .item-row{position:relative}
 .item-row .desc-wrap{position:relative}
 .item-row input[type=number]{text-align:right}
-.row-sno{text-align:center;color:#475569;font-weight:700}
-.row-amount{text-align:right;font-weight:700;white-space:nowrap}
+.row-sno{text-align:center;color:var(--muted);font-weight:700}
+.row-amount{text-align:right;font-weight:800;white-space:nowrap}
 .remove-item{width:32px;height:32px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:18px;cursor:pointer}
-.add-item{margin:14px 0;background:#111827;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
-.totals{margin-left:auto;width:min(360px,100%);border-top:2px solid #111;padding-top:12px}
-.totals div{display:flex;justify-content:space-between;gap:20px;padding:5px 0}
-.totals .grand{font-size:1.25rem;font-weight:900;border-top:1px solid #111;margin-top:8px;padding-top:12px}
-.words{margin-top:18px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;line-height:1.55}
-.bill-bottom{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
-.sign{text-align:right;align-self:end}
-.seller-head{display:flex;gap:16px;align-items:flex-start}
-.seller-fields{flex:1;min-width:0}
+.add-item{margin:16px 0 4px;background:var(--accent-deep);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.totals{margin:10px 0 0 auto;width:min(380px,100%)}
+.totals div{display:flex;justify-content:space-between;gap:24px;padding:7px 12px;color:#374151}
+.totals div strong{color:var(--ink)}
+.totals .grand{margin-top:12px;padding:16px 18px;background:var(--accent);color:var(--accent-ink);border-radius:8px;font-size:1.3rem;font-weight:900;letter-spacing:.01em}
+.totals .grand strong{color:var(--accent-ink)}
+.words{margin-top:22px;padding:4px 0 4px 16px;border-left:4px solid var(--accent);line-height:1.6;color:#374151}
+.words strong{color:var(--ink)}
+.bill-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;margin-top:30px;align-items:start}
+.pay-block{background:var(--accent-soft);border-radius:10px;padding:18px 20px}
+.pay-block .inline-label{font-size:.92rem;padding:1px 0}
+.pay-block .inline-label span{min-width:118px}
+.thanks{margin-top:20px;line-height:1.6}
+.thanks strong{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:600}
+.thanks span{color:var(--muted);font-size:.88rem}
+.sign{text-align:right;align-self:end;color:#374151}
 .img-slot{position:relative;display:flex;align-items:center;justify-content:center;border:1.5px dashed #cbd5e1;border-radius:10px;background:#f8fafc;cursor:pointer;text-align:center;color:#64748b;font-size:.85rem;font-weight:700;padding:8px;box-sizing:border-box}
-.img-slot:hover,.img-slot:focus-visible{border-color:#16a34a;background:#f0fdf4;outline:none}
+.img-slot:hover,.img-slot:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
 .img-slot.has-image{border-color:transparent;background:transparent}
 .img-slot img{max-width:100%;object-fit:contain;display:block}
 .img-slot img[hidden],.img-slot [hidden]{display:none!important}
-.logo-slot{width:150px;height:92px;flex:none}
-.logo-slot img{max-height:76px}
-.sign-slot{width:220px;height:80px;margin:6px 0 6px auto}
-.sign-slot img{max-height:64px}
+.logo-slot{width:150px;height:96px;flex:none}
+.logo-slot img{max-height:80px}
+.sign-slot{width:220px;height:84px;margin:8px 0 8px auto}
+.sign-slot img{max-height:68px}
 .img-remove{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:16px;line-height:1;cursor:pointer;z-index:2}
 .suggest{position:absolute;z-index:30;left:0;top:calc(100% + 2px);width:min(430px,92vw);background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 18px 45px rgba(0,0,0,.22);overflow:hidden}
 .suggest button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f1f5f9;padding:11px 13px;font:inherit;cursor:pointer;color:#111}
-.suggest button:hover,.suggest button:focus{background:#f0fdf4}
+.suggest button:hover,.suggest button:focus{background:var(--accent-soft)}
 .suggest small{color:#64748b;white-space:nowrap}
 .suggest .mine{color:#15803d;font-weight:800}
 @media screen and (max-width:760px){
- .bill{padding:20px 16px;border-radius:4px}
+ .bill{padding:0 18px 24px;border-radius:4px}
+ .bill-band{margin:0 -18px 22px}
+ .bill-foot{margin:24px -18px -24px}
  .bill-top,.parties,.bill-bottom{grid-template-columns:1fr;display:grid}
+ .bill h2{font-size:2.1rem}
  .seller-head{flex-direction:column}
  .sign-slot{margin-left:0}
+ .sign{text-align:left}
  .bill-meta{text-align:left;min-width:0}.bill-meta label{justify-content:flex-start}.bill-meta input{text-align:left}
  .items-table thead{display:none}
  .items-table,.items-table tbody{display:block}
- .item-row{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;padding:14px 0;border-bottom:1px solid #e2e8f0}
- .items-table td{border-bottom:0;padding:2px}
+ .item-row{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .items-table td{border-bottom:0;padding:2px;background:transparent!important}
  .item-row td.c-sno{display:none}
  .item-row td.c-desc{grid-column:1/3}
  .item-row input{min-height:42px;background:#f8fafc;border-radius:6px;padding:8px}
  .item-row td.c-amt{grid-column:1/3;text-align:left}
  .item-row td.c-x{grid-row:1;grid-column:3}
  .bill-meta select{width:100%;text-align:left;direction:ltr}
+ .pay-block .inline-label span{min-width:104px}
 }
 @media print{
- @page{size:A4 portrait;margin:12mm}
+ @page{size:A4 portrait;margin:11mm}
  html,body{background:#fff!important;margin:0!important;padding:0!important}
  .site-header,.site-footer,.page-hero,.page-section,.bg-orb,.bg-grid,.finder-section .section-head,.inv-toolbar,.saved-wrap,.no-print{display:none!important}
  main,#builder,.finder-section,.wrap{padding:0!important;margin:0!important;max-width:none!important;width:auto!important;background:#fff!important}
- #bill{position:static;width:100%;max-width:none;box-shadow:none;border:1px solid #111;border-radius:0;padding:14px 16px;font-size:12px;line-height:1.35;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .bill-top{display:flex;justify-content:space-between;gap:20px;border-bottom:2.5px solid #111;padding-bottom:10px}
- .seller-head{display:flex;flex-direction:row;gap:12px;align-items:flex-start;flex:1;min-width:0}
- .seller-name{font-size:18px}
- .bill h2{font-size:20px;margin:0 0 4px}
- .bill-meta{text-align:right;min-width:230px}
- .bill-meta label{justify-content:flex-end;font-size:11.5px}
- .bill-meta input{width:140px;text-align:right}
- .bill-meta select{width:175px;text-align:right;direction:rtl}
- .parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 0}
- .parties h3{margin:0 0 4px;font-size:10px}
- .party-name{font-size:14px}
+ #bill{position:static;width:100%;max-width:none;box-shadow:none;border:0;border-radius:0;padding:0 6px 4px;font-size:12px;line-height:1.4;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bill-band{height:8px;margin:0 -6px 20px}
+ .bill-foot{height:8px;margin:22px -6px 0}
+ .bill-top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+ .seller-head{display:flex;flex-direction:row;gap:14px;align-items:flex-start;flex:1;min-width:0}
+ .seller-name{font-size:19px}
+ .bill h2{font-size:34px;margin:0 0 10px}
+ .bill-meta{text-align:right;min-width:240px}
+ .bill-meta label{justify-content:flex-end;font-size:10px;padding:1px 0}
+ .bill-meta input{width:145px;text-align:right;font-size:12px}
+ .bill-meta select{width:180px;text-align:right;direction:rtl;font-size:12px}
+ .bill-rule{margin-top:16px}
+ .parties{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:16px 0 2px}
+ .parties h3,.pay-block h3{margin:0 0 6px;font-size:10.5px}
+ .parties h3::after,.pay-block h3::after{margin-top:5px}
+ .party-name{font-size:14.5px}
  .bill input,.bill textarea,.bill select{border-bottom:0!important;background:transparent!important;min-height:0;padding:1px 2px;font-size:12px;color:#000}
  .bill textarea{resize:none;overflow:hidden}
  .bill input::placeholder,.bill textarea::placeholder{color:transparent!important}
  .bill select{appearance:none;-webkit-appearance:none}
  .bill input[type=date]::-webkit-calendar-picker-indicator{display:none!important}
  .inline-label{font-size:11.5px}
- .logo-slot{width:110px;height:auto;max-height:64px}
- .logo-slot img{max-height:60px}
+ .logo-slot{width:110px;height:auto;max-height:66px}
+ .logo-slot img{max-height:62px}
  .sign-slot{width:180px;height:auto;max-height:60px;margin:2px 0 2px auto}
  .sign-slot img{max-height:56px}
  .img-slot{border:0!important;background:transparent!important;padding:0}
  .img-slot.empty{display:none!important}
  .img-remove{display:none!important}
- .items-table{font-size:11.5px}
+ .items-table{font-size:11.5px;margin-top:12px}
  .items-table thead{display:table-header-group}
- .items-table th{padding:6px;border-top:2px solid #111;border-bottom:1px solid #94a3b8;color:#111}
- .items-table td{padding:5px 6px;border-bottom:1px solid #cbd5e1}
+ .items-table th{padding:9px 8px}
+ .items-table td{padding:7px 8px;border-bottom:1px solid #e5e7eb}
  .items-table tr{break-inside:avoid;page-break-inside:avoid}
  .items-table .c-x{display:none!important}
  .add-item{display:none!important}
- .totals{width:300px;border-top:2px solid #111;padding-top:8px;break-inside:avoid;page-break-inside:avoid}
- .totals div{padding:3px 0}
- .totals .grand{font-size:15px}
- .words{margin-top:10px;padding:8px 10px;background:#fff;border:1px solid #cbd5e1;break-inside:avoid;page-break-inside:avoid}
- .bill-bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;break-inside:avoid;page-break-inside:avoid}
+ .totals{width:320px;break-inside:avoid;page-break-inside:avoid}
+ .totals div{padding:4px 10px}
+ .totals .grand{font-size:16px;padding:12px 14px;margin-top:9px}
+ .words{margin-top:14px;break-inside:avoid;page-break-inside:avoid}
+ .bill-bottom{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:20px;break-inside:avoid;page-break-inside:avoid}
+ .pay-block{padding:13px 15px}
+ .thanks{margin-top:13px}
  .sign{text-align:right}
  .print-hide{display:none!important}
 }
@@ -196,7 +236,7 @@
 
 <section id="builder" class="finder-section"><div class="wrap">
 <div class="section-head reveal"><div class="section-kicker">Invoice Maker</div><h2>Your bill is below. Click and fill it.</h2>
-<p class="inv-help">Your data stays in your browser on this device. It is not sent to TaxBro. To move to another computer, or before clearing browser data, use <strong>Download backup</strong>. On the other computer, open this page and use <strong>Restore backup</strong>. GST rates in suggestions are common rates only, please confirm the rate for your exact goods or service. Type a GSTIN and the state and PAN fill in automatically from it; place of supply follows the customer state, and CGST + SGST or IGST is picked from the states (you can still switch it above). Click <strong>Add logo</strong> at the top of the bill and <strong>Add signature</strong> at the bottom to upload your own images; they are saved in this browser and included in your backup file.</p></div>
+<p class="inv-help">Your data stays in your browser on this device. It is not sent to TaxBro. To move to another computer, or before clearing browser data, use <strong>Download backup</strong>. On the other computer, open this page and use <strong>Restore backup</strong>. GST rates in suggestions are common rates only, please confirm the rate for your exact goods or service. Type a GSTIN and the state and PAN fill in automatically from it; place of supply follows the customer state, and CGST + SGST or IGST is picked from the states (you can still switch it above). Pick a <strong>Template</strong> above the bill for the look you like, and fill <strong>Payment details</strong> at the bottom of the bill once; they are remembered for every invoice. Click <strong>Add logo</strong> at the top of the bill and <strong>Add signature</strong> at the bottom to upload your own images; they are saved in this browser and included in your backup file.</p></div>
 
 <div class="inv-toolbar no-print">
 <button class="btn btn-primary" id="printBtn" type="button">Print / PDF</button>
@@ -215,10 +255,20 @@
 <input id="restoreFile" type="file" accept="application/json,.json" hidden />
 <span class="inv-status">One small file carries your profile, logo, signature, customers, items and saved invoices.</span>
 </div>
+<div class="inv-toolbar no-print">
+<div class="theme-picker" role="group" aria-label="Invoice template">
+<span class="tp-label">Template:</span>
+<button class="theme-btn active" type="button" data-theme-btn="green"><span class="sw" style="background:#15803d"></span>TaxBro Green</button>
+<button class="theme-btn" type="button" data-theme-btn="yellow"><span class="sw" style="background:#f7b500"></span>Classic Yellow</button>
+<button class="theme-btn" type="button" data-theme-btn="black"><span class="sw" style="background:#111"></span>Minimal Black</button>
+</div>
+<span class="inv-status">Pick a look for your bill. It applies on screen and in print, and is remembered in this browser.</span>
+</div>
 <input id="logoFile" type="file" accept="image/*" hidden />
 <input id="signFile" type="file" accept="image/*" hidden />
 
-<div class="bill" id="bill">
+<div class="bill" id="bill" data-theme="green">
+<div class="bill-band" aria-hidden="true"></div>
 <div class="bill-top">
 <div class="seller-head">
 <div class="img-slot logo-slot empty" id="logoSlot" role="button" tabindex="0" aria-label="Upload your business logo" title="Click to add or change your logo">
@@ -238,13 +288,14 @@
 </div>
 </div>
 <div class="bill-meta">
-<h2>TAX INVOICE</h2>
+<h2>TAX INVOICE<span class="accent-dot">.</span></h2>
 <label>Invoice No. <input id="invoiceNumber" placeholder="INV-001" /></label>
 <label>Date <input id="invoiceDate" type="date" /></label>
 <label data-print-optional>Due date <input id="dueDate" type="date" /></label>
 <label>Place of supply <select id="placeOfSupply" aria-label="Place of supply"></select></label>
 </div>
 </div>
+<div class="bill-rule" aria-hidden="true"></div>
 
 <div class="parties">
 <div><h3>Billed to</h3>
@@ -280,7 +331,17 @@
 <div class="words"><strong>Amount in words:</strong> <span id="amountWords">Zero rupees only</span></div>
 
 <div class="bill-bottom">
-<div><strong>Thank you for your business.</strong><br /><span style="color:#475569">Generated with TaxBro, taxbro.in</span></div>
+<div>
+<div class="pay-block" id="paymentBlock">
+<h3>Payment details</h3>
+<label class="inline-label" data-print-optional><span>Bank</span><input id="bankName" placeholder="Bank name" autocomplete="off" /></label>
+<label class="inline-label" data-print-optional><span>Account name</span><input id="accountName" placeholder="Account holder name" autocomplete="off" /></label>
+<label class="inline-label" data-print-optional><span>Account no.</span><input id="accountNumber" placeholder="Account number" autocomplete="off" /></label>
+<label class="inline-label" data-print-optional><span>IFSC</span><input id="bankIfsc" placeholder="IFSC code" autocomplete="off" maxlength="11" /></label>
+<label class="inline-label" data-print-optional><span>UPI ID</span><input id="upiId" placeholder="yourname@upi" autocomplete="off" /></label>
+</div>
+<div class="thanks"><strong>Thank you for your business.</strong><br /><span>Generated with TaxBro, taxbro.in</span></div>
+</div>
 <div class="sign">For <span id="signSeller">your business</span>
 <div class="img-slot sign-slot empty" id="signSlot" role="button" tabindex="0" aria-label="Upload your signature" title="Click to add or change your signature">
 <img id="signImg" alt="Authorised signature" hidden />
@@ -289,6 +350,7 @@
 </div>
 Authorised signatory</div>
 </div>
+<div class="bill-foot" aria-hidden="true"></div>
 </div>
 
 <section class="saved-wrap no-print">
@@ -399,6 +461,17 @@ function renderImages(){
   else{img.removeAttribute("src");img.hidden=true;ph.hidden=false;rm.hidden=true;slot.classList.remove("has-image");slot.classList.add("empty");}
  });
 }
+var currentTheme="green";
+function setTheme(name,save){
+ if(["green","yellow","black"].indexOf(name)<0)name="green";
+ currentTheme=name;
+ $("bill").setAttribute("data-theme",name);
+ document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-theme-btn")===name);});
+ if(save){store.theme=name;persist();setStatus("Template saved in this browser");}
+}
+document.querySelectorAll("[data-theme-btn]").forEach(function(b){
+ b.addEventListener("click",function(){setTheme(b.getAttribute("data-theme-btn"),true);autosave();});
+});
 function saveImage(kind,dataUrl){
  if(!store.profile)store.profile={};
  if(kind==="logo")store.profile.logo=dataUrl||"";else store.profile.signature=dataUrl||"";
@@ -445,7 +518,7 @@ function collect(){
  return{id:currentId,invoiceNumber:$("invoiceNumber").value.trim(),invoiceDate:$("invoiceDate").value,dueDate:$("dueDate").value,placeOfSupply:stateLabel($("placeOfSupply").value),placeOfSupplyCode:$("placeOfSupply").value,
  sellerName:$("sellerName").value.trim(),sellerAddress:$("sellerAddress").value.trim(),sellerGstin:cleanId($("sellerGstin").value),sellerPan:cleanId($("sellerPan").value),sellerState:$("sellerState").value,sellerPhone:$("sellerPhone").value.trim(),
  buyerName:$("buyerName").value.trim(),buyerAddress:$("buyerAddress").value.trim(),buyerGstin:cleanId($("buyerGstin").value),buyerPan:cleanId($("buyerPan").value),buyerState:$("buyerState").value,buyerPhone:$("buyerPhone").value.trim(),
- notes:$("notes").value.trim(),reverseCharge:$("reverseCharge").checked,taxMode:taxMode,items:items.length?items:[blankItem()]};
+ notes:$("notes").value.trim(),reverseCharge:$("reverseCharge").checked,taxMode:taxMode,theme:currentTheme,bankName:$("bankName").value.trim(),accountName:$("accountName").value.trim(),accountNumber:$("accountNumber").value.trim(),bankIfsc:$("bankIfsc").value.trim().toUpperCase(),upiId:$("upiId").value.trim(),items:items.length?items:[blankItem()]};
 }
 function totals(inv){
  var taxable=0,tax=0;
@@ -488,7 +561,7 @@ function autosave(){
  saveTimer=setTimeout(function(){
   var inv=renderTotals();
   store.draft=inv;
-  store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone});
+  store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone,bankName:inv.bankName,accountName:inv.accountName,accountNumber:inv.accountNumber,bankIfsc:inv.bankIfsc,upiId:inv.upiId});
   persist();setStatus("Auto-saved in this browser");
  },350);
 }
@@ -555,7 +628,8 @@ function addRow(item){
 }
 function fill(inv){
  currentId=inv.id||null;taxMode=inv.taxMode==="igst"?"igst":"local";
- ["invoiceNumber","invoiceDate","dueDate","sellerName","sellerAddress","sellerPhone","buyerName","buyerAddress","buyerPhone","notes"].forEach(function(id){$(id).value=inv[id]||"";});
+ ["invoiceNumber","invoiceDate","dueDate","sellerName","sellerAddress","sellerPhone","buyerName","buyerAddress","buyerPhone","notes","bankName","accountName","accountNumber","bankIfsc","upiId"].forEach(function(id){$(id).value=inv[id]||(store.profile&&store.profile[id])||"";});
+ if(inv.theme)setTheme(inv.theme,false);
  $("sellerGstin").value=cleanId(inv.sellerGstin);
  $("buyerGstin").value=cleanId(inv.buyerGstin);
  $("sellerPan").value=cleanId(inv.sellerPan)||panFromGstin(inv.sellerGstin);
@@ -641,14 +715,14 @@ $("saveBtn").addEventListener("click",function(){
 });
 $("newBtn").addEventListener("click",function(){
  var p=store.profile||{};
- fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,items:[blankItem()]});
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,bankName:p.bankName,accountName:p.accountName,accountNumber:p.accountNumber,bankIfsc:p.bankIfsc,upiId:p.upiId,items:[blankItem()]});
  autosave();setStatus("New invoice ready");
 });
 $("printBtn").addEventListener("click",function(){preparePrint();window.print();setTimeout(cleanupPrint,500);});
 $("csvBtn").addEventListener("click",function(){
  var inv=renderTotals(),t=totals(inv);
  function q(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
- var rows=[["Invoice Number",inv.invoiceNumber],["Invoice Date",inv.invoiceDate],["Place of supply",inv.placeOfSupply],["Seller",inv.sellerName],["Seller GSTIN",inv.sellerGstin],["Seller PAN",inv.sellerPan],["Seller state",stateLabel(inv.sellerState)],["Buyer",inv.buyerName],["Buyer GSTIN",inv.buyerGstin],["Buyer PAN",inv.buyerPan],["Buyer state",stateLabel(inv.buyerState)],[],
+ var rows=[["Invoice Number",inv.invoiceNumber],["Invoice Date",inv.invoiceDate],["Place of supply",inv.placeOfSupply],["Seller",inv.sellerName],["Seller GSTIN",inv.sellerGstin],["Seller PAN",inv.sellerPan],["Seller state",stateLabel(inv.sellerState)],["Buyer",inv.buyerName],["Buyer GSTIN",inv.buyerGstin],["Buyer PAN",inv.buyerPan],["Buyer state",stateLabel(inv.buyerState)],["Bank",inv.bankName],["Account name",inv.accountName],["Account number",inv.accountNumber],["IFSC",inv.bankIfsc],["UPI ID",inv.upiId],[],
  ["Description","HSN/SAC","Qty","Rate","GST %","Taxable","Tax","Amount"]];
  inv.items.forEach(function(i){var tax=i.qty*i.rate;rows.push([i.desc,i.hsn,i.qty,i.rate,i.gst,tax.toFixed(2),(tax*i.gst/100).toFixed(2),(tax*(1+i.gst/100)).toFixed(2)]);});
  rows.push([],["Taxable value",t.taxable.toFixed(2)],[taxMode==="igst"?"IGST":"CGST + SGST",t.tax.toFixed(2)],["Grand total",t.grand.toFixed(2)]);
@@ -661,7 +735,7 @@ $("shareBtn").addEventListener("click",function(){
 });
 $("backupBtn").addEventListener("click",function(){
  var inv=renderTotals();store.draft=inv;
- store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone});
+ store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone,bankName:inv.bankName,accountName:inv.accountName,accountNumber:inv.accountNumber,bankIfsc:inv.bankIfsc,upiId:inv.upiId});
  persist();
  download("taxbro-invoice-backup-"+today()+".json",JSON.stringify({app:"TaxBro Invoice Maker",version:2,exportedAt:new Date().toISOString(),data:store},null,2),"application/json");
  setStatus("Backup file downloaded");
@@ -675,7 +749,8 @@ $("restoreFile").addEventListener("change",function(){
    var data=parsed&&parsed.data?parsed.data:parsed;
    if(!data||typeof data!=="object"||!Array.isArray(data.invoices))throw new Error("bad file");
    if(!confirm("Restore this backup? It will replace invoice data saved in this browser."))return;
-   store={profile:data.profile||{},buyers:data.buyers||[],items:data.items||[],invoices:data.invoices||[],draft:data.draft||null};
+   store={profile:data.profile||{},buyers:data.buyers||[],items:data.items||[],invoices:data.invoices||[],draft:data.draft||null,theme:data.theme||"green"};
+   setTheme(store.theme,false);
    persist();
    if(store.draft)fill(store.draft);else $("newBtn").click();
    renderSaved();setStatus("Backup restored");
@@ -691,6 +766,8 @@ function preparePrint(){
   var empty=!field||!String(field.value||"").trim();
   el.classList.toggle("print-hide",empty);
  });
+ var payEmpty=["bankName","accountName","accountNumber","bankIfsc","upiId"].every(function(id){return !$(id).value.trim();});
+ $("paymentBlock").classList.toggle("print-hide",payEmpty);
  document.querySelectorAll(".item-row").forEach(function(r){
   var desc=r.querySelector(".i-desc").value.trim(),rate=parseFloat(r.querySelector(".i-rate").value)||0;
   r.classList.toggle("print-hide",!desc&&!rate);
@@ -716,11 +793,12 @@ fillStateSelect($("sellerState"),"Select state");
 fillStateSelect($("buyerState"),"Select state");
 fillStateSelect($("placeOfSupply"),"Select state");
 bindImageSlot("logo");bindImageSlot("sign");
+setTheme(store.theme||"green",false);
 $("year").textContent=new Date().getFullYear();
 if(store.draft&&store.draft.items){fill(store.draft);}
 else{
  var p=store.profile||{};
- fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,items:[blankItem()]});
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,bankName:p.bankName,accountName:p.accountName,accountNumber:p.accountNumber,bankIfsc:p.bankIfsc,upiId:p.upiId,items:[blankItem()]});
 }
 renderSaved();
 })();
