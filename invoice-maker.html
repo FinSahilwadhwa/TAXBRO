@@ -54,25 +54,34 @@
 .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
 .saved-actions button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .bill{background:#fff;color:#111;border-radius:8px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.45);font-family:Manrope,Arial,sans-serif;max-width:920px;margin:0 auto}
-.bill input,.bill textarea{font:inherit;color:#111;background:transparent;border:0;border-bottom:1px dashed transparent;outline:none;width:100%;padding:3px 2px;min-height:30px}
-.bill input:hover,.bill textarea:hover{border-bottom-color:#cbd5e1}
-.bill input:focus,.bill textarea:focus{border-bottom-color:#16a34a;background:#f0fdf4}
-.bill textarea{resize:vertical;min-height:52px}
+.bill input,.bill textarea,.bill select{font:inherit;color:#111;background:transparent;border:0;border-bottom:1px dashed transparent;outline:none;width:100%;padding:3px 2px;min-height:30px}
+.bill select{cursor:pointer;max-width:100%}
+.bill .hint{display:block;font-size:.78rem;color:#b45309;min-height:0;line-height:1.35}
+.bill .hint:empty{display:none}
+.bill input:hover,.bill textarea:hover,.bill select:hover{border-bottom-color:#cbd5e1}
+.bill input:focus,.bill textarea:focus,.bill select:focus{border-bottom-color:#16a34a;background:#f0fdf4}
+.bill textarea{resize:vertical;min-height:44px}
 .bill-top{display:flex;justify-content:space-between;gap:24px;border-bottom:3px solid #111;padding-bottom:18px}
 .bill h2{margin:0;font-family:Sora,Manrope,sans-serif;letter-spacing:.04em}
 .seller-name{font-size:1.55rem;font-weight:800;font-family:Sora,Manrope,sans-serif}
 .bill-meta{text-align:right;min-width:230px}
 .bill-meta label{display:flex;justify-content:flex-end;gap:8px;align-items:center;font-size:.9rem}
 .bill-meta input{width:150px;text-align:right}
+.bill-meta select{width:190px;text-align:right;direction:rtl}
+.bill-meta select option{direction:ltr}
 .parties{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:20px 0}
 .parties h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#475569}
 .party-name{font-weight:800;font-size:1.08rem}
 .inline-label{display:flex;gap:6px;align-items:center;font-size:.92rem}
 .inline-label span{white-space:nowrap;color:#475569}
-.items-head,.item-row{display:grid;grid-template-columns:2.4fr 1fr .65fr .9fr .7fr 1fr 34px;gap:8px;align-items:center}
-.items-head{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#475569;border-top:2px solid #111;border-bottom:1px solid #cbd5e1;padding:9px 0}
-.item-row{border-bottom:1px solid #e2e8f0;padding:7px 0;position:relative}
+.items-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.items-table th{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#475569;border-top:2px solid #111;border-bottom:1px solid #cbd5e1;padding:9px 6px;text-align:left}
+.items-table td{border-bottom:1px solid #e2e8f0;padding:5px 6px;vertical-align:middle}
+.items-table .c-sno{width:38px}.items-table .c-desc{width:auto}.items-table .c-hsn{width:15%}.items-table .c-qty{width:9%}.items-table .c-rate{width:14%}.items-table .c-gst{width:10%}.items-table .c-amt{width:16%}.items-table .c-x{width:36px}
+.item-row{position:relative}
+.item-row .desc-wrap{position:relative}
 .item-row input[type=number]{text-align:right}
+.row-sno{text-align:center;color:#475569;font-weight:700}
 .row-amount{text-align:right;font-weight:700;white-space:nowrap}
 .remove-item{width:32px;height:32px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:18px;cursor:pointer}
 .add-item{margin:14px 0;background:#111827;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
@@ -99,31 +108,67 @@
 .suggest button:hover,.suggest button:focus{background:#f0fdf4}
 .suggest small{color:#64748b;white-space:nowrap}
 .suggest .mine{color:#15803d;font-weight:800}
-@media(max-width:760px){
+@media screen and (max-width:760px){
  .bill{padding:20px 16px;border-radius:4px}
  .bill-top,.parties,.bill-bottom{grid-template-columns:1fr;display:grid}
  .seller-head{flex-direction:column}
  .sign-slot{margin-left:0}
  .bill-meta{text-align:left;min-width:0}.bill-meta label{justify-content:flex-start}.bill-meta input{text-align:left}
- .items-head{display:none}
- .item-row{grid-template-columns:1fr 1fr 34px;gap:6px;padding:14px 0}
- .item-row .desc-wrap{grid-column:1/3}
+ .items-table thead{display:none}
+ .items-table,.items-table tbody{display:block}
+ .item-row{display:grid;grid-template-columns:1fr 1fr 34px;gap:6px;padding:14px 0;border-bottom:1px solid #e2e8f0}
+ .items-table td{border-bottom:0;padding:2px}
+ .item-row td.c-sno{display:none}
+ .item-row td.c-desc{grid-column:1/3}
  .item-row input{min-height:42px;background:#f8fafc;border-radius:6px;padding:8px}
- .row-amount{grid-column:1/3;text-align:left}
- .remove-item{grid-row:1;grid-column:3}
+ .item-row td.c-amt{grid-column:1/3;text-align:left}
+ .item-row td.c-x{grid-row:1;grid-column:3}
+ .bill-meta select{width:100%;text-align:left;direction:ltr}
 }
 @media print{
- @page{margin:12mm}
- body{background:#fff!important}
- body *{visibility:hidden!important}
- #bill,#bill *{visibility:visible!important}
- #bill{position:absolute;inset:0 auto auto 0;width:100%;max-width:none;box-shadow:none;border-radius:0;padding:0}
- .no-print{display:none!important}
+ @page{size:A4 portrait;margin:12mm}
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ .site-header,.site-footer,.page-hero,.page-section,.bg-orb,.bg-grid,.finder-section .section-head,.inv-toolbar,.saved-wrap,.no-print{display:none!important}
+ main,#builder,.finder-section,.wrap{padding:0!important;margin:0!important;max-width:none!important;width:auto!important;background:#fff!important}
+ #bill{position:static;width:100%;max-width:none;box-shadow:none;border:1px solid #111;border-radius:0;padding:14px 16px;font-size:12px;line-height:1.35;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bill-top{display:flex;justify-content:space-between;gap:20px;border-bottom:2.5px solid #111;padding-bottom:10px}
+ .seller-head{display:flex;flex-direction:row;gap:12px;align-items:flex-start;flex:1;min-width:0}
+ .seller-name{font-size:18px}
+ .bill h2{font-size:20px;margin:0 0 4px}
+ .bill-meta{text-align:right;min-width:230px}
+ .bill-meta label{justify-content:flex-end;font-size:11.5px}
+ .bill-meta input{width:140px;text-align:right}
+ .bill-meta select{width:175px;text-align:right;direction:rtl}
+ .parties{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:10px 0}
+ .parties h3{margin:0 0 4px;font-size:10px}
+ .party-name{font-size:14px}
+ .bill input,.bill textarea,.bill select{border-bottom:0!important;background:transparent!important;min-height:0;padding:1px 2px;font-size:12px;color:#000}
+ .bill textarea{resize:none;overflow:hidden}
+ .bill input::placeholder,.bill textarea::placeholder{color:transparent!important}
+ .bill select{appearance:none;-webkit-appearance:none}
+ .bill input[type=date]::-webkit-calendar-picker-indicator{display:none!important}
+ .inline-label{font-size:11.5px}
+ .logo-slot{width:110px;height:auto;max-height:64px}
+ .logo-slot img{max-height:60px}
+ .sign-slot{width:180px;height:auto;max-height:60px;margin:2px 0 2px auto}
+ .sign-slot img{max-height:56px}
  .img-slot{border:0!important;background:transparent!important;padding:0}
  .img-slot.empty{display:none!important}
  .img-remove{display:none!important}
- .bill input,.bill textarea{border-bottom:0!important;background:transparent!important}
- .bill input::placeholder,.bill textarea::placeholder{color:transparent!important}
+ .items-table{font-size:11.5px}
+ .items-table thead{display:table-header-group}
+ .items-table th{padding:6px;border-top:2px solid #111;border-bottom:1px solid #94a3b8;color:#111}
+ .items-table td{padding:5px 6px;border-bottom:1px solid #cbd5e1}
+ .items-table tr{break-inside:avoid;page-break-inside:avoid}
+ .items-table .c-x{display:none!important}
+ .add-item{display:none!important}
+ .totals{width:300px;border-top:2px solid #111;padding-top:8px;break-inside:avoid;page-break-inside:avoid}
+ .totals div{padding:3px 0}
+ .totals .grand{font-size:15px}
+ .words{margin-top:10px;padding:8px 10px;background:#fff;border:1px solid #cbd5e1;break-inside:avoid;page-break-inside:avoid}
+ .bill-bottom{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;break-inside:avoid;page-break-inside:avoid}
+ .sign{text-align:right}
+ .print-hide{display:none!important}
 }
 </style>
 </head>
@@ -151,7 +196,7 @@
 
 <section id="builder" class="finder-section"><div class="wrap">
 <div class="section-head reveal"><div class="section-kicker">Invoice Maker</div><h2>Your bill is below. Click and fill it.</h2>
-<p class="inv-help">Your data stays in your browser on this device. It is not sent to TaxBro. To move to another computer, or before clearing browser data, use <strong>Download backup</strong>. On the other computer, open this page and use <strong>Restore backup</strong>. GST rates in suggestions are common rates only, please confirm the rate for your exact goods or service. Click <strong>Add logo</strong> at the top of the bill and <strong>Add signature</strong> at the bottom to upload your own images; they are saved in this browser and included in your backup file.</p></div>
+<p class="inv-help">Your data stays in your browser on this device. It is not sent to TaxBro. To move to another computer, or before clearing browser data, use <strong>Download backup</strong>. On the other computer, open this page and use <strong>Restore backup</strong>. GST rates in suggestions are common rates only, please confirm the rate for your exact goods or service. Type a GSTIN and the state and PAN fill in automatically from it; place of supply follows the customer state, and CGST + SGST or IGST is picked from the states (you can still switch it above). Click <strong>Add logo</strong> at the top of the bill and <strong>Add signature</strong> at the bottom to upload your own images; they are saved in this browser and included in your backup file.</p></div>
 
 <div class="inv-toolbar no-print">
 <button class="btn btn-primary" id="printBtn" type="button">Print / PDF</button>
@@ -183,17 +228,21 @@
 </div>
 <div class="seller-fields">
 <input class="seller-name" id="sellerName" placeholder="Your business name" autocomplete="organization" />
-<textarea id="sellerAddress" placeholder="Your address"></textarea>
-<label class="inline-label"><span>GSTIN</span><input id="sellerGstin" placeholder="Your GSTIN" autocomplete="off" /></label>
-<label class="inline-label"><span>Phone</span><input id="sellerPhone" placeholder="Your phone" autocomplete="tel" /></label>
+<textarea id="sellerAddress" rows="2" placeholder="Your address"></textarea>
+<label class="inline-label" data-print-optional><span>GSTIN</span><input id="sellerGstin" placeholder="Your GSTIN" autocomplete="off" maxlength="15" /></label>
+<span class="hint no-print" id="sellerGstinHint"></span>
+<label class="inline-label" data-print-optional><span>PAN</span><input id="sellerPan" placeholder="Your PAN" autocomplete="off" maxlength="10" /></label>
+<span class="hint no-print" id="sellerPanHint"></span>
+<label class="inline-label" data-print-optional><span>State</span><select id="sellerState" aria-label="Seller state"></select></label>
+<label class="inline-label" data-print-optional><span>Phone</span><input id="sellerPhone" placeholder="Your phone" autocomplete="tel" /></label>
 </div>
 </div>
 <div class="bill-meta">
 <h2>TAX INVOICE</h2>
 <label>Invoice No. <input id="invoiceNumber" placeholder="INV-001" /></label>
 <label>Date <input id="invoiceDate" type="date" /></label>
-<label>Due date <input id="dueDate" type="date" /></label>
-<label>Place of supply <input id="placeOfSupply" placeholder="State" /></label>
+<label data-print-optional>Due date <input id="dueDate" type="date" /></label>
+<label>Place of supply <select id="placeOfSupply" aria-label="Place of supply"></select></label>
 </div>
 </div>
 
@@ -201,18 +250,24 @@
 <div><h3>Billed to</h3>
 <input class="party-name" id="buyerName" placeholder="Customer name" list="buyerNames" autocomplete="off" />
 <datalist id="buyerNames"></datalist>
-<textarea id="buyerAddress" placeholder="Customer address"></textarea>
-<label class="inline-label"><span>GSTIN</span><input id="buyerGstin" placeholder="Customer GSTIN (if any)" autocomplete="off" /></label>
-<label class="inline-label"><span>Phone</span><input id="buyerPhone" placeholder="Customer phone" autocomplete="off" /></label>
+<textarea id="buyerAddress" rows="2" placeholder="Customer address"></textarea>
+<label class="inline-label" data-print-optional><span>GSTIN</span><input id="buyerGstin" placeholder="Customer GSTIN (if any)" autocomplete="off" maxlength="15" /></label>
+<span class="hint no-print" id="buyerGstinHint"></span>
+<label class="inline-label" data-print-optional><span>PAN</span><input id="buyerPan" placeholder="Customer PAN (optional)" autocomplete="off" maxlength="10" /></label>
+<span class="hint no-print" id="buyerPanHint"></span>
+<label class="inline-label" data-print-optional><span>State</span><select id="buyerState" aria-label="Customer state"></select></label>
+<label class="inline-label" data-print-optional><span>Phone</span><input id="buyerPhone" placeholder="Customer phone" autocomplete="off" /></label>
 </div>
 <div><h3>Notes</h3>
-<textarea id="notes" placeholder="Payment terms, bank details or a thank-you note"></textarea>
+<textarea id="notes" data-print-optional placeholder="Payment terms, bank details or a thank-you note"></textarea>
 <label class="inline-label"><input id="reverseCharge" type="checkbox" style="width:auto;min-height:auto" /> <span style="color:#111">Reverse charge applicable</span></label>
 </div>
 </div>
 
-<div class="items-head"><span>Description</span><span>HSN / SAC</span><span>Qty</span><span>Rate (Rs)</span><span>GST %</span><span style="text-align:right">Amount</span><span></span></div>
-<div id="itemRows"></div>
+<table class="items-table">
+<thead><tr><th class="c-sno">S.No</th><th class="c-desc">Description</th><th class="c-hsn">HSN / SAC</th><th class="c-qty" style="text-align:right">Qty</th><th class="c-rate" style="text-align:right">Rate (Rs)</th><th class="c-gst" style="text-align:right">GST %</th><th class="c-amt" style="text-align:right">Amount</th><th class="c-x no-print"></th></tr></thead>
+<tbody id="itemRows"></tbody>
+</table>
 <button class="add-item no-print" id="addItemBtn" type="button">+ Add item</button>
 
 <div class="totals">
@@ -249,7 +304,7 @@ Authorised signatory</div>
 <details class="faq-item reveal"><summary>Where is my data saved?</summary><p>In this browser on this device, using local storage. TaxBro does not receive your invoice data. If you clear browser data, saved invoices can be lost, so download a backup file from time to time.</p></details>
 <details class="faq-item reveal"><summary>How do I move to another computer?</summary><p>Press Download backup here. Carry that one file to the other computer, open this page there, and press Restore backup. Your profile, logo, signature, customers, items and saved invoices will come with it. No special software is needed.</p></details>
 <details class="faq-item reveal"><summary>How do I get a PDF?</summary><p>Press Print / PDF and choose Save as PDF in the print window. Only the white bill prints, buttons and menus stay out.</p></details>
-<details class="faq-item reveal"><summary>CGST + SGST or IGST?</summary><p>Use CGST + SGST when seller and place of supply are in the same state. Use IGST for inter-state supply. The switch above the bill changes the split, the grand total stays the same.</p></details>
+<details class="faq-item reveal"><summary>CGST + SGST or IGST?</summary><p>Use CGST + SGST when seller and place of supply are in the same state. Use IGST for inter-state supply. The maker picks this automatically from the GSTIN state codes, and the switch above the bill can still change the split; the grand total stays the same.</p></details>
 </div></div></section>
 </main>
 <footer class="site-footer"><div class="wrap footer-shell">
@@ -271,6 +326,63 @@ var HSN=[
 ["8703","Motor cars and passenger vehicles",28],["8708","Motor vehicle parts and accessories",28],["8711","Motorcycles and scooters",28],["4011","New pneumatic tyres",28],["2710","Petrol, diesel and petroleum oils",18],
 ["9983","Professional, technical and business services",18],["9982","Legal and accounting services",18],["9985","Support services, office and business support",18],["9987","Maintenance and repair services",18],["9972","Real estate services, renting of property",18],["9965","Goods transport services by road",5],["9964","Passenger transport services",5],["9963","Accommodation, food and beverage services",5],["9988","Manufacturing services on physical inputs",18],["9981","Research and development services",18],["9973","Leasing or rental services of goods",18],["9997","Other services, personal and community",18],["9986","Agricultural and related support services",18],["9967","Supporting services in transport",18],["9984","Telecommunication and broadcasting services",18],["9971","Financial and related services",18],["9961","Wholesale trade services",18],["9962","Retail trade services",18]
 ];
+var STATES=[["01","Jammu and Kashmir"],["02","Himachal Pradesh"],["03","Punjab"],["04","Chandigarh"],["05","Uttarakhand"],["06","Haryana"],["07","Delhi"],["08","Rajasthan"],["09","Uttar Pradesh"],["10","Bihar"],["11","Sikkim"],["12","Arunachal Pradesh"],["13","Nagaland"],["14","Manipur"],["15","Mizoram"],["16","Tripura"],["17","Meghalaya"],["18","Assam"],["19","West Bengal"],["20","Jharkhand"],["21","Odisha"],["22","Chhattisgarh"],["23","Madhya Pradesh"],["24","Gujarat"],["25","Daman and Diu"],["26","Dadra and Nagar Haveli and Daman and Diu"],["27","Maharashtra"],["28","Andhra Pradesh (Old)"],["29","Karnataka"],["30","Goa"],["31","Lakshadweep"],["32","Kerala"],["33","Tamil Nadu"],["34","Puducherry"],["35","Andaman and Nicobar Islands"],["36","Telangana"],["37","Andhra Pradesh"],["38","Ladakh"],["97","Other Territory"]];
+var STATE_MAP={};STATES.forEach(function(st){STATE_MAP[st[0]]=st[1];});
+function stateLabel(code){return code&&STATE_MAP[code]?code+" - "+STATE_MAP[code]:"";}
+function cleanId(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function gstinStateCode(g){g=cleanId(g);var c=g.slice(0,2);return STATE_MAP[c]?c:"";}
+function panFromGstin(g){g=cleanId(g);var pan=g.slice(2,12);return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)?pan:"";}
+function gstinChecksumOk(g){
+ var chars="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ",sum=0,factor=1;
+ for(var i=0;i<14;i++){var v=chars.indexOf(g[i])*factor;sum+=Math.floor(v/36)+(v%36);factor=factor===1?2:1;}
+ return chars[(36-(sum%36))%36]===g[14];
+}
+function gstinHintText(g){
+ g=cleanId(g);if(!g)return "";
+ if(g.length!==15)return "GSTIN usually has 15 characters. Please check.";
+ if(!STATE_MAP[g.slice(0,2)])return "First two digits are not a known GST state code.";
+ if(!panFromGstin(g))return "Characters 3 to 12 of a GSTIN should be the PAN.";
+ if(!gstinChecksumOk(g))return "GSTIN check digit does not match. Please re-check the GSTIN.";
+ return "";
+}
+function panHintText(pan){
+ pan=cleanId(pan);if(!pan)return "";
+ return /^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)?"":"PAN format is like ABCDE1234F. Please check.";
+}
+function stateCodeFromValue(v){
+ v=String(v||"").trim();if(!v)return "";
+ if(STATE_MAP[v])return v;
+ var m=v.match(/^(\d{2})\b/);if(m&&STATE_MAP[m[1]])return m[1];
+ var low=v.toLowerCase();
+ for(var i=0;i<STATES.length;i++){if(STATES[i][1].toLowerCase()===low)return STATES[i][0];}
+ return "";
+}
+function fillStateSelect(el,placeholder){
+ el.innerHTML='<option value="">'+placeholder+'</option>'+STATES.map(function(st){return '<option value="'+st[0]+'">'+st[0]+" - "+st[1]+"</option>";}).join("");
+}
+var placeTouched=false;
+function autoTaxMode(){
+ var seller=$("sellerState").value,place=$("placeOfSupply").value;
+ if(!seller||!place)return;
+ var mode=seller===place?"local":"igst";
+ if(mode!==taxMode){taxMode=mode;setStatus(mode==="igst"?"IGST picked: seller and place of supply are in different states":"CGST + SGST picked: same state supply");}
+}
+function syncFromGstin(who){
+ var gEl=$(who+"Gstin"),panEl=$(who+"Pan"),stateEl=$(who+"State");
+ var g=cleanId(gEl.value);if(gEl.value!==g)gEl.value=g;
+ var code=gstinStateCode(g),prevState=stateEl.value;
+ if(code)stateEl.value=code;
+ var pan=panFromGstin(g);if(pan)panEl.value=pan;
+ $(who+"GstinHint").textContent=gstinHintText(g);
+ $(who+"PanHint").textContent=panHintText(panEl.value);
+ if(who==="buyer"&&code&&(!placeTouched||!$("placeOfSupply").value||$("placeOfSupply").value===prevState))$("placeOfSupply").value=code;
+ autoTaxMode();
+}
+function syncPan(who){
+ var panEl=$(who+"Pan"),pan=cleanId(panEl.value);
+ if(panEl.value!==pan)panEl.value=pan;
+ $(who+"PanHint").textContent=panHintText(pan);
+}
 var store={profile:{},buyers:[],items:[],invoices:[],draft:null};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
 var taxMode="local",currentId=null,saveTimer=null;
@@ -330,9 +442,9 @@ function collect(){
  document.querySelectorAll(".item-row").forEach(function(r){
   items.push({desc:r.querySelector(".i-desc").value.trim(),hsn:r.querySelector(".i-hsn").value.trim(),qty:parseFloat(r.querySelector(".i-qty").value)||0,rate:parseFloat(r.querySelector(".i-rate").value)||0,gst:parseFloat(r.querySelector(".i-gst").value)||0});
  });
- return{id:currentId,invoiceNumber:$("invoiceNumber").value.trim(),invoiceDate:$("invoiceDate").value,dueDate:$("dueDate").value,placeOfSupply:$("placeOfSupply").value.trim(),
- sellerName:$("sellerName").value.trim(),sellerAddress:$("sellerAddress").value.trim(),sellerGstin:$("sellerGstin").value.trim(),sellerPhone:$("sellerPhone").value.trim(),
- buyerName:$("buyerName").value.trim(),buyerAddress:$("buyerAddress").value.trim(),buyerGstin:$("buyerGstin").value.trim(),buyerPhone:$("buyerPhone").value.trim(),
+ return{id:currentId,invoiceNumber:$("invoiceNumber").value.trim(),invoiceDate:$("invoiceDate").value,dueDate:$("dueDate").value,placeOfSupply:stateLabel($("placeOfSupply").value),placeOfSupplyCode:$("placeOfSupply").value,
+ sellerName:$("sellerName").value.trim(),sellerAddress:$("sellerAddress").value.trim(),sellerGstin:cleanId($("sellerGstin").value),sellerPan:cleanId($("sellerPan").value),sellerState:$("sellerState").value,sellerPhone:$("sellerPhone").value.trim(),
+ buyerName:$("buyerName").value.trim(),buyerAddress:$("buyerAddress").value.trim(),buyerGstin:cleanId($("buyerGstin").value),buyerPan:cleanId($("buyerPan").value),buyerState:$("buyerState").value,buyerPhone:$("buyerPhone").value.trim(),
  notes:$("notes").value.trim(),reverseCharge:$("reverseCharge").checked,taxMode:taxMode,items:items.length?items:[blankItem()]};
 }
 function totals(inv){
@@ -359,7 +471,7 @@ function words(n){
 function renderTotals(){
  var inv=collect(),t=totals(inv);
  document.querySelectorAll(".item-row").forEach(function(r,i){
-  var it=inv.items[i];r.querySelector(".row-amount").textContent=money(it.qty*it.rate*(1+it.gst/100));
+  var it=inv.items[i];r.querySelector(".row-amount").textContent=money(it.qty*it.rate*(1+it.gst/100));var sno=r.querySelector(".row-sno");if(sno)sno.textContent=i+1;
  });
  $("taxableTotal").textContent=money(t.taxable);
  $("cgstTotal").textContent=money(t.tax/2);$("sgstTotal").textContent=money(t.tax/2);$("igstTotal").textContent=money(t.tax);
@@ -376,7 +488,7 @@ function autosave(){
  saveTimer=setTimeout(function(){
   var inv=renderTotals();
   store.draft=inv;
-  store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPhone:inv.sellerPhone});
+  store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone});
   persist();setStatus("Auto-saved in this browser");
  },350);
 }
@@ -413,14 +525,15 @@ function showSuggest(input,row){
 }
 function addRow(item){
  item=item||blankItem();
- var row=document.createElement("div");row.className="item-row";
- row.innerHTML='<div class="desc-wrap"><input class="i-desc" placeholder="Item or service name" autocomplete="off" /></div>'+
- '<input class="i-hsn" placeholder="HSN / SAC" autocomplete="off" />'+
- '<input class="i-qty" type="number" min="0" step="any" aria-label="Quantity" />'+
- '<input class="i-rate" type="number" min="0" step="any" aria-label="Rate" />'+
- '<input class="i-gst" type="number" min="0" step="any" aria-label="GST percent" />'+
- '<span class="row-amount">Rs 0.00</span>'+
- '<button class="remove-item no-print" type="button" aria-label="Remove item">&times;</button>';
+ var row=document.createElement("tr");row.className="item-row";
+ row.innerHTML='<td class="c-sno row-sno">1</td>'+
+ '<td class="c-desc"><div class="desc-wrap"><input class="i-desc" placeholder="Item or service name" autocomplete="off" /></div></td>'+
+ '<td class="c-hsn"><input class="i-hsn" placeholder="HSN / SAC" autocomplete="off" /></td>'+
+ '<td class="c-qty"><input class="i-qty" type="number" min="0" step="any" aria-label="Quantity" /></td>'+
+ '<td class="c-rate"><input class="i-rate" type="number" min="0" step="any" aria-label="Rate" /></td>'+
+ '<td class="c-gst"><input class="i-gst" type="number" min="0" step="any" aria-label="GST percent" /></td>'+
+ '<td class="c-amt row-amount">Rs 0.00</td>'+
+ '<td class="c-x no-print"><button class="remove-item no-print" type="button" aria-label="Remove item">&times;</button></td>';
  row.querySelector(".i-desc").value=item.desc||"";
  row.querySelector(".i-hsn").value=item.hsn||"";
  row.querySelector(".i-qty").value=item.qty==null?1:item.qty;
@@ -442,7 +555,21 @@ function addRow(item){
 }
 function fill(inv){
  currentId=inv.id||null;taxMode=inv.taxMode==="igst"?"igst":"local";
- ["invoiceNumber","invoiceDate","dueDate","placeOfSupply","sellerName","sellerAddress","sellerGstin","sellerPhone","buyerName","buyerAddress","buyerGstin","buyerPhone","notes"].forEach(function(id){$(id).value=inv[id]||"";});
+ ["invoiceNumber","invoiceDate","dueDate","sellerName","sellerAddress","sellerPhone","buyerName","buyerAddress","buyerPhone","notes"].forEach(function(id){$(id).value=inv[id]||"";});
+ $("sellerGstin").value=cleanId(inv.sellerGstin);
+ $("buyerGstin").value=cleanId(inv.buyerGstin);
+ $("sellerPan").value=cleanId(inv.sellerPan)||panFromGstin(inv.sellerGstin);
+ $("buyerPan").value=cleanId(inv.buyerPan)||panFromGstin(inv.buyerGstin);
+ $("sellerState").value=stateCodeFromValue(inv.sellerState)||gstinStateCode(inv.sellerGstin);
+ $("buyerState").value=stateCodeFromValue(inv.buyerState)||gstinStateCode(inv.buyerGstin);
+ var placeCode=stateCodeFromValue(inv.placeOfSupplyCode)||stateCodeFromValue(inv.placeOfSupply)||$("buyerState").value;
+ $("placeOfSupply").value=placeCode;
+ placeTouched=!!placeCode&&placeCode!==$("buyerState").value;
+ $("sellerGstinHint").textContent=gstinHintText($("sellerGstin").value);
+ $("buyerGstinHint").textContent=gstinHintText($("buyerGstin").value);
+ $("sellerPanHint").textContent=panHintText($("sellerPan").value);
+ $("buyerPanHint").textContent=panHintText($("buyerPan").value);
+ if(!inv.taxMode)autoTaxMode();
  $("reverseCharge").checked=!!inv.reverseCharge;
  $("itemRows").innerHTML="";
  (inv.items&&inv.items.length?inv.items:[blankItem()]).forEach(addRow);
@@ -453,7 +580,7 @@ function refreshBuyers(){
 }
 function remember(inv){
  if(inv.buyerName){
-  var b={name:inv.buyerName,address:inv.buyerAddress,gstin:inv.buyerGstin,phone:inv.buyerPhone};
+  var b={name:inv.buyerName,address:inv.buyerAddress,gstin:inv.buyerGstin,pan:inv.buyerPan,state:inv.buyerState,phone:inv.buyerPhone};
   store.buyers=store.buyers.filter(function(x){return x.name.toLowerCase()!==b.name.toLowerCase();});
   store.buyers.unshift(b);store.buyers=store.buyers.slice(0,100);
  }
@@ -501,7 +628,7 @@ $("modeIgst").addEventListener("click",function(){taxMode="igst";renderTotals();
 $("bill").addEventListener("input",function(){renderTotals();autosave();});
 $("buyerName").addEventListener("change",function(){
  var b=store.buyers.find(function(x){return x.name.toLowerCase()===$("buyerName").value.trim().toLowerCase();});
- if(b){$("buyerAddress").value=b.address||"";$("buyerGstin").value=b.gstin||"";$("buyerPhone").value=b.phone||"";renderTotals();autosave();}
+ if(b){$("buyerAddress").value=b.address||"";$("buyerGstin").value=cleanId(b.gstin);$("buyerPan").value=cleanId(b.pan)||panFromGstin(b.gstin);$("buyerState").value=stateCodeFromValue(b.state)||gstinStateCode(b.gstin);$("buyerPhone").value=b.phone||"";if(!placeTouched&&$("buyerState").value)$("placeOfSupply").value=$("buyerState").value;$("buyerGstinHint").textContent=gstinHintText($("buyerGstin").value);$("buyerPanHint").textContent=panHintText($("buyerPan").value);autoTaxMode();renderTotals();autosave();}
 });
 $("saveBtn").addEventListener("click",function(){
  var inv=renderTotals();
@@ -514,14 +641,14 @@ $("saveBtn").addEventListener("click",function(){
 });
 $("newBtn").addEventListener("click",function(){
  var p=store.profile||{};
- fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPhone:p.sellerPhone,taxMode:taxMode,items:[blankItem()]});
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,items:[blankItem()]});
  autosave();setStatus("New invoice ready");
 });
-$("printBtn").addEventListener("click",function(){renderTotals();window.print();});
+$("printBtn").addEventListener("click",function(){preparePrint();window.print();setTimeout(cleanupPrint,500);});
 $("csvBtn").addEventListener("click",function(){
  var inv=renderTotals(),t=totals(inv);
  function q(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
- var rows=[["Invoice Number",inv.invoiceNumber],["Invoice Date",inv.invoiceDate],["Seller",inv.sellerName],["Seller GSTIN",inv.sellerGstin],["Buyer",inv.buyerName],["Buyer GSTIN",inv.buyerGstin],[],
+ var rows=[["Invoice Number",inv.invoiceNumber],["Invoice Date",inv.invoiceDate],["Place of supply",inv.placeOfSupply],["Seller",inv.sellerName],["Seller GSTIN",inv.sellerGstin],["Seller PAN",inv.sellerPan],["Seller state",stateLabel(inv.sellerState)],["Buyer",inv.buyerName],["Buyer GSTIN",inv.buyerGstin],["Buyer PAN",inv.buyerPan],["Buyer state",stateLabel(inv.buyerState)],[],
  ["Description","HSN/SAC","Qty","Rate","GST %","Taxable","Tax","Amount"]];
  inv.items.forEach(function(i){var tax=i.qty*i.rate;rows.push([i.desc,i.hsn,i.qty,i.rate,i.gst,tax.toFixed(2),(tax*i.gst/100).toFixed(2),(tax*(1+i.gst/100)).toFixed(2)]);});
  rows.push([],["Taxable value",t.taxable.toFixed(2)],[taxMode==="igst"?"IGST":"CGST + SGST",t.tax.toFixed(2)],["Grand total",t.grand.toFixed(2)]);
@@ -534,7 +661,7 @@ $("shareBtn").addEventListener("click",function(){
 });
 $("backupBtn").addEventListener("click",function(){
  var inv=renderTotals();store.draft=inv;
- store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPhone:inv.sellerPhone});
+ store.profile=Object.assign({},store.profile,{sellerName:inv.sellerName,sellerAddress:inv.sellerAddress,sellerGstin:inv.sellerGstin,sellerPan:inv.sellerPan,sellerState:inv.sellerState,sellerPhone:inv.sellerPhone});
  persist();
  download("taxbro-invoice-backup-"+today()+".json",JSON.stringify({app:"TaxBro Invoice Maker",version:2,exportedAt:new Date().toISOString(),data:store},null,2),"application/json");
  setStatus("Backup file downloaded");
@@ -557,12 +684,43 @@ $("restoreFile").addEventListener("change",function(){
  reader.readAsText(file);this.value="";
 });
 document.addEventListener("click",function(e){if(!e.target.closest(".item-row"))closeSuggest();});
+function preparePrint(){
+ renderTotals();
+ document.querySelectorAll("[data-print-optional]").forEach(function(el){
+  var field=el.matches("input,select,textarea")?el:el.querySelector("input,select,textarea");
+  var empty=!field||!String(field.value||"").trim();
+  el.classList.toggle("print-hide",empty);
+ });
+ document.querySelectorAll(".item-row").forEach(function(r){
+  var desc=r.querySelector(".i-desc").value.trim(),rate=parseFloat(r.querySelector(".i-rate").value)||0;
+  r.classList.toggle("print-hide",!desc&&!rate);
+ });
+ document.querySelectorAll("#bill textarea").forEach(function(t){t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";});
+}
+function cleanupPrint(){
+ document.querySelectorAll(".print-hide").forEach(function(el){el.classList.remove("print-hide");});
+ document.querySelectorAll("#bill textarea").forEach(function(t){t.style.height="";});
+}
+window.addEventListener("beforeprint",preparePrint);
+window.addEventListener("afterprint",cleanupPrint);
+["seller","buyer"].forEach(function(who){
+ $(who+"Gstin").addEventListener("input",function(){syncFromGstin(who);renderTotals();});
+ $(who+"Pan").addEventListener("input",function(){syncPan(who);});
+ $(who+"State").addEventListener("change",function(){
+  if(who==="buyer"&&!placeTouched&&this.value)$("placeOfSupply").value=this.value;
+  autoTaxMode();renderTotals();autosave();
+ });
+});
+$("placeOfSupply").addEventListener("change",function(){placeTouched=true;autoTaxMode();renderTotals();autosave();});
+fillStateSelect($("sellerState"),"Select state");
+fillStateSelect($("buyerState"),"Select state");
+fillStateSelect($("placeOfSupply"),"Select state");
 bindImageSlot("logo");bindImageSlot("sign");
 $("year").textContent=new Date().getFullYear();
 if(store.draft&&store.draft.items){fill(store.draft);}
 else{
  var p=store.profile||{};
- fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPhone:p.sellerPhone,items:[blankItem()]});
+ fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,items:[blankItem()]});
 }
 renderSaved();
 })();
