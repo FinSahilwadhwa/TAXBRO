@@ -1,3 +1,13 @@
+/* ============================================================
+   TAXBRO MAINTENANCE LOCK (30 Dec 2026)
+   Sends every page that loads app.js to the maintenance
+   homepage. Remove this block to unlock.
+   ============================================================ */
+if (location.pathname !== '/' && location.pathname !== '/index.html') {
+  location.replace('/');
+}
+/* ===== END TAXBRO MAINTENANCE LOCK ===== */
+
 ﻿const RAW_DATA = Array.isArray(window.TAXBRO_DATA) ? window.TAXBRO_DATA : [];
 const RAW_RULES = Array.isArray(window.TAXBRO_RATE_RULES) ? window.TAXBRO_RATE_RULES : [];
 const META = window.TAXBRO_META || {};
