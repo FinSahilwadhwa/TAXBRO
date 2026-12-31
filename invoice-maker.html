@@ -244,6 +244,8 @@
 <button class="btn btn-secondary" id="newBtn" type="button">New invoice</button>
 <button class="btn btn-secondary" id="csvBtn" type="button">Download CSV</button>
 <button class="btn btn-secondary" id="shareBtn" type="button">WhatsApp summary</button>
+<button class="btn btn-secondary" id="tallyBtn" type="button">Send to Tally</button>
+<span class="inv-status" id="tallyBadge" hidden></span>
 <div class="inv-toggle" role="group" aria-label="Tax type">
 <button id="modeLocal" type="button" class="active">CGST + SGST</button><button id="modeIgst" type="button">IGST</button>
 </div>
@@ -301,6 +303,7 @@
 <div><h3>Billed to</h3>
 <input class="party-name" id="buyerName" placeholder="Customer name" list="buyerNames" autocomplete="off" />
 <datalist id="buyerNames"></datalist>
+<span class="hint no-print" id="tallyBuyerHint"></span>
 <textarea id="buyerAddress" rows="2" placeholder="Customer address"></textarea>
 <label class="inline-label" data-print-optional><span>GSTIN</span><input id="buyerGstin" placeholder="Customer GSTIN (if any)" autocomplete="off" maxlength="15" /></label>
 <span class="hint no-print" id="buyerGstinHint"></span>
@@ -801,6 +804,110 @@ else{
  fill({invoiceNumber:nextNumber(),invoiceDate:today(),sellerName:p.sellerName,sellerAddress:p.sellerAddress,sellerGstin:p.sellerGstin,sellerPan:p.sellerPan,sellerState:p.sellerState,sellerPhone:p.sellerPhone,bankName:p.bankName,accountName:p.accountName,accountNumber:p.accountNumber,bankIfsc:p.bankIfsc,upiId:p.upiId,items:[blankItem()]});
 }
 renderSaved();
+/* TaxBro Tally Connector: Send to Tally + company/ledger fetch.
+   Talks only to the connector on the user's own PC (127.0.0.1:47821).
+   Nothing is sent to any TaxBro server. */
+(function(){
+ var CONNECTOR="http://127.0.0.1:47821";
+ var DOWNLOAD_URL="https://www.taxbro.in/downloads/TaxBroTallyConnector.exe";
+ var btn=$("tallyBtn"),badge=$("tallyBadge"),hint=$("tallyBuyerHint");
+ if(!btn)return;
+ var tallyBuyers=[],tallyCompany=null;
+ function fetchJson(path,opts){
+  opts=opts||{};
+  if(window.AbortController){var c=new AbortController();opts.signal=c.signal;setTimeout(function(){c.abort();},4000);}
+  return fetch(CONNECTOR+path,opts).then(function(r){return r.json();});
+ }
+ function showBadge(text){badge.textContent=text;badge.hidden=false;}
+ function fillSellerFromCompany(co){
+  if(!co)return;
+  var fields=[["sellerName",co.name],["sellerAddress",co.address],["sellerGstin",co.gstin],["sellerPhone",co.phone]];
+  var nameEl=$("sellerName");
+  var differs=nameEl.value.trim()&&co.name&&nameEl.value.trim().toLowerCase()!==String(co.name).trim().toLowerCase();
+  if(differs&&!window.confirm("Tally company is \""+co.name+"\". Fill your business details on the bill from Tally? This replaces the seller details currently on the bill."))return;
+  var filled=false;
+  fields.forEach(function(pair){
+   var el=$(pair[0]);
+   if(pair[1]&&(differs||!el.value.trim())){el.value=pair[1];filled=true;}
+  });
+  var code=stateCodeFromValue(co.state)||gstinStateCode(co.gstin);
+  if(code&&(differs||!$("sellerState").value)){$("sellerState").value=code;filled=true;}
+  if(filled){syncFromGstin("seller");autoTaxMode();renderTotals();autosave();}
+ }
+ function mergeBuyerNames(){
+  var seen={},names=[];
+  store.buyers.forEach(function(b){var k=b.name.toLowerCase();if(!seen[k]){seen[k]=1;names.push(b.name);}});
+  tallyBuyers.forEach(function(b){var k=b.name.toLowerCase();if(!seen[k]){seen[k]=1;names.push(b.name);}});
+  $("buyerNames").innerHTML=names.map(function(n){return '<option value="'+esc(n)+'"></option>';}).join("");
+ }
+ function checkConnector(){
+  fetchJson("/status").then(function(d){
+   if(!d||!d.ok||!d.tally||!d.companies||!d.companies.length)return;
+   tallyCompany=d.companies[0];
+   showBadge("Tally Connected: "+tallyCompany);
+   fetchJson("/company").then(function(c){if(c&&c.ok)fillSellerFromCompany(c.company);}).catch(function(){});
+   fetchJson("/ledgers?group="+encodeURIComponent("Sundry Debtors")).then(function(l){
+    if(l&&l.ok&&Array.isArray(l.ledgers)){tallyBuyers=l.ledgers;mergeBuyerNames();}
+   }).catch(function(){});
+  }).catch(function(){/* connector not running: stay quiet */});
+ }
+ $("buyerName").addEventListener("change",function(){
+  var name=$("buyerName").value.trim().toLowerCase();
+  var b=tallyBuyers.find(function(x){return x.name.toLowerCase()===name;});
+  if(!b){hint.textContent="";return;}
+  if(b.address)$("buyerAddress").value=b.address;
+  if(b.gstin)$("buyerGstin").value=cleanId(b.gstin);
+  if(b.phone)$("buyerPhone").value=b.phone;
+  var code=stateCodeFromValue(b.state)||gstinStateCode(b.gstin);
+  if(code){$("buyerState").value=code;if(!placeTouched)$("placeOfSupply").value=code;}
+  syncFromGstin("buyer");autoTaxMode();renderTotals();autosave();
+  hint.textContent=b.balance>0?("Tally balance: "+money(b.balance)+" "+(b.balanceType||"")+" outstanding"):"Tally balance: nil outstanding";
+ });
+ function payload(){
+  var inv=collect(),t=totals(inv),igst=taxMode==="igst";
+  return {
+   company:tallyCompany||undefined,
+   seller:{name:inv.sellerName,gstin:inv.sellerGstin,state:stateLabel(inv.sellerState)},
+   buyer:{name:inv.buyerName,gstin:inv.buyerGstin,state:stateLabel(inv.buyerState),address:inv.buyerAddress},
+   invoice:{number:inv.invoiceNumber,date:inv.invoiceDate},
+   items:inv.items.map(function(i){return{description:i.desc,hsn:i.hsn,qty:i.qty,rate:i.rate,gstRate:i.gst};}),
+   totals:{taxable:Math.round(t.taxable*100)/100,
+    cgst:igst?0:Math.round(t.tax/2*100)/100,
+    sgst:igst?0:Math.round(t.tax/2*100)/100,
+    igst:igst?Math.round(t.tax*100)/100:0,
+    grand:Math.round(t.grand*100)/100}
+  };
+ }
+ btn.addEventListener("click",function(){
+  var data=payload();
+  if(!data.buyer.name||!data.invoice.number||!(data.totals.grand>0)){
+   setStatus("Fill customer name, invoice number and items before sending to Tally.");return;
+  }
+  btn.textContent="Sending to Tally...";btn.disabled=true;
+  setStatus("Sending invoice "+data.invoice.number+" to Tally...");
+  fetch(CONNECTOR+"/push-invoice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+   .then(function(r){return r.json();})
+   .then(function(j){
+    if(j&&j.ok){
+     btn.textContent="Sent to Tally \u2713";
+     setStatus(j.message||("Invoice "+data.invoice.number+" sent to Tally."));
+     setTimeout(function(){btn.textContent="Send to Tally";btn.disabled=false;},4000);
+     checkConnector();
+    }else{
+     btn.textContent="Send to Tally";btn.disabled=false;
+     setStatus((j&&j.error)||"Tally did not accept the invoice. Check the connector window.");
+    }
+   })
+   .catch(function(){
+    btn.textContent="Send to Tally";btn.disabled=false;
+    setStatus("Connector not running. Download TaxBro Tally Connector, open it, keep Tally open, then try again.");
+    if(window.confirm("TaxBro Tally Connector is not running on this computer.\n\nDownload it now? (One-time, free. Then double-click it and press Send to Tally again.)")){
+     window.open(DOWNLOAD_URL,"_blank","noopener");
+    }
+   });
+ });
+ checkConnector();
+})();
 })();
 </script>
 </body>
