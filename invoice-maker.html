@@ -245,8 +245,9 @@
 <button class="btn btn-secondary" id="newBtn" type="button">New invoice</button>
 <button class="btn btn-secondary" id="csvBtn" type="button">Download CSV</button>
 <button class="btn btn-secondary" id="shareBtn" type="button">WhatsApp summary</button>
-<button class="btn btn-secondary" id="tallyBtn" type="button">Send to Tally</button>
+<button class="btn btn-secondary" id="tallyBtn" type="button" hidden style="display:none">Send to Tally</button>
 <span class="inv-status" id="tallyBadge" hidden></span>
+<button id="tallyLockBtn" type="button" title="Unlock" aria-label="Unlock" style="background:none;border:0;cursor:pointer;font-size:15px;opacity:.55;padding:6px">&#128274;</button>
 <div class="inv-toggle" role="group" aria-label="Tax type">
 <button id="modeLocal" type="button" class="active">CGST + SGST</button><button id="modeIgst" type="button">IGST</button>
 </div>
@@ -907,7 +908,21 @@ renderSaved();
     }
    });
  });
- checkConnector();
+ /* Feature lock: Tally integration hidden for public until PIN unlock (this session only). */
+ var lockBtn=$("tallyLockBtn");
+ function revealTally(){btn.hidden=false;btn.style.display="";if(lockBtn)lockBtn.style.display="none";checkConnector();}
+ var tallyUnlocked=false;try{tallyUnlocked=sessionStorage.getItem("taxbroTallyUnlocked")==="1";}catch(e){}
+ if(tallyUnlocked){revealTally();}
+ else if(lockBtn){lockBtn.addEventListener("click",function(){
+  var pin=window.prompt("Enter PIN to unlock Tally features:");if(pin===null)return;
+  function done(ok){if(ok){try{sessionStorage.setItem("taxbroTallyUnlocked","1");}catch(e){}revealTally();}else{window.alert("Wrong PIN.");}}
+  if(window.crypto&&crypto.subtle){
+   crypto.subtle.digest("SHA-256",new TextEncoder().encode(pin.trim())).then(function(buf){
+    var hex=Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+    done(hex==="747edaa66dec70dc1256e51b15be0fe658902a7af7a427db024df3431678152c");
+   }).catch(function(){done(false);});
+  }else{done(false);}
+ });}
 })();
 })();
 </script>
