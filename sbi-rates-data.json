@@ -3,8 +3,8 @@
  "latest": {
   "rateDate": "2027-01-01",
   "rateTime": "9:10 AM",
-  "fileDate": "2027-01-01",
-  "sourcePdf": "sbi-rates/2027/01/2027-01-01.pdf",
+  "fileDate": "2027-01-02",
+  "sourcePdf": "sbi-rates/2027/01/2027-01-02.pdf",
   "rates": {
    "USD": {
     "ttBuy": 93.15,
@@ -3388,8 +3388,8 @@
   {
    "rateDate": "2027-01-01",
    "rateTime": "9:10 AM",
-   "fileDate": "2027-01-01",
-   "sourcePdf": "sbi-rates/2027/01/2027-01-01.pdf",
+   "fileDate": "2027-01-02",
+   "sourcePdf": "sbi-rates/2027/01/2027-01-02.pdf",
    "rates": {
     "USD": {
      "ttBuy": 93.15,
